@@ -1,13 +1,21 @@
-# 深入浅出 pstack
+# YDATA AI · 深入浅出 AI 编程
 
-面向工程师的原创交互式 [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) 源码剖析与学习面板，所有统计数字与机制解析均直接核验自上游最新主干一手源码。
+面向新手与工程师的原创多板块 AI 编程与 Skill 综合实战教程站。首个已完整上线的核心板块为 [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) 源码剖析与真机实操手册，所有统计数字与机制解析均直接核验自上游最新主干一手源码。
 
 - 在线访问：[https://yan9651688.github.io/deep-dive-pstack/](https://yan9651688.github.io/deep-dive-pstack/)
 - 源码仓库：[https://github.com/yan9651688/deep-dive-pstack](https://github.com/yan9651688/deep-dive-pstack)
 
-[![深入浅出 pstack 首页仪表盘](docs/assets/overview-dashboard.png)](https://yan9651688.github.io/deep-dive-pstack/)
+[![YDATA AI · 深入浅出 AI 编程总站首页](docs/assets/ydata-platform-hub.png)](https://yan9651688.github.io/deep-dive-pstack/)
 
-## 核心实测数据与架构演进
+## 平台板块与更新机制
+
+本站采用「平台外壳 × 可插拔专题注册表（`src/data/tracksRegistry.ts`）」与数据驱动「站内更新动态（`src/data/changelogData.ts`）」架构：
+
+- **已上线板块**：**pstack 施工手册**（`#/pstack/overview`，包含 5 分钟双工具实操、60 个技能清单、22 套流程与 24 条开发规矩）
+- **规划预告板块**：**Skill 编写与精选库**、**Google Antigravity × Codex 实战指南**、**AI 编程避坑与提问模板**（均在总站广场以路线图预告展示，无空白死页）
+- **有状态更新弹窗**：新访客首屏零打扰（仅顶栏亮红点提示），回访老访客检测到新一期内容自动弹窗一次并支持一键直达新页面；所有历史单专题书签（`#quickstart` / `#skills` / `#multi-agent` / `#models` 等）与本地 5 分钟实操进度 100% 自动兼容。
+
+## pstack 板块核心实测数据与架构演进
 
 本站直接盘点 `cursor/plugins/pstack` 最新主干源码（已同步至上游 `0.15.51` / commit `aa9d1df`），并追踪其自早期双模型阶段以来的关键结构演化。
 
@@ -21,7 +29,9 @@
 | 本站学习体验 | 静态文档阅读 | 11 个交互视图（含新手 5 分钟实战）、6 张交互式 SVG 图表、Playbook 路由模拟器、三档预算配置器与 `Cmd+K` 全局检索 |
 
 <details>
-<summary>展开更多线上实拍图：新手 5 分钟上手、五层架构图与三模型预算配置器</summary>
+<summary>展开更多线上实拍图：pstack 板块首页、新手 5 分钟上手、五层架构图与三模型预算配置器</summary>
+
+![pstack 施工手册板块首页](docs/assets/overview-dashboard.png)
 
 ![新手 5 分钟上手互动拼装器](docs/assets/quickstart-guide.png)
 
@@ -49,14 +59,15 @@ flowchart TD
 
 左侧导航按新手认知顺序组织为 3 组 6 项（`新手入门`、`它怎么干活`、`工具与速查`），所有既有细分锚点均自动映射到对应页内分段标签，确保零断链。
 
-| 一级入口 | 覆盖锚点 | 解决的问题 |
+| 一级入口 | 覆盖锚点（同时兼容无前缀旧书签） | 解决的问题 |
 | :--- | :--- | :--- |
-| 快速看懂 | `#overview` | 双 Harness 等权重实操入口、4 张 Codex CLI 中文标注涂鸦速懂图与核心数据面板 |
-| 5 分钟跟着做 | `#quickstart` | Google Antigravity 与 Codex CLI 等权重 5 步真机实操（安装、真实 150% Bug 复现、5 要素拼装、修前修后对比与救场口令） |
-| 干活原理图解 | `#mechanism` (`#architecture` / `#multi-agent` / `#verification` / `#philosophy`) | 页内 4 分段承接五层怎么配合、多个 AI 怎么分工、做完怎么验收、为什么要这样设计 |
-| 需求匹配流程 | `#playbooks` | 打一句真实需求，看总管从 22 套标准流程中自动挑出哪一套及对应验收证据 |
-| 技能与规矩速查 | `#reference` (`#skills` / `#principles`) | 页内 2 分段检索全部 60 个技能清单与 24 条开发规矩 |
-| 选模型与写提问 | `#toolkit` (`#models` / `#practice`) | 页内 2 分段提供 AI 模型档位配置器（一键导出 `pstack-models.mdc`）与提问模板和 10 步落地清单 |
+| YDATA AI 专题广场 | `#/` | 平台总览、站内最近更新动态、已上线板块入口与新板块路线图预告 |
+| 快速看懂 | `#/pstack/overview` (`#overview`) | 双 Harness 等权重实操入口、4 张 Codex CLI 中文标注涂鸦速懂图与核心数据面板 |
+| 5 分钟跟着做 | `#/pstack/quickstart` (`#quickstart`) | Google Antigravity 与 Codex CLI 等权重 5 步真机实操（安装、真实 150% Bug 复现、5 要素拼装、修前修后对比与救场口令） |
+| 干活原理图解 | `#/pstack/architecture` (`#mechanism` / `#architecture` / `#multi-agent` / `#verification` / `#philosophy`) | 页内 4 分段承接五层怎么配合、多个 AI 怎么分工、做完怎么验收、为什么要这样设计 |
+| 需求匹配流程 | `#/pstack/playbooks` (`#playbooks`) | 打一句真实需求，看总管从 22 套标准流程中自动挑出哪一套及对应验收证据 |
+| 技能与规矩速查 | `#/pstack/skills` (`#reference` / `#skills` / `#principles`) | 页内 2 分段检索全部 60 个技能清单与 24 条开发规矩 |
+| 选模型与写提问 | `#/pstack/models` (`#toolkit` / `#models` / `#practice`) | 页内 2 分段提供 AI 模型档位配置器（一键导出 `pstack-models.mdc`）与提问模板和 10 步落地清单 |
 
 ## 数据溯源与边界
 
