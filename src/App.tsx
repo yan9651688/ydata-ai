@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
-import type { PrimaryNavId, SectionId } from './types'
+import type { ChangelogEntry, PlatformScope, PrimaryNavId, SectionId, TrackId } from './types'
 import type { HarnessId } from './data/quickstartData'
 import { Sidebar } from './components/layout/Sidebar'
 import { TopHeader } from './components/layout/TopHeader'
 import { GlobalSearchModal } from './components/layout/GlobalSearchModal'
 import { WeChatModal } from './components/layout/WeChatModal'
+import { WhatsNewModal } from './components/layout/WhatsNewModal'
+import { PlatformHubView } from './components/views/PlatformHubView'
 import { OverviewDashboard } from './components/views/OverviewDashboard'
 import { QuickstartView } from './components/views/QuickstartView'
 import { MechanismHubView, type MechanismTab } from './components/views/MechanismHubView'
@@ -12,61 +14,23 @@ import { PlaybooksView } from './components/views/PlaybooksView'
 import { ReferenceHubView, type ReferenceTab } from './components/views/ReferenceHubView'
 import { ToolkitHubView, type ToolkitTab } from './components/views/ToolkitHubView'
 import {
+  evaluateWhatsNewOnLoad,
+  markLatestReleaseSeen,
+  WHATS_NEW_STORAGE,
+} from './data/changelogData'
+import { PLATFORM_BRAND, PLATFORM_SUBTITLE } from './data/tracksRegistry'
+import {
   AUTHOR_GITHUB_HANDLE,
   AUTHOR_GITHUB_URL,
   AUTHOR_NAME,
   PROJECT_REPO_URL,
   PSTACK_REPO_URL,
 } from './data/pstackData'
-
-const STORAGE_STEPS_KEY = 'deep-dive-pstack:quickstart-steps'
-
-interface ResolvedRoute {
-  nav: PrimaryNavId
-  mechanismTab?: MechanismTab
-  referenceTab?: ReferenceTab
-  toolkitTab?: ToolkitTab
-  canonicalHash: string
-}
-
-/**
- * 统一路由解析与旧 Hash 锚点自动兼容映射
- * 确保历史外链（#architecture / #multi-agent / #verification / #philosophy / #skills / #principles / #models / #practice）零失效
- */
-function resolveRoute(raw: string): ResolvedRoute {
-  const key = raw.replace(/^#/, '') as SectionId
-  switch (key) {
-    case 'quickstart':
-      return { nav: 'quickstart', canonicalHash: 'quickstart' }
-    case 'mechanism':
-    case 'architecture':
-      return { nav: 'mechanism', mechanismTab: 'architecture', canonicalHash: 'mechanism' }
-    case 'multi-agent':
-      return { nav: 'mechanism', mechanismTab: 'multi-agent', canonicalHash: 'multi-agent' }
-    case 'verification':
-      return { nav: 'mechanism', mechanismTab: 'verification', canonicalHash: 'verification' }
-    case 'philosophy':
-      return { nav: 'mechanism', mechanismTab: 'philosophy', canonicalHash: 'philosophy' }
-    case 'playbooks':
-      return { nav: 'playbooks', canonicalHash: 'playbooks' }
-    case 'reference':
-    case 'skills':
-      return { nav: 'reference', referenceTab: 'skills', canonicalHash: 'skills' }
-    case 'principles':
-      return { nav: 'reference', referenceTab: 'principles', canonicalHash: 'principles' }
-    case 'toolkit':
-    case 'models':
-      return { nav: 'toolkit', toolkitTab: 'models', canonicalHash: 'models' }
-    case 'practice':
-      return { nav: 'toolkit', toolkitTab: 'practice', canonicalHash: 'practice' }
-    default:
-      return { nav: 'overview', canonicalHash: 'overview' }
-  }
-}
+import { resolvePlatformRoute, type ResolvedPlatformRoute } from './utils/platformRouter'
 
 function readCompletedSteps(): number[] {
   try {
-    const raw = window.localStorage.getItem(STORAGE_STEPS_KEY)
+    const raw = window.localStorage.getItem(WHATS_NEW_STORAGE.legacyQuickstartKey)
     if (!raw) return []
     const parsed = JSON.parse(raw)
     if (!Array.isArray(parsed)) return []
@@ -77,26 +41,40 @@ function readCompletedSteps(): number[] {
 }
 
 /**
- * 深入浅出 pstack — 主应用容器
- * 左侧 260px 3 组 6 项极简侧栏 + 64px 吸顶顶栏 + 分段聚合视图 + 完整旧锚点兼容
+ * YDATA AI · 深入浅出 AI 编程 — 综合教程与 Skill 学习站主容器
+ * - 默认总站首页（专题广场）宽幅无冗余侧栏
+ * - 进入 pstack 板块呈现专属 260px 极简侧栏 + 顶栏专题切换器
+ * - 100% 兼容历史单专题书签锚点与老访客 5 分钟实操进度
+ * - 内置有状态「更新动态」自动提醒弹窗
  */
 export default function App() {
-  const initial = resolveRoute(window.location.hash)
-  const [activeNav, setActiveNav] = useState<PrimaryNavId>(initial.nav)
+  const initialRoute = resolvePlatformRoute(window.location.hash)
+  const initialWhatsNew = evaluateWhatsNewOnLoad()
+
+  const [scope, setScope] = useState<PlatformScope>(initialRoute.scope)
+  const [activeTrackId, setActiveTrackId] = useState<TrackId | undefined>(initialRoute.trackId)
+  const [activeNav, setActiveNav] = useState<PrimaryNavId>(initialRoute.nav)
   const [mechanismTab, setMechanismTab] = useState<MechanismTab>(
-    initial.mechanismTab ?? 'architecture',
+    initialRoute.mechanismTab ?? 'architecture',
   )
-  const [referenceTab, setReferenceTab] = useState<ReferenceTab>(initial.referenceTab ?? 'skills')
-  const [toolkitTab, setToolkitTab] = useState<ToolkitTab>(initial.toolkitTab ?? 'models')
+  const [referenceTab, setReferenceTab] = useState<ReferenceTab>(
+    initialRoute.referenceTab ?? 'skills',
+  )
+  const [toolkitTab, setToolkitTab] = useState<ToolkitTab>(initialRoute.toolkitTab ?? 'models')
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [weChatOpen, setWeChatOpen] = useState(false)
+  const [whatsNewOpen, setWhatsNewOpen] = useState<boolean>(initialWhatsNew.shouldAutoOpen)
+  const [hasUnreadUpdates, setHasUnreadUpdates] = useState<boolean>(initialWhatsNew.hasUnread)
+
   const [highlightedItem, setHighlightedItem] = useState<string | undefined>(undefined)
   const [completedSteps, setCompletedSteps] = useState<number[]>(readCompletedSteps)
   const [selectedHarness, setSelectedHarness] = useState<HarnessId>('antigravity')
 
-  const applyResolved = (resolved: ResolvedRoute, highlightId?: string) => {
+  const applyResolved = (resolved: ResolvedPlatformRoute, highlightId?: string) => {
+    setScope(resolved.scope)
+    setActiveTrackId(resolved.trackId)
     setActiveNav(resolved.nav)
     if (resolved.mechanismTab) setMechanismTab(resolved.mechanismTab)
     if (resolved.referenceTab) setReferenceTab(resolved.referenceTab)
@@ -106,13 +84,42 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   }
 
-  const handleNavigate = (section: SectionId, highlightId?: string) => {
-    applyResolved(resolveRoute(section), highlightId)
+  const handleGoHub = () => {
+    applyResolved(resolvePlatformRoute('#/'))
+  }
+
+  const handleNavigatePstack = (section: SectionId = 'overview', highlightId?: string) => {
+    applyResolved(resolvePlatformRoute(`#/pstack/${section}`), highlightId)
+  }
+
+  const handleEnterTrack = (trackId: TrackId) => {
+    if (trackId === 'pstack') {
+      handleNavigatePstack('overview')
+    } else {
+      handleGoHub()
+    }
   }
 
   const handleStartHarnessLab = (harness: HarnessId) => {
     setSelectedHarness(harness)
-    handleNavigate('quickstart')
+    handleNavigatePstack('quickstart')
+  }
+
+  const handleCloseWhatsNew = () => {
+    setWhatsNewOpen(false)
+    setHasUnreadUpdates(false)
+    markLatestReleaseSeen()
+  }
+
+  const handleOpenWhatsNew = () => {
+    setWhatsNewOpen(true)
+  }
+
+  const handleSelectChangelogEntry = (entry: ChangelogEntry) => {
+    setWhatsNewOpen(false)
+    setHasUnreadUpdates(false)
+    markLatestReleaseSeen()
+    applyResolved(resolvePlatformRoute(entry.targetHash), entry.targetHighlightId)
   }
 
   const handleToggleStepComplete = (step: number, forceComplete?: boolean) => {
@@ -126,7 +133,7 @@ export default function App() {
           ? prev.filter((x) => x !== step)
           : [...prev, step].sort((a, b) => a - b)
       try {
-        window.localStorage.setItem(STORAGE_STEPS_KEY, JSON.stringify(next))
+        window.localStorage.setItem(WHATS_NEW_STORAGE.legacyQuickstartKey, JSON.stringify(next))
       } catch {
         // 忽略隐私模式写入限制
       }
@@ -137,16 +144,27 @@ export default function App() {
   const handleResetQuickstart = () => {
     setCompletedSteps([])
     try {
-      window.localStorage.removeItem(STORAGE_STEPS_KEY)
+      window.localStorage.removeItem(WHATS_NEW_STORAGE.legacyQuickstartKey)
     } catch {
       // 忽略隐私模式写入限制
     }
   }
 
-  // 监听浏览器 Hash 变化（含直接粘贴旧锚点链接）
+  // 动态同步浏览器标签页标题
+  useEffect(() => {
+    if (scope === 'hub') {
+      document.title = `${PLATFORM_BRAND} · ${PLATFORM_SUBTITLE}｜AI 编程与 Skill 综合教程站`
+    } else {
+      document.title = `pstack 施工手册｜${PLATFORM_BRAND} · ${PLATFORM_SUBTITLE}`
+    }
+  }, [scope])
+
+  // 监听浏览器 Hash 变化（含直接粘贴历史单专题书签）
   useEffect(() => {
     const onHashChange = () => {
-      const r = resolveRoute(window.location.hash)
+      const r = resolvePlatformRoute(window.location.hash)
+      setScope(r.scope)
+      setActiveTrackId(r.trackId)
       setActiveNav(r.nav)
       if (r.mechanismTab) setMechanismTab(r.mechanismTab)
       if (r.referenceTab) setReferenceTab(r.referenceTab)
@@ -170,83 +188,115 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#2A3547]">
-      <Sidebar
-        activeNav={activeNav}
-        onSelect={(nav) => handleNavigate(nav)}
-        mobileOpen={mobileMenuOpen}
-        onCloseMobile={() => setMobileMenuOpen(false)}
-        onOpenWeChat={() => setWeChatOpen(true)}
-        quickstartCompletedCount={completedSteps.length}
-      />
-
-      {/* 右侧主区域（桌面端留出 260px 左侧栏宽度） */}
-      <div className="lg:pl-[260px] min-h-screen flex flex-col">
-        <TopHeader
+      {scope === 'track' && (
+        <Sidebar
           activeNav={activeNav}
+          onSelect={(nav) => handleNavigatePstack(nav)}
+          onGoHub={handleGoHub}
+          mobileOpen={mobileMenuOpen}
+          onCloseMobile={() => setMobileMenuOpen(false)}
+          onOpenWeChat={() => setWeChatOpen(true)}
+          quickstartCompletedCount={completedSteps.length}
+        />
+      )}
+
+      {/* 主区域：总站为居中宽幅画布，进入专题后留出 260px 左侧专属侧栏 */}
+      <div className={`${scope === 'track' ? 'lg:pl-[260px]' : ''} min-h-screen flex flex-col`}>
+        <TopHeader
+          scope={scope}
+          activeTrackId={activeTrackId}
+          activeNav={activeNav}
+          hasUnreadUpdates={hasUnreadUpdates}
+          onGoHub={handleGoHub}
+          onEnterTrack={handleEnterTrack}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onOpenSearch={() => setSearchOpen(true)}
+          onOpenWhatsNew={handleOpenWhatsNew}
           onOpenWeChat={() => setWeChatOpen(true)}
         />
 
-        <main className="flex-1 w-full max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          {activeNav === 'overview' && (
-            <OverviewDashboard
-              onNavigate={handleNavigate}
-              onStartHarnessLab={handleStartHarnessLab}
+        <main
+          className={`flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 ${
+            scope === 'hub' ? 'max-w-[1200px]' : 'max-w-[1260px]'
+          }`}
+        >
+          {scope === 'hub' ? (
+            <PlatformHubView
+              quickstartCompletedCount={completedSteps.length}
+              onEnterPstack={(section) => handleNavigatePstack(section ?? 'overview')}
+              onSelectChangelogEntry={handleSelectChangelogEntry}
+              onOpenWhatsNew={handleOpenWhatsNew}
               onOpenWeChat={() => setWeChatOpen(true)}
             />
-          )}
-          {activeNav === 'quickstart' && (
-            <QuickstartView
-              completedSteps={completedSteps}
-              initialHarness={selectedHarness}
-              onToggleStepComplete={handleToggleStepComplete}
-              onResetProgress={handleResetQuickstart}
-              onNavigate={handleNavigate}
-            />
-          )}
-          {activeNav === 'mechanism' && (
-            <MechanismHubView
-              activeTab={mechanismTab}
-              onChangeTab={(tab) => {
-                setMechanismTab(tab)
-                window.history.replaceState(null, '', `#${tab}`)
-              }}
-              onGoQuickstart={() => handleNavigate('quickstart')}
-            />
-          )}
-          {activeNav === 'playbooks' && (
-            <PlaybooksView
-              initialPlaybookId={highlightedItem}
-              onGoQuickstart={() => handleNavigate('quickstart')}
-            />
-          )}
-          {activeNav === 'reference' && (
-            <ReferenceHubView
-              activeTab={referenceTab}
-              onChangeTab={(tab) => {
-                setReferenceTab(tab)
-                window.history.replaceState(null, '', `#${tab}`)
-              }}
-              initialSkillId={highlightedItem}
-            />
-          )}
-          {activeNav === 'toolkit' && (
-            <ToolkitHubView
-              activeTab={toolkitTab}
-              onChangeTab={(tab) => {
-                setToolkitTab(tab)
-                window.history.replaceState(null, '', `#${tab}`)
-              }}
-              onGoQuickstart={() => handleNavigate('quickstart')}
-            />
+          ) : (
+            <>
+              {activeNav === 'overview' && (
+                <OverviewDashboard
+                  onNavigate={handleNavigatePstack}
+                  onStartHarnessLab={handleStartHarnessLab}
+                  onOpenWeChat={() => setWeChatOpen(true)}
+                />
+              )}
+              {activeNav === 'quickstart' && (
+                <QuickstartView
+                  completedSteps={completedSteps}
+                  initialHarness={selectedHarness}
+                  onToggleStepComplete={handleToggleStepComplete}
+                  onResetProgress={handleResetQuickstart}
+                  onNavigate={handleNavigatePstack}
+                />
+              )}
+              {activeNav === 'mechanism' && (
+                <MechanismHubView
+                  activeTab={mechanismTab}
+                  onChangeTab={(tab) => {
+                    setMechanismTab(tab)
+                    window.history.replaceState(null, '', `#/pstack/${tab}`)
+                  }}
+                  onGoQuickstart={() => handleNavigatePstack('quickstart')}
+                />
+              )}
+              {activeNav === 'playbooks' && (
+                <PlaybooksView
+                  initialPlaybookId={highlightedItem}
+                  onGoQuickstart={() => handleNavigatePstack('quickstart')}
+                />
+              )}
+              {activeNav === 'reference' && (
+                <ReferenceHubView
+                  activeTab={referenceTab}
+                  onChangeTab={(tab) => {
+                    setReferenceTab(tab)
+                    window.history.replaceState(null, '', `#/pstack/${tab}`)
+                  }}
+                  initialSkillId={highlightedItem}
+                />
+              )}
+              {activeNav === 'toolkit' && (
+                <ToolkitHubView
+                  activeTab={toolkitTab}
+                  onChangeTab={(tab) => {
+                    setToolkitTab(tab)
+                    window.history.replaceState(null, '', `#/pstack/${tab}`)
+                  }}
+                  onGoQuickstart={() => handleNavigatePstack('quickstart')}
+                />
+              )}
+            </>
           )}
         </main>
 
         <footer className="mt-auto border-t border-[#EAEFF4] bg-white/70 py-5 px-6 text-center text-[12.5px] text-[#7C8FAC]">
-          <div className="max-w-[1260px] mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div
+            className={`${
+              scope === 'hub' ? 'max-w-[1200px]' : 'max-w-[1260px]'
+            } mx-auto flex flex-wrap items-center justify-between gap-2`}
+          >
             <span>
-              <strong className="text-[#2A3547]">深入浅出 pstack</strong> · 作者{' '}
+              <strong className="text-[#2A3547]">
+                {PLATFORM_BRAND} · {PLATFORM_SUBTITLE}
+              </strong>{' '}
+              · 作者{' '}
               <a
                 href={AUTHOR_GITHUB_URL}
                 target="_blank"
@@ -254,18 +304,31 @@ export default function App() {
                 className="text-[#5D87FF] hover:underline font-semibold"
               >
                 {AUTHOR_NAME} (@{AUTHOR_GITHUB_HANDLE})
-              </a>{' '}
-              · 基于{' '}
-              <a
-                href={PSTACK_REPO_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="text-[#5D87FF] hover:underline font-mono"
-              >
-                cursor/plugins/pstack
               </a>
+              {scope === 'track' && (
+                <>
+                  {' '}
+                  · 专题源码{' '}
+                  <a
+                    href={PSTACK_REPO_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[#5D87FF] hover:underline font-mono"
+                  >
+                    cursor/plugins/pstack
+                  </a>
+                </>
+              )}
             </span>
             <span className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={handleOpenWhatsNew}
+                className="text-[#5D87FF] hover:underline font-semibold cursor-pointer"
+              >
+                更新动态
+              </button>
+              <span>·</span>
               <button
                 type="button"
                 onClick={() => setWeChatOpen(true)}
@@ -290,7 +353,13 @@ export default function App() {
       <GlobalSearchModal
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
-        onNavigate={handleNavigate}
+        onNavigate={handleNavigatePstack}
+      />
+
+      <WhatsNewModal
+        open={whatsNewOpen}
+        onClose={handleCloseWhatsNew}
+        onSelectEntry={handleSelectChangelogEntry}
       />
 
       <WeChatModal open={weChatOpen} onClose={() => setWeChatOpen(false)} />

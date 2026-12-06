@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 import {
   Activity,
+  ArrowLeft,
   BookOpen,
   GitBranch,
   Github,
@@ -18,6 +19,7 @@ import {
   AUTHOR_NAME,
   AUTHOR_WECHAT_QR,
 } from '../../data/pstackData'
+import { PLATFORM_BRAND, PLATFORM_SUBTITLE } from '../../data/tracksRegistry'
 
 interface NavItem {
   id: PrimaryNavId
@@ -32,7 +34,7 @@ interface NavGroup {
 }
 
 /**
- * 遵循 Diátaxis + Learn/Reference 二分 + MECE + 希克定律（3 组 6 项）+ Dark Cockpit（仅留动态进度灯）
+ * pstack 专题内极简 3 组 6 项导航（小白零黑话 + Dark Cockpit 唯一动态进度灯）
  */
 const NAV_GROUPS: NavGroup[] = [
   {
@@ -61,6 +63,7 @@ const NAV_GROUPS: NavGroup[] = [
 interface SidebarProps {
   activeNav: PrimaryNavId
   onSelect: (id: PrimaryNavId) => void
+  onGoHub: () => void
   mobileOpen: boolean
   onCloseMobile: () => void
   onOpenWeChat: () => void
@@ -68,11 +71,12 @@ interface SidebarProps {
 }
 
 /**
- * 极简 260px 左侧导航栏（桌面端固定，移动端一屏收完无需滚动）
+ * 专题内极简 260px 左侧导航栏（桌面端固定，移动端一屏收完无需滚动）
  */
 export function Sidebar({
   activeNav,
   onSelect,
+  onGoHub,
   mobileOpen,
   onCloseMobile,
   onOpenWeChat,
@@ -80,12 +84,12 @@ export function Sidebar({
 }: SidebarProps) {
   const navContent = (
     <div className="flex flex-col h-full bg-white border-r border-[#EAEFF4]">
-      {/* 品牌 Logo 区 */}
+      {/* 平台品牌 Logo 区（点击回总站专题广场） */}
       <div className="h-[64px] px-5 flex items-center justify-between shrink-0">
         <button
           type="button"
           onClick={() => {
-            onSelect('overview')
+            onGoHub()
             onCloseMobile()
           }}
           className="flex items-center gap-3 cursor-pointer text-left"
@@ -95,10 +99,10 @@ export function Sidebar({
           </div>
           <div>
             <div className="text-[15.5px] font-extrabold text-[#2A3547] tracking-tight leading-tight">
-              深入浅出 pstack
+              {PLATFORM_BRAND}
             </div>
             <div className="text-[11px] text-[#7C8FAC] font-medium">
-              AI 工程施工手册
+              {PLATFORM_SUBTITLE}
             </div>
           </div>
         </button>
@@ -113,11 +117,31 @@ export function Sidebar({
         </button>
       </div>
 
+      {/* 返回总站快捷胶囊 */}
+      <div className="px-3.5 pb-1 shrink-0">
+        <button
+          type="button"
+          onClick={() => {
+            onGoHub()
+            onCloseMobile()
+          }}
+          className="w-full flex items-center justify-between px-3 py-2 rounded-[9px] bg-[#F6F9FC] hover:bg-[#ECF2FF] text-[12.5px] font-semibold text-[#5A6A85] hover:text-[#5D87FF] transition-colors cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <ArrowLeft className="w-3.5 h-3.5" />
+            返回全部专题
+          </span>
+          <span className="text-[10.5px] font-bold px-1.5 py-0.5 rounded bg-white text-[#5D87FF] border border-[#EAEFF4]">
+            pstack
+          </span>
+        </button>
+      </div>
+
       {/* 3 组 6 项清晰导航 */}
-      <nav className="flex-1 overflow-y-auto sidebar-scroll px-3.5 py-3 space-y-6">
+      <nav className="flex-1 overflow-y-auto sidebar-scroll px-3.5 py-2.5 space-y-5">
         {NAV_GROUPS.map((group) => (
           <div key={group.title}>
-            <div className="px-3 mb-2 text-[11.5px] font-bold tracking-wide text-[#7C8FAC]">
+            <div className="px-3 mb-1.5 text-[11.5px] font-bold tracking-wide text-[#7C8FAC]">
               {group.title}
             </div>
             <ul className="space-y-1">
@@ -133,7 +157,7 @@ export function Sidebar({
                         onSelect(item.id)
                         onCloseMobile()
                       }}
-                      className={`w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-[9px] text-[13.5px] font-medium transition-all cursor-pointer ${
+                      className={`w-full flex items-center justify-between gap-2.5 px-3.5 py-2 rounded-[9px] text-[13.5px] font-medium transition-all cursor-pointer ${
                         isActive
                           ? 'bg-[#5D87FF] text-white shadow-[0_6px_16px_rgba(93,135,255,0.3)]'
                           : 'text-[#2A3547] hover:bg-[#ECF2FF]/70 hover:text-[#5D87FF]'

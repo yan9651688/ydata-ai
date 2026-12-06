@@ -1,6 +1,42 @@
 /**
- * 深入浅出 pstack — 核心前端领域模型类型定义
+ * YDATA AI · 深入浅出 AI 编程 — 核心前端领域模型类型定义
  */
+
+export type PlatformScope = 'hub' | 'track'
+
+export type TrackId = 'pstack' | 'skill-workshop' | 'harness-lab' | 'prompt-patterns'
+
+export type TrackStatus = 'live' | 'planned'
+
+export interface TrackManifest {
+  id: TrackId
+  title: string
+  shortTitle: string
+  badge: string
+  tagline: string
+  description: string
+  status: TrackStatus
+  accentColor: string
+  accentBg: string
+  routeHash: string
+  iconKey: 'layers' | 'sparkles' | 'terminal' | 'book'
+  stats?: string[]
+  plannedTopics?: string[]
+  estimatedNote?: string
+}
+
+export interface ChangelogEntry {
+  id: string
+  date: string
+  tag: string
+  tagColor: string
+  tagBg: string
+  title: string
+  summary: string
+  ctaLabel: string
+  targetHash: string
+  targetHighlightId?: string
+}
 
 export type PrimaryNavId =
   | 'overview'

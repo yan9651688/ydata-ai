@@ -45,7 +45,7 @@ export function WeChatModal({ open, onClose }: WeChatModalProps) {
               <h3 className="text-[15px] font-bold text-[#2A3547] leading-tight">
                 添加作者微信 · {AUTHOR_NAME}
               </h3>
-              <p className="text-[11.5px] text-[#5A6A85]">探讨 pstack、AI Coding 与工程实战</p>
+              <p className="text-[11.5px] text-[#5A6A85]">YDATA AI · 交流 AI 编程、Skill 与催更新专题</p>
             </div>
           </div>
           <button
