@@ -6,38 +6,36 @@ import type { TrackId, TrackManifest } from '../types'
  */
 export const PLATFORM_BRAND = 'YDATA AI'
 export const PLATFORM_SUBTITLE = '深入浅出 AI 编程'
-export const PLATFORM_TAGLINE = '把硬核 AI 工程方法、高频 Skill 与真机实操拆成小白也能马上跑通的中文手册'
+export const PLATFORM_TAGLINE = '少废话，直接上手的 AI 工程手册与高赞长文研读'
 
 export const TRACKS_REGISTRY: TrackManifest[] = [
   {
     id: 'pstack',
     title: 'pstack 施工手册',
     shortTitle: 'pstack',
-    badge: '已上线 · 首个专题',
+    badge: '已上线',
     tagline: '给 AI 一套施工手册，少写垃圾代码',
-    description:
-      '拆解开源工程插件 pstack 的全部 60 个技能、22 套标准流程、24 条开发规矩与 TLA+/Lean 4 验证体系，附带 Google Antigravity × Codex CLI 5 分钟真机实操。',
+    description: '60 个技能、22 套流程与 5 分钟双工具实操。',
     status: 'live',
     accentColor: '#5D87FF',
     accentBg: '#ECF2FF',
     routeHash: '#/pstack/overview',
     iconKey: 'layers',
-    stats: ['5 分钟真机实操', '60 个技能清单', '22 套匹配流程', '24 条开发规矩'],
+    stats: ['5 分钟实操', '60 技能', '22 流程'],
   },
   {
     id: 'reading',
     title: '高赞长文研读',
     shortTitle: '高赞研读',
-    badge: '已上线 · 每周一更新',
-    tagline: '2022~2026 严滤高赞长文，极简精读与去 AI 味拆解',
-    description:
-      '聚焦提升财商、情商、智商的深度中文长文，按 2022~2026 年份与经典库划分，严滤 AI 套话与低质水文；采用极简两栏阅读界面，拆解骨架与感悟笔记收进按需抽屉，沉浸精读零打扰。',
+    badge: '每周一更新',
+    tagline: '2022–2026 严滤财商、情商、智商长文',
+    description: '133 篇高赞精选，极简两栏阅读与按需拆解。',
     status: 'live',
     accentColor: '#1677FF',
     accentBg: '#E6F4FF',
     routeHash: '#/reading',
     iconKey: 'book',
-    stats: ['133 篇精选长文', '2022~2026 分年', '财商 · 情商 · 智商', '按需拆解与笔记'],
+    stats: ['133 篇', '2022–2026', '极简拆解'],
   },
   {
     id: 'skill-workshop',
