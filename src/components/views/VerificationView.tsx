@@ -25,10 +25,7 @@ export function VerificationView({ onGoQuickstart }: VerificationViewProps) {
   return (
     <div className="space-y-6 animate-fade-up">
       <PlainEnglishIntro
-        image="./images/doodle-proof.jpg"
-        badge="30 秒大白话导读"
-        headline="别听 AI 嘴上说“改好了”，让它拿出修前修后的真凭实据"
-        plainText="普通页面和接口靠真机脚本跑一遍验收；最容易出大事故的并发、锁和状态机，则用程序做数学穷举检查。同类错误出现第二次时，直接写成编译器或检查脚本，不靠口头提醒。"
+        headline="一句话看懂：常规功能跑真机，高危并发跑数学证明，同类错直接写进脚本。"
         onGoQuickstart={onGoQuickstart}
       />
       <DualTrackVerification />

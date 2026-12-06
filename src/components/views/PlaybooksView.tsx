@@ -69,10 +69,7 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
   return (
     <div className="space-y-6 animate-fade-up">
       <PlainEnglishIntro
-        image="./images/doodle-dispatcher.jpg"
-        badge="30 秒大白话导读"
-        headline="你不用背 22 套流程名字，只管说清要干嘛，总管自己选路线"
-        plainText="Playbook 就是 22 份现成的标准施工单（修 Bug 单、做新功能单、通宵合并单……）。在下面随便打一句你的真实需求，立刻就能看到总管会按哪一套流程带你走。"
+        headline="一句话看懂：不用背 22 套流程名，打一句真实需求，看总管给你选哪套。"
         onGoQuickstart={onGoQuickstart}
       />
       {/* 交互式 Playbook 路由模拟器 */}

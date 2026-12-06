@@ -88,10 +88,7 @@ export function ModelsBudgetView({ onGoQuickstart }: ModelsBudgetViewProps) {
   return (
     <div className="space-y-6 animate-fade-up">
       <PlainEnglishIntro
-        image="./images/doodle-reviewers.jpg"
-        badge="30 秒大白话导读"
-        headline="平时主力干活快准稳，重要决策叫三家不同模型互相挑刺"
-        plainText="不想烧太多额度？直接点下面三档预算里的 Medium（均衡）或 Small（省钱），系统会自动把 9 个角色全部降档，并生成可直接复制使用的规则文件。"
+        headline="一句话看懂：平时主力快准稳，点下方三档预算自动降档并导出配置文件。"
         onGoQuickstart={onGoQuickstart}
       />
       {/* 三大模型家族职责分工 */}

@@ -1,49 +1,33 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Sparkles } from 'lucide-react'
 
 interface PlainEnglishIntroProps {
-  image: string
-  badge: string
+  image?: string
+  badge?: string
   headline: string
-  plainText: string
+  plainText?: string
   onGoQuickstart?: () => void
 }
 
 /**
- * 30 秒大白话导读卡（配手绘涂鸦图），挂在偏专业的深度专题页顶部，让小白先看懂人话再看原理
+ * 超薄单行大白话导读条（砍掉大横幅占屏，让交互架构图稳居首屏中央）
  */
-export function PlainEnglishIntro({
-  image,
-  badge,
-  headline,
-  plainText,
-  onGoQuickstart,
-}: PlainEnglishIntroProps) {
+export function PlainEnglishIntro({ headline, onGoQuickstart }: PlainEnglishIntroProps) {
   return (
-    <div className="modernize-card p-5 bg-gradient-to-r from-[#FAFBFD] via-white to-[#ECF2FF]/50 border border-[#EAEFF4]">
-      <div className="flex flex-col sm:flex-row items-center gap-5">
-        <div className="w-full sm:w-[210px] shrink-0 rounded-xl border border-[#EAEFF4] bg-white p-1.5">
-          <img src={image} alt={headline} className="w-full h-auto rounded-lg block" />
-        </div>
-        <div className="flex-1 min-w-0 space-y-1.5 text-center sm:text-left">
-          <span className="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#ECF2FF] text-[#5D87FF]">
-            {badge}
-          </span>
-          <h2 className="text-[17.5px] font-extrabold text-[#2A3547] leading-snug">{headline}</h2>
-          <p className="text-[13.5px] text-[#475569] leading-relaxed">{plainText}</p>
-          {onGoQuickstart && (
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={onGoQuickstart}
-                className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#02B3A9] hover:text-[#027A74] cursor-pointer"
-              >
-                不想看原理？直接去 5 分钟真机实操
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          )}
-        </div>
+    <div className="rounded-xl bg-[#ECF2FF]/70 border border-[#5D87FF]/20 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[13px]">
+      <div className="flex items-center gap-2 text-[#2A3547] font-medium min-w-0">
+        <Sparkles className="w-4 h-4 text-[#5D87FF] shrink-0" />
+        <span className="truncate sm:whitespace-normal">{headline}</span>
       </div>
+      {onGoQuickstart && (
+        <button
+          type="button"
+          onClick={onGoQuickstart}
+          className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#5D87FF] hover:text-[#4570EA] shrink-0 cursor-pointer"
+        >
+          5 分钟实操
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
+      )}
     </div>
   )
 }

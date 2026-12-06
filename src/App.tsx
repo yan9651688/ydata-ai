@@ -40,7 +40,6 @@ const VALID_SECTIONS: SectionId[] = [
 ]
 
 const STORAGE_STEPS_KEY = 'deep-dive-pstack:quickstart-steps'
-const STORAGE_BANNER_KEY = 'deep-dive-pstack:onboarding-dismissed'
 
 function readCompletedSteps(): number[] {
   try {
@@ -51,14 +50,6 @@ function readCompletedSteps(): number[] {
     return parsed.filter((n): n is number => typeof n === 'number' && n >= 1 && n <= 5)
   } catch {
     return []
-  }
-}
-
-function readBannerDismissed(): boolean {
-  try {
-    return window.localStorage.getItem(STORAGE_BANNER_KEY) === '1'
-  } catch {
-    return false
   }
 }
 
@@ -78,7 +69,6 @@ export default function App() {
   const [weChatOpen, setWeChatOpen] = useState(false)
   const [highlightedItem, setHighlightedItem] = useState<string | undefined>(undefined)
   const [completedSteps, setCompletedSteps] = useState<number[]>(readCompletedSteps)
-  const [bannerDismissed, setBannerDismissed] = useState<boolean>(readBannerDismissed)
   const [selectedHarness, setSelectedHarness] = useState<HarnessId>('antigravity')
 
   const handleStartHarnessLab = (harness: HarnessId) => {
@@ -107,19 +97,8 @@ export default function App() {
 
   const handleResetQuickstart = () => {
     setCompletedSteps([])
-    setBannerDismissed(false)
     try {
       window.localStorage.removeItem(STORAGE_STEPS_KEY)
-      window.localStorage.removeItem(STORAGE_BANNER_KEY)
-    } catch {
-      // 忽略隐私模式写入限制
-    }
-  }
-
-  const handleDismissBanner = () => {
-    setBannerDismissed(true)
-    try {
-      window.localStorage.setItem(STORAGE_BANNER_KEY, '1')
     } catch {
       // 忽略隐私模式写入限制
     }
@@ -179,9 +158,6 @@ export default function App() {
               onNavigate={handleNavigate}
               onStartHarnessLab={handleStartHarnessLab}
               onOpenWeChat={() => setWeChatOpen(true)}
-              showOnboardingBanner={!bannerDismissed && completedSteps.length < 5}
-              quickstartCompletedCount={completedSteps.length}
-              onDismissOnboarding={handleDismissBanner}
             />
           )}
           {activeSection === 'quickstart' && (

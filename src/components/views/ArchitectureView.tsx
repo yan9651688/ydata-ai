@@ -14,10 +14,7 @@ export function ArchitectureView({ onGoQuickstart }: ArchitectureViewProps) {
   return (
     <div className="space-y-6 animate-fade-up">
       <PlainEnglishIntro
-        image="./images/doodle-toolbox.jpg"
-        badge="30 秒大白话导读"
-        headline="为什么装了 59 个技能，AI 反而更聪明、不犯迷糊？"
-        plainText="把 59 条规矩全倒在桌上，AI 脑容量瞬间被占满。pstack 把其中 58 把工具默认锁在工具箱里，平时零打扰，只有你叫总管 /poteto-mode 干活时，才掏出当前任务要用的那 2–3 把。"
+        headline="一句话看懂：58/59 技能默认收在工具箱里，叫 /poteto-mode 才按需拿取。"
         onGoQuickstart={onGoQuickstart}
       />
       <FiveLayerArchitecture />
