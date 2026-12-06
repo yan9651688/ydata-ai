@@ -31,7 +31,7 @@ export function ReferenceHubView({
           }`}
         >
           <BookOpen className="w-4 h-4" />
-          59 技能词典
+          59 个技能清单
         </button>
 
         <button
@@ -44,7 +44,7 @@ export function ReferenceHubView({
           }`}
         >
           <Compass className="w-4 h-4" />
-          24 条工程原则
+          24 条开发规矩
         </button>
       </div>
 

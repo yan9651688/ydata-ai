@@ -74,15 +74,15 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
       />
       {/* 交互式 Playbook 路由模拟器 */}
       <div className="modernize-card p-6 bg-gradient-to-r from-[#ECF2FF]/75 via-white to-[#E6FFFA]/60 border border-[#5D87FF]/20">
-        <div className="flex items-center gap-2 text-[#5D87FF] text-[12px] font-bold uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-[#5D87FF] text-[12px] font-bold tracking-wider">
           <Wand2 className="w-4 h-4" />
-          交互模拟器 · 看看 /poteto-mode 会如何路由你的任务
+          互动小实验 · 看看总管会给你的需求配哪套流程
         </div>
         <h2 className="text-[20px] font-bold text-[#2A3547] mt-1.5">
-          Playbook 意图路由推演器
+          输入你的需求，看总管怎么选流程
         </h2>
         <p className="text-[13px] text-[#5A6A85] mt-0.5">
-          输入任意开发需求或点击下方示例，实时观察中枢如何命中 22 套流程中的唯一最佳 Playbook：
+          打一句你想让 AI 做的事，或直接点下面的例子，看看它会从 22 套标准流程里挑哪一套：
         </p>
 
         <div className="mt-4 flex flex-col sm:flex-row gap-2.5">

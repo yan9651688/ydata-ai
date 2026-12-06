@@ -31,7 +31,7 @@ export function ToolkitHubView({
           }`}
         >
           <Cpu className="w-4 h-4" />
-          三模型预算配置
+          怎么选 AI 模型
         </button>
 
         <button
@@ -44,7 +44,7 @@ export function ToolkitHubView({
           }`}
         >
           <Terminal className="w-4 h-4" />
-          提示词与落地清单
+          提问模板与清单
         </button>
       </div>
 

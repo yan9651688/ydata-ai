@@ -434,10 +434,10 @@ export function QuickstartView({
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-[#EAEFF4]">
             {[
-              { id: 'playbooks' as SectionId, title: 'Playbook 模拟器', icon: GitBranch, color: '#02B3A9' },
-              { id: 'models' as SectionId, title: '三模型预算器', icon: Cpu, color: '#7C5CFC' },
-              { id: 'architecture' as SectionId, title: '五层架构图', icon: Layers, color: '#5D87FF' },
-              { id: 'skills' as SectionId, title: '59 技能词典', icon: BookOpen, color: '#FFAE1F' },
+              { id: 'playbooks' as SectionId, title: '需求匹配流程', icon: GitBranch, color: '#02B3A9' },
+              { id: 'models' as SectionId, title: '怎么选 AI 模型', icon: Cpu, color: '#7C5CFC' },
+              { id: 'architecture' as SectionId, title: '干活原理图解', icon: Layers, color: '#5D87FF' },
+              { id: 'skills' as SectionId, title: '技能与规矩速查', icon: BookOpen, color: '#FFAE1F' },
             ].map((nav) => {
               const Icon = nav.icon
               return (

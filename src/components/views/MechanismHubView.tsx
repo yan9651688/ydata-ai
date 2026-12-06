@@ -13,10 +13,10 @@ interface MechanismHubViewProps {
 }
 
 const TABS: { id: MechanismTab; label: string; icon: typeof Layers }[] = [
-  { id: 'architecture', label: '五层架构', icon: Layers },
-  { id: 'multi-agent', label: '多代理协同', icon: Network },
-  { id: 'verification', label: '双轨验证与门禁', icon: ShieldCheck },
-  { id: 'philosophy', label: '核心哲学与演进', icon: Sparkles },
+  { id: 'architecture', label: '五层怎么配合', icon: Layers },
+  { id: 'multi-agent', label: '多个 AI 怎么分工', icon: Network },
+  { id: 'verification', label: '做完怎么验收', icon: ShieldCheck },
+  { id: 'philosophy', label: '为什么要这样设计', icon: Sparkles },
 ]
 
 /**

@@ -4,12 +4,12 @@ import type { PrimaryNavId } from '../../types'
 import { AUTHOR_GITHUB_HANDLE, AUTHOR_GITHUB_URL } from '../../data/pstackData'
 
 const NAV_TITLES: Record<PrimaryNavId, string> = {
-  overview: '首页总览',
-  quickstart: '5 分钟真机实操',
-  mechanism: '工作原理与演进',
-  playbooks: '场景路由模拟器',
-  reference: '技能与原则词典',
-  toolkit: '预算与提示词工具',
+  overview: '快速看懂',
+  quickstart: '5 分钟跟着做',
+  mechanism: '干活原理图解',
+  playbooks: '需求匹配流程',
+  reference: '技能与规矩速查',
+  toolkit: '选模型与写提问',
 }
 
 interface TopHeaderProps {

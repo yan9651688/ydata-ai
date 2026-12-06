@@ -37,24 +37,24 @@ interface NavGroup {
  */
 const NAV_GROUPS: NavGroup[] = [
   {
-    title: '开始使用',
+    title: '新手入门',
     items: [
-      { id: 'overview', label: '首页总览', icon: LayoutDashboard },
-      { id: 'quickstart', label: '5 分钟真机实操', icon: Rocket, dynamicProgress: true },
+      { id: 'overview', label: '快速看懂', icon: LayoutDashboard },
+      { id: 'quickstart', label: '5 分钟跟着做', icon: Rocket, dynamicProgress: true },
     ],
   },
   {
-    title: '理解机制',
+    title: '它怎么干活',
     items: [
-      { id: 'mechanism', label: '工作原理与演进', icon: Layers },
-      { id: 'playbooks', label: '场景路由模拟器', icon: GitBranch },
+      { id: 'mechanism', label: '干活原理图解', icon: Layers },
+      { id: 'playbooks', label: '需求匹配流程', icon: GitBranch },
     ],
   },
   {
-    title: '工具与词典',
+    title: '工具与速查',
     items: [
-      { id: 'reference', label: '技能与原则词典', icon: BookOpen },
-      { id: 'toolkit', label: '预算与提示词工具', icon: SlidersHorizontal },
+      { id: 'reference', label: '技能与规矩速查', icon: BookOpen },
+      { id: 'toolkit', label: '选模型与写提问', icon: SlidersHorizontal },
     ],
   },
 ]

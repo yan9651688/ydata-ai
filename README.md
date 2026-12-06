@@ -47,16 +47,16 @@ flowchart TD
 
 ## 交互模块地图
 
-左侧导航按 Diátaxis 与 Learn/Reference 二分组织为 3 组 6 项（`开始使用`、`理解机制`、`工具与词典`），所有既有细分锚点均自动映射到对应页内分段标签，确保零断链。
+左侧导航按新手认知顺序组织为 3 组 6 项（`新手入门`、`它怎么干活`、`工具与速查`），所有既有细分锚点均自动映射到对应页内分段标签，确保零断链。
 
 | 一级入口 | 覆盖锚点 | 解决的问题 |
 | :--- | :--- | :--- |
-| 首页总览 | `#overview` | 双 Harness 等权重实操入口、4 张 Codex CLI 中文标注涂鸦速懂图与核心数据面板 |
-| 5 分钟真机实操 | `#quickstart` | Google Antigravity 与 Codex CLI 等权重 5 步真机实操（安装、真实 150% Bug 复现、5 要素拼装、修前修后对比与救场口令） |
-| 工作原理与演进 | `#mechanism` (`#architecture` / `#multi-agent` / `#verification` / `#philosophy`) | 页内 4 分段承接五层架构图、多代理协同拓扑、双轨验证与五级防御阶梯、核心哲学与演进 |
-| 场景路由模拟器 | `#playbooks` | 输入真实需求实时推演 22 套 Playbook 流程与验收证据 |
-| 技能与原则词典 | `#reference` (`#skills` / `#principles`) | 页内 2 分段检索全部 59 个技能与 24 条工程原则 |
-| 预算与提示词工具 | `#toolkit` (`#models` / `#practice`) | 页内 2 分段提供三模型预算配置器（一键导出 `pstack-models.mdc`）与 Bad/Good 提示词和 10 步落地清单 |
+| 快速看懂 | `#overview` | 双 Harness 等权重实操入口、4 张 Codex CLI 中文标注涂鸦速懂图与核心数据面板 |
+| 5 分钟跟着做 | `#quickstart` | Google Antigravity 与 Codex CLI 等权重 5 步真机实操（安装、真实 150% Bug 复现、5 要素拼装、修前修后对比与救场口令） |
+| 干活原理图解 | `#mechanism` (`#architecture` / `#multi-agent` / `#verification` / `#philosophy`) | 页内 4 分段承接五层怎么配合、多个 AI 怎么分工、做完怎么验收、为什么要这样设计 |
+| 需求匹配流程 | `#playbooks` | 打一句真实需求，看总管从 22 套标准流程中自动挑出哪一套及对应验收证据 |
+| 技能与规矩速查 | `#reference` (`#skills` / `#principles`) | 页内 2 分段检索全部 59 个技能清单与 24 条开发规矩 |
+| 选模型与写提问 | `#toolkit` (`#models` / `#practice`) | 页内 2 分段提供 AI 模型档位配置器（一键导出 `pstack-models.mdc`）与提问模板和 10 步落地清单 |
 
 ## 数据溯源与边界
 
