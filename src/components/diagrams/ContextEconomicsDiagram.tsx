@@ -1,6 +1,6 @@
 /**
  * 图 2：上下文经济学对比图 + worker.md 子代理指令注入协议可视化
- * 直观揭示 pstack 为何能塞下 59 个技能却不拖垮模型注意力
+ * 直观揭示 pstack 为何能塞下 60 个技能却不拖垮模型注意力
  */
 export function ContextEconomicsDiagram() {
   return (
@@ -10,7 +10,7 @@ export function ContextEconomicsDiagram() {
           核心理解图 02
         </span>
         <h3 className="text-[20px] font-bold text-[#2A3547] mt-2">
-          上下文经济学：为什么 58 / 59 个技能默认“静默”？
+          上下文经济学：为什么 59 / 60 个技能默认“静默”？
         </h3>
         <p className="text-[13.5px] text-[#5A6A85] mt-0.5">
           对比“传统全量规则堆砌”与“pstack 漏斗式渐进披露 + worker.md 跨代理透传协议”的本质差异
@@ -131,7 +131,7 @@ export function ContextEconomicsDiagram() {
               开销 15%
             </text>
             <text x="20" y="194" className="fill-[#5A6A85] text-[10.5px]">
-              这就是 pstack 能容纳 59 个技能、29,509 词却不失控的底层结构密码。
+              这就是 pstack 能容纳 60 个技能、30,174 词却不失控的底层结构密码。
             </text>
           </svg>
         </div>

@@ -6,13 +6,13 @@ export function DualTrackVerification() {
     <div className="modernize-card p-6">
       <div className="mb-5">
         <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-[#7C5CFC] bg-[#F3F0FF] px-2.5 py-1 rounded-full">
-          v0.15.50 重大演进 · 理解图 05
+          核心架构 · 理解图 05
         </span>
         <h3 className="text-[20px] font-bold text-[#2A3547] mt-2">
           双轨验证体系：实机行为取证 × TLA+/Lean 4 形式化证明
         </h3>
         <p className="text-[13.5px] text-[#5A6A85] mt-0.5">
-          为什么 v0.15.50 的脚本代码量从 ~7,000 行跃升至 22,236 行？其中 18,185 行专门用于构建形式化验证与状态图可视化管线
+          为什么 pstack 的脚本代码量从 ~7,000 行跃升至 22,236 行？其中 18,185 行专门用于构建形式化验证与状态图可视化管线
         </p>
       </div>
 

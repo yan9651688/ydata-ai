@@ -15,7 +15,7 @@ export const PLAYBOOK_GROUP_LABELS: Record<
 const PB_BASE = 'https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks'
 
 /**
- * pstack v0.15.50 全部 22 套 Playbooks（词数 100% 源自真实源码统计）
+ * pstack 最新主干全部 22 套 Playbooks（词数 100% 源自真实源码统计）
  */
 export const PLAYBOOKS: PlaybookItem[] = [
   {
@@ -207,19 +207,19 @@ export const PLAYBOOKS: PlaybookItem[] = [
   },
   {
     id: 'eval',
-    zhTitle: '技能/提示词盲评实验',
+    zhTitle: '技能/提示词盲评与消融实验',
     group: 'skill-eval',
-    words: 414,
-    triggerScenario: '验证改动某个 skill 或 prompt 后，代理行为是否真的变好而非心理安慰',
+    words: 630,
+    triggerScenario: '验证改动某个 skill、规则文档或 prompt 后，代理行为是否真的变好而非心理安慰',
     steps: [
-      '构造对照组（旧版）与实验组（新版）的同一批代表性任务集',
-      '使用 swarm 并行运行样本，隐藏版本标签由跨厂商裁判盲评',
-      '检查统计显著性与具体失败案例（Explain the Number）',
-      '仅在盲评显著胜出时合入改动，否则回滚',
+      '开跑前先预注册（Preregister）评估指标、淘汰线与晋升门槛，并设阴性对照防过拟合',
+      '对多条改动做留一法/精简消融（Ablation），同 (task, model) 单元跑 k≥2 次独立重复测 pass^k',
+      '先跑确定性检查，主观维度再交由跨厂商盲审裁判打分（彻底隐去分支名、提交号与模型名）',
+      '核查真实逐字稿确认零污染（实验组确实读了文件、对照组未偷看其他分支），达标才保留',
     ],
-    skillsInvoked: ['swarm', 'benchmark-checklist', 'show-me-your-work'],
-    evidenceRequired: '盲评胜率统计 + 典型正负样本差异对比',
-    sampleKeywords: ['评测', 'eval', '盲评', 'AB测试', '对比效果', 'prompt评估'],
+    skillsInvoked: ['arena', 'no-prose', 'benchmark-checklist', 'show-me-your-work'],
+    evidenceRequired: 'A/B/C 对照计分卡、pass^k 波动范围、逐字稿零泄漏核查记录与晋升/裁剪结论',
+    sampleKeywords: ['评测', 'eval', '盲评', '消融', 'AB测试', '对比效果', 'prompt评估', 'no-prose', '删文档'],
     githubPath: `${PB_BASE}/eval.md`,
   },
   {

@@ -17,7 +17,6 @@ import {
   AUTHOR_NAME,
   PROJECT_REPO_URL,
   PSTACK_REPO_URL,
-  PSTACK_VERSION,
 } from './data/pstackData'
 
 const STORAGE_STEPS_KEY = 'deep-dive-pstack:quickstart-steps'
@@ -263,7 +262,7 @@ export default function App() {
                 rel="noreferrer"
                 className="text-[#5D87FF] hover:underline font-mono"
               >
-                cursor/plugins/pstack ({PSTACK_VERSION})
+                cursor/plugins/pstack
               </a>
             </span>
             <span className="flex items-center gap-3">

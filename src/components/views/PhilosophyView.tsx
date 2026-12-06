@@ -3,7 +3,7 @@ import { EvolutionTimelineCard } from '../charts/ModernizeCharts'
 import { FileCode2, FolderTree, Sparkles } from 'lucide-react'
 
 /**
- * 核心哲学与版本演进视图：深入揭示 pstack 背后的第一性原理 + v0.15.25 → v0.15.50 跃迁
+ * 核心哲学与架构演进视图：深入揭示 pstack 背后的第一性原理与关键阶段跃迁
  */
 export function PhilosophyView() {
   return (
@@ -53,14 +53,14 @@ export function PhilosophyView() {
         </div>
       </div>
 
-      {/* v0.15.25 vs v0.15.50 上游版本演进对比表 */}
+      {/* 早期阶段 vs 最新主干架构对比表 */}
       <div className="modernize-card p-6">
         <div className="mb-4">
           <h3 className="text-[19px] font-bold text-[#2A3547]">
-            上游版本演进对照：pstack v0.15.25 → v0.15.50
+            架构演进对照：早期双模型阶段 → 最新主干体系
           </h3>
           <p className="text-[13px] text-[#5A6A85] mt-1">
-            直接追踪 cursor/plugins/pstack 从早期双模型版本（v0.15.25）到最新主干（v0.15.50）的 25 个小版本架构跃迁。
+            追踪 cursor/plugins/pstack 从早期双模型脚本方案成长为“形式化验证 + 盲测消融剪枝”完整工程体系的关键跃迁。
           </p>
         </div>
 
@@ -69,8 +69,8 @@ export function PhilosophyView() {
             <thead>
               <tr className="border-b border-[#EAEFF4] text-[12px] font-semibold text-[#5A6A85]">
                 <th className="py-3 pr-4">演进维度</th>
-                <th className="py-3 px-4">v0.15.25（早期版本）</th>
-                <th className="py-3 px-4">v0.15.50（最新实测）</th>
+                <th className="py-3 px-4">早期阶段</th>
+                <th className="py-3 px-4">最新主干</th>
                 <th className="py-3 pl-4">深层工程意义</th>
               </tr>
             </thead>
@@ -80,8 +80,8 @@ export function PhilosophyView() {
                   <td className="py-3.5 pr-4 font-bold text-[#2A3547] whitespace-nowrap">
                     {row.dimension}
                   </td>
-                  <td className="py-3.5 px-4 text-[#5A6A85]">{row.v1525}</td>
-                  <td className="py-3.5 px-4 font-semibold text-[#5D87FF]">{row.v1550}</td>
+                  <td className="py-3.5 px-4 text-[#5A6A85]">{row.early}</td>
+                  <td className="py-3.5 px-4 font-semibold text-[#5D87FF]">{row.latest}</td>
                   <td className="py-3.5 pl-4 text-[#475569] leading-relaxed">{row.insight}</td>
                 </tr>
               ))}
@@ -116,7 +116,7 @@ disable-model-invocation: true    # ① 关键开关：零污染静默
           <div className="mt-3 space-y-1.5 text-[12.5px] text-[#5A6A85]">
             <p>
               <strong className="text-[#2A3547]">① 显式调用闸门：</strong>
-              58/59 个技能均标 <code className="text-[#5D87FF]">disable-model-invocation: true</code>，由主控按需拉取。
+              59/60 个技能均标 <code className="text-[#5D87FF]">disable-model-invocation: true</code>，由主控按需拉取。
             </p>
             <p>
               <strong className="text-[#2A3547]">② 渐进式披露：</strong>
@@ -128,22 +128,23 @@ disable-model-invocation: true    # ① 关键开关：零污染静默
         <div className="modernize-card p-6">
           <div className="flex items-center gap-2 text-[#02B3A9] font-bold text-[14px] mb-3">
             <FolderTree className="w-4 h-4" />
-            pstack v0.15.50 真实目录解剖
+            pstack 源码目录解剖
           </div>
           <pre className="rounded-xl bg-[#FAFBFD] border border-[#EAEFF4] text-[#2A3547] p-4 text-[12px] font-mono leading-relaxed overflow-x-auto">
 {`pstack/
-├── plugin.json                      # 插件元信息 (v0.15.50)
+├── plugin.json                      # 插件元信息与入口声明
 ├── docs/guide/                      # 10 篇端到端实战指南
-└── skills/                          # 共 59 个技能目录
+└── skills/                          # 共 60 个技能目录
     ├── setup-pstack/SKILL.md        # 唯一 dmi=false 的配置向导
     ├── poteto-mode/
     │   ├── SKILL.md                 # 单一路由中枢 (1,719 词)
     │   ├── worker.md                # ★ 子代理强制首行注入协议
-    │   ├── playbooks/ (22 files)    # 22 套标准作业流程
+    │   ├── playbooks/ (22 files)    # 22 套标准作业流程（含预注册消融 eval）
     │   └── scripts/watch-pr/        # 4,008 行确定性 PR 看护引擎
     ├── statechart/
     │   ├── SKILL.md                 # TLA+ / Lean 4 形式化验证
     │   └── scripts/ (18,185 行 TS)  # TLC/Lean 编译与 Mermaid 渲染
+    ├── no-prose/SKILL.md            # ★ 废话文档瘦身 + 三组盲测消融剪枝
     ├── principle-* (24 dirs)        # 24 条原子工程原则叶节点
     └── ... (31 个场景专精技能)`}
           </pre>

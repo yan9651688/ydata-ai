@@ -1,23 +1,23 @@
 # 深入浅出 pstack
 
-面向工程师的原创交互式 [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) 源码剖析与学习面板，所有统计数字与机制解析均直接核验自 `pstack v0.15.50` 一手源码。
+面向工程师的原创交互式 [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) 源码剖析与学习面板，所有统计数字与机制解析均直接核验自上游最新主干一手源码。
 
 - 在线访问：[https://yan9651688.github.io/deep-dive-pstack/](https://yan9651688.github.io/deep-dive-pstack/)
 - 源码仓库：[https://github.com/yan9651688/deep-dive-pstack](https://github.com/yan9651688/deep-dive-pstack)
 
 [![深入浅出 pstack 首页仪表盘](docs/assets/overview-dashboard.png)](https://yan9651688.github.io/deep-dive-pstack/)
 
-## 核心实测数据与版本演进
+## 核心实测数据与架构演进
 
-本站直接盘点 `cursor/plugins/pstack` 最新主干（`v0.15.50`）源码，并追踪其自早期 `v0.15.25` 以来的关键结构演化。
+本站直接盘点 `cursor/plugins/pstack` 最新主干源码（已同步至上游 `0.15.51` / commit `aa9d1df`），并追踪其自早期双模型阶段以来的关键结构演化。
 
-| 剖析维度 | 早期版本 (`v0.15.25`) | 最新实测 (`v0.15.50`) |
+| 剖析维度 | 早期阶段 | 最新主干实测 |
 | :--- | :--- | :--- |
-| 技能总数 (`SKILL.md`) | 54 个（53 个禁用自动调用） | 59 个（58 个设置 `disable-model-invocation: true`，仅 `setup-pstack` 自动触发） |
-| 路由流程 (`playbooks/`) | 23 套 | 22 套（收束为 `autopilot-full` 与 `autopilot-stack` 两类自治终态） |
+| 技能总数 (`SKILL.md`) | 54 个（53 个禁用自动调用） | 60 个（59 个设置 `disable-model-invocation: true`，仅 `setup-pstack` 自动触发；含新增 `/no-prose`） |
+| 路由流程 (`playbooks/`) | 23 套 | 22 套（收束为 `autopilot-full` 与 `autopilot-stack` 两类自治终态，并升级预注册消融 `eval` 规范） |
 | 可执行脚本代码量 | 约 7,000 行 | 22,236 行（含 18,185 行 `statechart` TLA+ 与 Lean 4 管线、3,810 行 `watch-pr`） |
-| 默认模型路由 | Grok 4.7 与 Opus 5.5 | `# defaults: 3`：Opus 5.5 `-fast` 主力，Fable 5.2 / Opus 5.5 / Gemini 4 Neon 三族评审 |
-| 验证方式 | 真机实测 (`verify-<app>`) | 双轨验证：实机行为验证与 TLA+ / Lean 4 形式化模型检验 |
+| 默认模型路由 | 双模型分工 | `# defaults: 3`：Opus 5.5 `-fast` 主力，Fable 5.2 / Opus 5.5 / Gemini 4 Neon 三族评审 |
+| 验证与治理方式 | 真机实测 (`verify-<app>`) | 双轨验证（实机 + TLA+/Lean 4 形式化证明）+ `/no-prose` 三组盲测剪枝 |
 | 本站学习体验 | 静态文档阅读 | 11 个交互视图（含新手 5 分钟实战）、6 张交互式 SVG 图表、Playbook 路由模拟器、三档预算配置器与 `Cmd+K` 全局检索 |
 
 <details>
@@ -33,16 +33,16 @@
 
 ## pstack 核心调度结构
 
-`pstack` 通过单一路由入口 `/poteto-mode` 按需加载规则，避免把全部 59 个技能文件塞进普通对话上下文。子代理启动时在首行读取 `worker.md`，以同步主线程的操作约束。
+`pstack` 通过单一路由入口 `/poteto-mode` 按需加载规则，避免把全部 60 个技能文件塞进普通对话上下文。子代理启动时在首行读取 `worker.md`，以同步主线程的操作约束。
 
 ```mermaid
 flowchart TD
-    U["用户短提示 + 验收标准"] --> L1["L1 分派层: /poteto-mode 单入口 (58/59 技能静默)"]
+    U["用户短提示 + 验收标准"] --> L1["L1 分派层: /poteto-mode 单入口 (59/60 技能静默)"]
     L1 --> L2["L2 编排层: 22 套 Playbooks 写入 Todo 清单"]
     L2 --> L3["L3 协同层: architect / arena / swarm / interrogate + worker.md 注入"]
-    L3 --> L4["L4 约束层: 24 条叶节点原则 + unslop / no-comments 清洗"]
+    L3 --> L4["L4 约束层: 24 条叶节点原则 + unslop / no-comments / no-prose 清洗"]
     L4 --> L5["L5 验证与交付: verify-app + statechart (18,185 行) + watch-pr (3,810 行)"]
-    L5 -. "/correct 与 /reflect 结构化回写" .-> L1
+    L5 -. "/correct、/no-prose 与 /reflect 双向回写" .-> L1
 ```
 
 ## 交互模块地图
@@ -55,21 +55,21 @@ flowchart TD
 | 5 分钟跟着做 | `#quickstart` | Google Antigravity 与 Codex CLI 等权重 5 步真机实操（安装、真实 150% Bug 复现、5 要素拼装、修前修后对比与救场口令） |
 | 干活原理图解 | `#mechanism` (`#architecture` / `#multi-agent` / `#verification` / `#philosophy`) | 页内 4 分段承接五层怎么配合、多个 AI 怎么分工、做完怎么验收、为什么要这样设计 |
 | 需求匹配流程 | `#playbooks` | 打一句真实需求，看总管从 22 套标准流程中自动挑出哪一套及对应验收证据 |
-| 技能与规矩速查 | `#reference` (`#skills` / `#principles`) | 页内 2 分段检索全部 59 个技能清单与 24 条开发规矩 |
+| 技能与规矩速查 | `#reference` (`#skills` / `#principles`) | 页内 2 分段检索全部 60 个技能清单与 24 条开发规矩 |
 | 选模型与写提问 | `#toolkit` (`#models` / `#practice`) | 页内 2 分段提供 AI 模型档位配置器（一键导出 `pstack-models.mdc`）与提问模板和 10 步落地清单 |
 
 ## 数据溯源与边界
 
 本仓库的所有指标均来自代码静态数据文件，并可与上游源码对照核验。
 
-- 技能与原则数据：`src/data/skillsCatalog.ts`（35 个功能技能与 24 条原则，共 59 项，含每份 `SKILL.md` 精确词数）
+- 技能与原则数据：`src/data/skillsCatalog.ts`（36 个功能技能与 24 条原则，共 60 项，含每份 `SKILL.md` 精确词数）
 - 流程与路由关键词：`src/data/playbooksData.ts`（22 套 Playbooks 词数与步骤）
 - 模型角色与降档算法：`src/data/modelsData.ts`（9 个默认角色，复现 `setup-pstack` 的 `xhigh > high > medium > low` 降档规则）
 - 脚本统计与演进数据：`src/data/pstackData.ts`（5 组脚本资产共计 22,236 行）
 
 当前边界如下。
 
-- 本站呈现的是 `pstack v0.15.50` 的静态源码快照，不会在运行时动态拉取 GitHub 上游提交。
+- 本站呈现的是 `cursor/plugins/pstack` 最新主干（截至 `0.15.51` / `aa9d1df`）的静态源码快照，不会在运行时动态拉取 GitHub 上游提交。
 - Playbook 路由模拟器基于关键词权重做前端本地匹配，用于帮助理解路由逻辑，不等同于真实大模型的语义判断。
 
 ## 本地运行与构建

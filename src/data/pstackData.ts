@@ -1,9 +1,8 @@
 /**
- * pstack v0.15.50 核心一手统计数据、演进时间线、深度洞察与实践路线
- * 所有数字均直接统计自本地安装的 cursor/plugins/pstack v0.15.50 真实源码
+ * pstack 核心一手统计数据、演进时间线、深度洞察与实践路线
+ * 所有数字均直接核验自 cursor/plugins/pstack 上游最新主干真实源码
  */
 
-export const PSTACK_VERSION = 'v0.15.50'
 export const PSTACK_REPO_URL = 'https://github.com/cursor/plugins/tree/main/pstack'
 export const AUTHOR_NAME = '颜'
 export const AUTHOR_GITHUB_HANDLE = 'yan9651688'
@@ -74,10 +73,10 @@ export const DOMAIN_METRICS: DomainMetric[] = [
     key: 'meta',
     label: '自我演进与沉淀',
     shortLabel: '系统演进',
-    skillCount: 5,
-    weightScore: 62,
-    totalWords: 2740,
-    highlight: 'correct / reflect / automate-me / sharpen / make-bot-ui',
+    skillCount: 6,
+    weightScore: 68,
+    totalWords: 3405,
+    highlight: 'no-prose / correct / reflect / automate-me / make-bot-ui',
   },
   {
     key: 'principle',
@@ -112,70 +111,70 @@ export const EVOLUTION_TIMELINE: TimelineEvent[] = [
     date: '2026.05',
     title: '正式合入 cursor/plugins 仓库',
     detail: '确立单入口 /poteto-mode 路由架构，将零散提示词收敛为结构化 SKILL.md 体系。',
-    tag: 'v0.2',
+    tag: '单入口',
     color: 'primary',
   },
   {
     date: '2026.10',
-    title: 'v0.15.25（早期双模型阶段）',
-    detail: '54 个技能、23 套 Playbook、~7,000 行 Bun/TS 门禁脚本，采用 Grok 4.7 + Opus 5.5 组合。',
-    tag: 'v0.15.25',
+    title: '早期双模型与自动化脚本阶段',
+    detail: '54 个技能、23 套 Playbook、~7,000 行 Bun/TS 门禁脚本，确立实机运行取证闭环。',
+    tag: '双模型期',
     color: 'warning',
   },
   {
     date: '2026.11',
-    title: '三族跨模型评审体系落地（# defaults: 3）',
-    detail: '退役 Grok 旧默认，升级为 Opus 5.5 + Fable 5.2 + Gemini 4 Neon 三极评审面板与三档预算阶梯。',
-    tag: 'Model v3',
+    title: '三族跨模型评审体系落地',
+    detail: '升级为 Opus 5.5 + Fable 5.2 + Gemini 4 Neon 三极评审面板与三档预算阶梯。',
+    tag: '三族评审',
     color: 'success',
   },
   {
     date: '2026.12',
-    title: 'v0.15.50：跃迁至形式化验证时代',
-    detail: '扩展至 59 个技能与 22,236 行代码，内置 18,185 行 TLA+/Lean 4 statechart 验证管线。',
-    tag: 'v0.15.50',
+    title: '形式化验证 + 盲测消融剪枝时代',
+    detail: '扩展至 60 个技能与 22,236 行代码：内置 18,185 行 TLA+/Lean 4 证明管线，新增 /no-prose 废话瘦身与预注册盲测消融实验。',
+    tag: '最新主干',
     color: 'purple',
   },
 ]
 
 /**
- * 上游版本演进对比：pstack v0.15.25 vs v0.15.50
+ * 架构演进对比：早期阶段 vs 最新主干
  */
 export const VERSION_DIFF_ROWS = [
   {
     dimension: '技能总数 (SKILL.md)',
-    v1525: '54 个（53 个禁用自动调用）',
-    v1550: '59 个（58 个禁用自动调用，仅 setup-pstack 自动触发）',
-    insight: '新增形式化验证、automate-me、ketchup、reframe、sharpen 等 5 项高阶能力',
+    early: '54 个（53 个禁用自动调用）',
+    latest: '60 个（59 个禁用自动调用，仅 setup-pstack 自动触发）',
+    insight: '新增形式化验证、/no-prose 废话文档瘦身、automate-me、ketchup、reframe、sharpen 等 6 项高阶能力',
   },
   {
     dimension: '路由流程 (Playbooks)',
-    v1525: '23 套（含独立 orchestrate）',
-    v1550: '22 套精选收敛（合并为 autopilot-full / autopilot-stack）',
-    insight: '从通用编排演进为“多 PR 自治合并”与“多 PR 备审堆叠”两类清晰终态',
+    early: '23 套（含独立 orchestrate）',
+    latest: '22 套精选收敛 + 预注册消融 eval 规范',
+    insight: '收敛出“多 PR 自治合并”与“备审堆叠”两类终态，并将 eval 升级为含阴性对照与 pass^k 的科学实验流程',
   },
   {
     dimension: '可执行脚本规模',
-    v1525: '~7,000 行 Bun/TS 门禁脚本',
-    v1550: '22,236 行（含 18,185 行 statechart + 4,008 行 watch-pr）',
+    early: '~7,000 行 Bun/TS 门禁脚本',
+    latest: '22,236 行（含 18,185 行 statechart + 4,008 行 watch-pr）',
     insight: '代码量增长 217%，把最难靠单测覆盖的并发/状态机交给 TLA+ 与 Lean 4 证明',
   },
   {
     dimension: '模型路由默认配置',
-    v1525: 'Grok 4.7（快速读改）+ Opus 5.5（主判断）',
-    v1550: 'Opus 5.5 xhigh-fast 主力 + Fable 5.2 / Opus 5.5 / Gemini 4 Neon 三族面板',
+    early: '双模型分工（快速读改 + 主判断）',
+    latest: 'Opus 5.5 xhigh-fast 主力 + Fable 5.2 / Opus 5.5 / Gemini 4 Neon 三族面板',
     insight: '明确同厂商隔离规则（Fable 与 Opus 属同源，交叉裁判必须异厂）',
   },
   {
-    dimension: '核心验证范式',
-    v1525: '单轨：实机运行取证（verify-<app>）',
-    v1550: '双轨：实机行为验证 + TLA+/Lean 4 形式化模型检验',
-    insight: '从“跑起来没报错”升级到“穷尽状态空间，数学证明不变量成立”',
+    dimension: '核心验证与治理范式',
+    early: '单轨：实机运行取证（verify-<app>）',
+    latest: '双轨验证（实机 + TLA+/Lean 4）+ /no-prose 盲测剪枝',
+    insight: '既用数学证明封死高危并发 Bug，也用三组盲测把项目里没用的 AI 规则文档砍干净',
   },
 ]
 
 /**
- * 脚本资产分布（源自 v0.15.50 真实代码行统计）
+ * 脚本资产分布（源自上游最新主干真实代码行统计）
  */
 export const SCRIPT_ASSETS = [
   {
@@ -235,12 +234,12 @@ export const SCRIPT_ASSETS = [
 export const DEEP_INSIGHTS = [
   {
     number: '01',
-    title: '上下文经济学：58/59 技能默认“静默”',
+    title: '上下文经济学：59/60 技能默认“静默”',
     tag: 'Context Engineering',
     accent: '#5D87FF',
     bg: '#ECF2FF',
     summary:
-      '绝大多数 AI 技能库失败的原因是把所有规则塞进系统提示词，导致注意力稀释。pstack 59 个技能中有 58 个标记了 disable-model-invocation: true，平时零占用，只有 /poteto-mode 路由命中时才按需读取对应叶节点 SKILL.md。',
+      '绝大多数 AI 技能库失败的原因是把所有规则塞进系统提示词，导致注意力稀释。pstack 60 个技能中有 59 个标记了 disable-model-invocation: true，平时零占用，只有 /poteto-mode 路由命中时才按需读取对应叶节点 SKILL.md。',
     takeaway: '规则不是写得越多越好，而是“触发时才出现、用完不残留”。',
   },
   {
@@ -260,8 +259,8 @@ export const DEEP_INSIGHTS = [
     accent: '#13DEB9',
     bg: '#E6FFFA',
     summary:
-      '当同一类错误出现第二次时，pstack 禁止再往提示词里加一句“请注意别犯错”。correct 技能确立了严格的五级防线：架构重构 → 类型系统 → 带修复提示的 Lint → 行为测试 → 文档（最后手段）。22,236 行脚本就是这一哲学的终极体现。',
-    takeaway: '能写成编译器报错、Lint 或脚本门禁的约束，绝不留给模型自觉遵守。',
+      '当同一类错误出现第二次时，pstack 禁止再往提示词里加一句“请注意别犯错”。/correct 确立了“架构 → 类型 → 带修法的 Lint → 测试 → 文档”五级防线；/no-prose 则反过来审计存量规则文档，用代码替换可检查规则，并用三组盲测消融删掉跑不过基线的废话。',
+    takeaway: '能写成编译器报错、Lint 或脚本门禁的约束，绝不留给文字文档和模型自觉。',
   },
   {
     number: '04',
@@ -290,13 +289,13 @@ export const DEEP_INSIGHTS = [
     accent: '#7C5CFC',
     bg: '#F3F0FF',
     summary:
-      '“它能编译”在 pstack 里不算完成。普通 UI/CLI/API 必须通过真实运行产物取证（verify-*）；而在并发竞态、重试状态机、解析器等单测难以穷尽的高危边界，v0.15.50 直接引入 TLA+ 模型检查与 Lean 4 证明树。',
+      '“它能编译”在 pstack 里不算完成。普通 UI/CLI/API 必须通过真实运行产物取证（verify-*）；而在并发竞态、重试状态机、解析器等单测难以穷尽的高危边界，直接引入 TLA+ 模型检查与 Lean 4 证明树。',
     takeaway: '用最便宜的真实证据证明常见路径，用数学模型检验封死最昂贵的边缘 Bug。',
   },
 ]
 
 /**
- * 10 步渐进式落地路线图（结合 pstack v0.15.50 最新实践）
+ * 10 步渐进式落地路线图（结合 pstack 最新实践）
  */
 export const ADOPTION_ROADMAP = [
   {
@@ -304,7 +303,7 @@ export const ADOPTION_ROADMAP = [
     title: '先建真实应用验证脚本（verify-<app>）',
     effort: '半天',
     impact: '极高',
-    detail: '别急着抄 59 个技能。先给你的主力项目写一个能让代理真机/真进程跑通并截图或校验真实输出的验证脚本。',
+    detail: '别急着抄 60 个技能。先给你的主力项目写一个能让代理真机/真进程跑通并截图或校验真实输出的验证脚本。',
   },
   {
     step: '02',
@@ -343,10 +342,10 @@ export const ADOPTION_ROADMAP = [
   },
   {
     step: '07',
-    title: '建立 /correct 复盘闭环（五级防御阶梯）',
+    title: '建立 /correct + /no-prose 双向瘦身闭环',
     effort: '持续迭代',
     impact: '极高',
-    detail: '每次手动纠正代理后，问一句“能不能用类型、Lint 或测试让这个错误以后永远不可能发生？”',
+    detail: '踩坑后用 /correct 把防线写进类型、Lint 或测试；定期用 /no-prose 审计 AGENTS.md 和规则文件，删掉能用代码检查或跑不过盲测的废话说明。',
   },
   {
     step: '08',
@@ -377,7 +376,7 @@ export const ADOPTION_ROADMAP = [
 export const VERDICT_COMPARISON = {
   strengths: [
     '将软件工程的隐性品味（如先定数据形状、先减后加、行为测试）工程化为可复用的可执行协议',
-    '单入口 + 58/59 静默技能的架构极度克制，完美平衡了“能力庞大”与“上下文纯净”',
+    '单入口 + 59/60 静默技能 + /no-prose 盲测剪枝的架构极度克制，平衡了“能力完备”与“上下文纯净”',
     '跨厂商评审与“验证必须看真实产物”两项机制，实打实压低了 AI Slop 与幻觉交付率',
     '超过 2.2 万行脚本把最脆弱的 PR 看护和状态机检查从概率性提示词升级为确定性程序',
   ],

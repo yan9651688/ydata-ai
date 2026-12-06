@@ -40,7 +40,7 @@ export function VerificationView({ onGoQuickstart }: VerificationViewProps) {
               把脆弱的提示词升级为确定性可执行代码
             </div>
             <h3 className="text-[19px] font-bold text-[#2A3547] mt-1">
-              v0.15.50 真实脚本资产全景（总计 {totalLines.toLocaleString()} 行）
+              真实脚本资产全景（总计 {totalLines.toLocaleString()} 行）
             </h3>
           </div>
           <span className="text-[12px] font-mono font-semibold px-3 py-1 rounded-full bg-[#F3F0FF] text-[#7C5CFC]">

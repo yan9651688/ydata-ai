@@ -14,7 +14,7 @@ export function ArchitectureView({ onGoQuickstart }: ArchitectureViewProps) {
   return (
     <div className="space-y-6 animate-fade-up">
       <PlainEnglishIntro
-        headline="一句话看懂：58/59 技能默认收在工具箱里，叫 /poteto-mode 才按需拿取。"
+        headline="一句话看懂：59/60 技能默认收在工具箱里，叫 /poteto-mode 才按需拿取。"
         onGoQuickstart={onGoQuickstart}
       />
       <FiveLayerArchitecture />

@@ -43,7 +43,7 @@ export function DomainOverviewBarChart() {
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <h3 className="text-[18px] font-semibold text-[#2A3547] tracking-tight">
-            pstack 的 59 个工具都用来干嘛？
+            pstack 的 60 个工具都用来干嘛？
           </h3>
           <p className="text-[13px] text-[#5A6A85] mt-0.5">
             {mode === 'domains'
@@ -189,7 +189,7 @@ export function DomainOverviewBarChart() {
             <div className="text-[#5A6A85] flex items-center justify-between w-full">
               <span>将鼠标移到任意柱体上，查看该模块的源码体量与核心职责</span>
               <span className="font-mono text-[12px] text-[#5D87FF] font-medium">
-                总计 59 Skills · 29,509 词
+                总计 60 Skills · 30,174 词
               </span>
             </div>
           )}
@@ -205,7 +205,7 @@ export function DomainOverviewBarChart() {
 export function ContextPurityDonutCard() {
   const radius = 38
   const circumference = 2 * Math.PI * radius
-  const ratio = 58 / 59
+  const ratio = 59 / 60
   const dashOffset = circumference * (1 - ratio)
 
   return (
@@ -215,7 +215,7 @@ export function ContextPurityDonutCard() {
           平时盖着工具箱（不占脑容量）
         </h3>
         <div className="text-[28px] font-bold text-[#2A3547] tracking-tight tabular-nums leading-none">
-          58 <span className="text-[15px] font-medium text-[#7C8FAC]">/ 59</span>
+          59 <span className="text-[15px] font-medium text-[#7C8FAC]">/ 60</span>
         </div>
         <div className="flex items-center gap-1.5 whitespace-nowrap">
           <span className="w-5 h-5 rounded-full bg-[#E6FFFA] text-[#02B3A9] inline-flex items-center justify-center shrink-0">
@@ -227,7 +227,7 @@ export function ContextPurityDonutCard() {
         <div className="flex items-center gap-3 pt-0.5 text-[11.5px] text-[#5A6A85] whitespace-nowrap">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#5D87FF] shrink-0" />
-            显式路由 (58)
+            显式路由 (59)
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#ECF2FF] border border-[#5D87FF]/40 shrink-0" />

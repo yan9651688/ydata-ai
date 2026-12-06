@@ -19,7 +19,7 @@ const CATEGORIES: ('all' | SkillCategory)[] = [
 ]
 
 /**
- * 59 技能全景库（Master-Detail 交互检索器）
+ * 60 技能全景库（Master-Detail 交互检索器）
  */
 export function SkillsExplorerView({ initialSkillId }: SkillsExplorerViewProps) {
   const [category, setCategory] = useState<'all' | SkillCategory>('all')
@@ -41,7 +41,7 @@ export function SkillsExplorerView({ initialSkillId }: SkillsExplorerViewProps) 
     const q = query.trim().toLowerCase()
     return ALL_SKILLS.filter((s) => {
       if (category !== 'all' && s.category !== category) return false
-      if (onlyNew && !s.isNewInV1550) return false
+      if (onlyNew && !s.isNewFeature) return false
       if (!q) return true
       return (
         s.id.toLowerCase().includes(q) ||
@@ -73,7 +73,7 @@ export function SkillsExplorerView({ initialSkillId }: SkillsExplorerViewProps) 
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索全部 59 个技能名称、中文说明或机制（如 statechart、arena、unslop）..."
+              placeholder="搜索全部 60 个技能名称、中文说明或机制（如 no-prose、statechart、arena）..."
               className="w-full pl-10 pr-4 py-2 rounded-[8px] border border-[#DFE5EF] text-[13.5px] text-[#2A3547] focus:outline-none focus:border-[#5D87FF]"
             />
           </div>
@@ -88,7 +88,7 @@ export function SkillsExplorerView({ initialSkillId }: SkillsExplorerViewProps) 
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            仅看 v0.15.50 新增技能
+            仅看近期新增技能
           </button>
 
           <div className="text-[12.5px] font-mono text-[#5A6A85] px-2">
@@ -150,7 +150,7 @@ export function SkillsExplorerView({ initialSkillId }: SkillsExplorerViewProps) 
                     >
                       /{skill.id}
                     </span>
-                    {skill.isNewInV1550 && (
+                    {skill.isNewFeature && (
                       <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#F3F0FF] text-[#7C5CFC] shrink-0">
                         NEW
                       </span>
@@ -208,9 +208,9 @@ export function SkillsExplorerView({ initialSkillId }: SkillsExplorerViewProps) 
                     </>
                   )}
                 </span>
-                {activeSkill.isNewInV1550 && (
+                {activeSkill.isNewFeature && (
                   <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#F3F0FF] text-[#7C5CFC]">
-                    v0.15.50 新特性
+                    近期新增
                   </span>
                 )}
               </div>

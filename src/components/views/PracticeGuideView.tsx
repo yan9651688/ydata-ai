@@ -126,7 +126,7 @@ export function PracticeGuideView() {
       <div className="modernize-card p-6">
         <div className="mb-5">
           <h3 className="text-[19px] font-bold text-[#2A3547]">
-            别一口气照抄 59 个技能：推荐 10 步渐进式落地路线
+            别一口气照抄 60 个技能：推荐 10 步渐进式落地路线
           </h3>
           <p className="text-[13px] text-[#5A6A85] mt-1">
             从投资回报比最高的“真实应用验证脚本”起步，逐步长出贴合自己团队的工程护城河。

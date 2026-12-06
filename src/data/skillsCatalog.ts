@@ -57,7 +57,7 @@ export const PRINCIPLE_PILLAR_META: Record<
 }
 
 /**
- * 24 条独立工程原则（100% 源自 pstack v0.15.50 的 principle-* 技能）
+ * 24 条独立工程原则（100% 源自 pstack 上游主干的 principle-* 技能）
  */
 export const PRINCIPLES: PrincipleItem[] = [
   // Core (10)
@@ -336,7 +336,7 @@ export const PRINCIPLES: PrincipleItem[] = [
 ]
 
 /**
- * 35 个核心功能技能（加上 24 条原则 = pstack v0.15.50 全部 59 个技能）
+ * 36 个核心功能技能（加上 24 条原则 = pstack 最新主干全部 60 个技能）
  */
 const FUNCTIONAL_SKILLS: SkillItem[] = [
   // 入口与配置 (3)
@@ -361,7 +361,7 @@ const FUNCTIONAL_SKILLS: SkillItem[] = [
     dmi: false,
     words: 1372,
     extras: [],
-    oneLiner: '全部 59 个技能中唯一允许自动触发（dmi=false）的入口：探测可用模型并幂等生成 pstack-models.mdc。',
+    oneLiner: '全部 60 个技能中唯一允许自动触发（dmi=false）的入口：探测可用模型并幂等生成 pstack-models.mdc。',
     deepInsight:
       '内置 # defaults: 3 自动迁移逻辑，识别并替换旧版 Grok 或旧 Gemini 配置，按 large/medium/small 预算沿 xhigh→high→medium→low 阶梯自动降档，并主动询问是否生成项目实测/形式化验证技能。',
     examplePrompt: '/setup-pstack 帮我配置 pstack 模型与 medium 推理预算',
@@ -444,10 +444,10 @@ const FUNCTIONAL_SKILLS: SkillItem[] = [
     words: 1197,
     extras: [],
     oneLiner: '用平实语言与轻量化视觉卡片，快速同步自你上一条消息以来发生了什么变化以及哪些决策正等你拍板。',
-    deepInsight: 'v0.15.50 新增高频人机协同技能：将长对话中的异步进展压缩为“已发生 + 待你拍板清单（仅凭回复即可决定）”。',
+    deepInsight: '高频人机协同新技能：将长对话中的异步进展压缩为“已发生 + 待你拍板清单（仅凭回复即可决定）”。',
     examplePrompt: '/ketchup 过去两小时后台代理改了什么？有哪些需要我拍板的？',
     keyMechanism: '增量变更提炼 + 待决策清单（含完整决策上下文）',
-    isNewInV1550: true,
+    isNewFeature: true,
     githubPath: `${SKILL_BASE}/ketchup/SKILL.md`,
   },
   {
@@ -461,7 +461,7 @@ const FUNCTIONAL_SKILLS: SkillItem[] = [
     deepInsight: '面向复杂异步/通宵任务的极客级进度消费形态，适合快速扫一眼视觉变化再做文字拍板。',
     examplePrompt: '/ketchup-video 把这次重构的关键变化做成 30 秒带字幕速览视频',
     keyMechanism: '结构化进度摘要 → 幻灯片视频渲染 + 待决策文本',
-    isNewInV1550: true,
+    isNewFeature: true,
     githubPath: `${SKILL_BASE}/ketchup-video/SKILL.md`,
   },
 
@@ -552,10 +552,10 @@ const FUNCTIONAL_SKILLS: SkillItem[] = [
     words: 238,
     extras: [],
     oneLiner: '教给开发者其正在构建问题的准确专业术语，从相邻成熟领域借词并重写问题定义。',
-    deepInsight: 'v0.15.50 新增思维杠杆技能：当模糊描述被精准命名（如“其实是 CRDT / 反压 / 幂等键”），模型就能立刻调用一整座成熟文献库。',
+    deepInsight: '高杠杆思维新技能：当模糊描述被精准命名（如“其实是 CRDT / 反压 / 幂等键”），模型就能立刻调用一整座成熟文献库。',
     examplePrompt: '/reframe 我想做一个让多个前端标签页离线改草稿、重连不互相覆盖的东西。',
     keyMechanism: '问题结构抽离 → 跨领域精确命名 → 高信息密度重述',
-    isNewInV1550: true,
+    isNewFeature: true,
     githubPath: `${SKILL_BASE}/reframe/SKILL.md`,
   },
   {
@@ -566,10 +566,10 @@ const FUNCTIONAL_SKILLS: SkillItem[] = [
     words: 144,
     extras: [],
     oneLiner: '收紧模糊任务、压实约束与验收标准，把任务磨得更“深”而不是更“胖”，然后重写提示词。',
-    deepInsight: 'v0.15.50 新增：精准对抗“帮我扩写需求”带来的范围蔓延，把宽泛想法提纯成锋利可执行的工程指令。',
+    deepInsight: '精准对抗“帮我扩写需求”带来的范围蔓延，把宽泛想法提纯成锋利可执行的工程指令。',
     examplePrompt: '/sharpen 帮我把“优化搜索体验”打磨成可验证的精准任务提示词。',
     keyMechanism: '消除范围蔓延 + 补齐验收证据条件',
-    isNewInV1550: true,
+    isNewFeature: true,
     githubPath: `${SKILL_BASE}/sharpen/SKILL.md`,
   },
 
@@ -647,10 +647,10 @@ const FUNCTIONAL_SKILLS: SkillItem[] = [
     words: 985,
     extras: [],
     oneLiner: '为并发竞态、重试协议、状态机、解析器等高危代码生成专属形式化验证技能（TLA+ / Lean 4 / Kani 等）。',
-    deepInsight: 'v0.15.50 重大技术跃迁：把传统只属于分布式系统大师的形式化验证，降维成可复用的项目级 Agent 技能。',
+    deepInsight: '重大技术跃迁：把传统只属于分布式系统大师的形式化验证，降维成可复用的项目级 Agent 技能。',
     examplePrompt: '/create-formal-verification-skill 为订单幂等状态机与分布式锁重试协议建模并验证不变量。',
     keyMechanism: '识别高危不变量 → 选配验证器 → 生成项目级形式化验证闭环',
-    isNewInV1550: true,
+    isNewFeature: true,
     githubPath: `${SKILL_BASE}/create-formal-verification-skill/SKILL.md`,
   },
   {
@@ -661,10 +661,10 @@ const FUNCTIONAL_SKILLS: SkillItem[] = [
     words: 1239,
     extras: [],
     oneLiner: '代码变更后追踪触及已验证模块的提交，更新模型/性质并重跑，明确区分“模型漂移”还是“真实代码 Bug”。',
-    deepInsight: 'v0.15.50 新增：解决了形式化验证在工程界最大的痛点——代码改了但规约没跟上导致的“假安全感”。',
+    deepInsight: '解决了形式化验证在工程界最大的痛点——代码改了但规约没跟上导致的“假安全感”。',
     examplePrompt: '/maintain-formal-verification-skill 昨晚合并了队列重构，检查 TLA+ 模型是否仍忠实于源码。',
     keyMechanism: '变更提交追溯 + 模型同步重验 + 漂移 vs 真 Bug 归因',
-    isNewInV1550: true,
+    isNewFeature: true,
     githubPath: `${SKILL_BASE}/maintain-formal-verification-skill/SKILL.md`,
   },
   {
@@ -678,7 +678,7 @@ const FUNCTIONAL_SKILLS: SkillItem[] = [
     deepInsight: '整个 pstack 代码体量最大的单一技能（占全部脚本 81.8%），把晦涩的形式化输出翻译成人类一眼看懂的状态转移与引理依赖图。',
     examplePrompt: '/statechart 对 TwoPhase.tla 运行 TLC 检查并绘出最短异常状态路径图。',
     keyMechanism: 'TLC / Lean 4 编译器管线（18,185 行）→ 人类可读 Mermaid 状态与证明图',
-    isNewInV1550: true,
+    isNewFeature: true,
     githubPath: `${SKILL_BASE}/statechart/SKILL.md`,
   },
 
@@ -749,7 +749,21 @@ const FUNCTIONAL_SKILLS: SkillItem[] = [
     githubPath: `${SKILL_BASE}/in-your-own-words/SKILL.md`,
   },
 
-  // 自我演进与工具 (5)
+  // 自我演进与工具 (6)
+  {
+    id: 'no-prose',
+    zhName: '废话文档瘦身与盲测剪枝器',
+    category: 'meta',
+    dmi: true,
+    words: 665,
+    extras: [],
+    oneLiner: '盘点 AGENTS.md / CLAUDE.md / 规则与技能里的散文说明，能写成类型、Lint 或测试的就用代码替换并删掉文字，剩余说明经三组盲测消融未达标直接删除。',
+    deepInsight: '最新上线的反文档膨胀手术刀，与 /correct 形成互补：/correct 自下而上从踩坑记录编码防呆，/no-prose 自上而下审计存量文档并用 A/B/C 三组盲测把没用的废话规则彻底砍掉。',
+    examplePrompt: '/no-prose 审计项目里的 AGENTS.md 和 .cursor/rules，把能用类型和 Lint 拦住的写成检查，其余跑盲测消融。',
+    keyMechanism: '盘点分类 → 先编码后删废话 → A/B/C 三组盲测消融 → 预注册剪枝门槛',
+    isNewFeature: true,
+    githubPath: `${SKILL_BASE}/no-prose/SKILL.md`,
+  },
   {
     id: 'correct',
     zhName: '重复错误永久消灭器',
@@ -797,10 +811,10 @@ const FUNCTIONAL_SKILLS: SkillItem[] = [
     words: 1069,
     extras: [],
     oneLiner: '从你近期真实对话记录中提炼个人偏好、代码品味与工作习惯，自动起草或迭代专属 <your>-mode 技能。',
-    deepInsight: 'v0.15.50 新增：授人以渔——pstack 不要求你全盘照搬 poteto 的品味，而是帮你把“你自己的工程品味”蒸馏成专属 mode 技能。',
+    deepInsight: '授人以渔——pstack 不要求你全盘照搬 poteto 的品味，而是帮你把“你自己的工程品味”蒸馏成专属 mode 技能。',
     examplePrompt: '/automate-me 分析我最近 10 次会话里的纠偏偏好，生成一套属于我的个人工作模式技能。',
     keyMechanism: '历史对话证据挖掘 → 生成个人专属 -mode 技能 + unslop 润色',
-    isNewInV1550: true,
+    isNewFeature: true,
     githubPath: `${SKILL_BASE}/automate-me/SKILL.md`,
   },
   {
@@ -811,10 +825,10 @@ const FUNCTIONAL_SKILLS: SkillItem[] = [
     words: 786,
     extras: [],
     oneLiner: '构建能通过 Webhook 安全唤醒后台 Bot 的定制面板/按钮页面，并支持通过 Tailscale 私网暴露。',
-    deepInsight: 'v0.15.50 新增：体现了作者把常用运维与远程触发代理流程做成轻量内部控制面板的实战习惯。',
+    deepInsight: '体现了作者把常用运维与远程触发代理流程做成轻量内部控制面板的实战习惯。',
     examplePrompt: '/make-bot-ui 做一个带 Webhook 鉴权的轻量状态面板并通过 Tailscale 暴露。',
     keyMechanism: 'Webhook Sender Key 鉴权 + 定制控制 UI + Tailscale 内网访问',
-    isNewInV1550: true,
+    isNewFeature: true,
     githubPath: `${SKILL_BASE}/make-bot-ui/SKILL.md`,
   },
 ]
@@ -847,7 +861,7 @@ const PRINCIPLE_WORD_MAP: Record<string, number> = {
 }
 
 /**
- * 合并后的完整 59 个技能目录（35 功能技能 + 24 条工程原则）
+ * 合并后的完整 60 个技能目录（36 功能技能 + 24 条工程原则）
  */
 export const ALL_SKILLS: SkillItem[] = [
   ...FUNCTIONAL_SKILLS,

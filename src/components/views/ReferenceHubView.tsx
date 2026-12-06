@@ -11,7 +11,7 @@ interface ReferenceHubViewProps {
 }
 
 /**
- * 技能与原则词典聚合页（Reference 象限）：59 技能词典 + 24 条工程原则
+ * 技能与规矩速查聚合页（Reference 象限）：60 个技能清单 + 24 条开发规矩
  */
 export function ReferenceHubView({
   activeTab,
@@ -31,7 +31,7 @@ export function ReferenceHubView({
           }`}
         >
           <BookOpen className="w-4 h-4" />
-          59 个技能清单
+          60 个技能清单
         </button>
 
         <button

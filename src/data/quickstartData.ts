@@ -20,7 +20,7 @@ export const HARNESS_SPECS: Record<HarnessId, HarnessSpec> = {
   antigravity: {
     id: 'antigravity',
     name: 'Google Antigravity',
-    tagline: '装为全局插件，自动加载 59 技能',
+    tagline: '装为全局插件，自动加载 60 技能',
     badge: '全局插件',
     color: '#5D87FF',
     bg: '#ECF2FF',
@@ -28,13 +28,13 @@ export const HARNESS_SPECS: Record<HarnessId, HarnessSpec> = {
 cd /tmp/pstack-src && git sparse-checkout set pstack
 mkdir -p ~/.gemini/config/plugins/pstack
 cp -R pstack/skills pstack/docs pstack/assets ~/.gemini/config/plugins/pstack/`,
-    verifyInstallCmd: `ls ~/.gemini/config/plugins/pstack/skills | wc -l  # 输出 59`,
+    verifyInstallCmd: `ls ~/.gemini/config/plugins/pstack/skills | wc -l  # 输出 60`,
   },
   codex: {
     id: 'codex',
     name: 'Codex CLI',
     tagline: '挂进 ~/.codex/skills，终端直接开跑',
-    badge: 'codex-cli 0.167+',
+    badge: '终端命令行',
     color: '#02B3A9',
     bg: '#E6FFFA',
     installCmd: `git clone --depth 1 --filter=blob:none --sparse https://github.com/cursor/plugins.git /tmp/pstack-src
@@ -166,7 +166,7 @@ export const DOODLE_CONCEPTS = [
     id: 'toolbox',
     image: './images/doodle-toolbox.jpg',
     title: '平时盖着工具箱，按需拿取',
-    plainDesc: '58/59 技能默认静默，不占 AI 脑容量。',
+    plainDesc: '59/60 技能默认静默，不占 AI 脑容量。',
     targetSection: 'architecture' as const,
   },
   {

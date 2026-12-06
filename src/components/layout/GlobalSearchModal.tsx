@@ -11,7 +11,7 @@ interface GlobalSearchModalProps {
 }
 
 /**
- * 全局快捷键搜索弹窗（支持 Cmd/Ctrl+K 快速搜索全部 59 技能 + 22 Playbooks）
+ * 全局快捷键搜索弹窗（支持 Cmd/Ctrl+K 快速搜索全部 60 技能 + 22 Playbooks）
  */
 export function GlobalSearchModal({ open, onClose, onNavigate }: GlobalSearchModalProps) {
   const [query, setQuery] = useState('')
@@ -58,7 +58,7 @@ export function GlobalSearchModal({ open, onClose, onNavigate }: GlobalSearchMod
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜索 59 个技能、22 套 Playbook、24 条工程原则（例如：arena、statechart、root cause）..."
+            placeholder="搜索 60 个技能、22 套流程、24 条开发规矩（例如：no-prose、arena、statechart）..."
             className="flex-1 text-[14px] text-[#2A3547] placeholder:text-[#7C8FAC] focus:outline-none"
           />
           <button

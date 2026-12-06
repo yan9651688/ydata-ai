@@ -41,7 +41,7 @@ export interface SkillItem {
   deepInsight: string
   examplePrompt: string
   keyMechanism: string
-  isNewInV1550?: boolean
+  isNewFeature?: boolean
   githubPath: string
 }
 

@@ -17,7 +17,6 @@ import {
   AUTHOR_GITHUB_URL,
   AUTHOR_NAME,
   AUTHOR_WECHAT_QR,
-  PSTACK_VERSION,
 } from '../../data/pstackData'
 
 interface NavItem {
@@ -98,8 +97,8 @@ export function Sidebar({
             <div className="text-[15.5px] font-extrabold text-[#2A3547] tracking-tight leading-tight">
               深入浅出 pstack
             </div>
-            <div className="text-[11px] font-mono text-[#7C8FAC] font-medium">
-              {PSTACK_VERSION}
+            <div className="text-[11px] text-[#7C8FAC] font-medium">
+              AI 工程施工手册
             </div>
           </div>
         </button>

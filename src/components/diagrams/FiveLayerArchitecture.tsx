@@ -24,7 +24,7 @@ const ARCH_LAYERS: ArchLayer[] = [
     bg: '#ECF2FF',
     nodes: ['用户目标 + 验收标准', '/poteto-mode 唯一中枢', 'setup-pstack 预算规则'],
     sourceFact:
-      '59 个技能中有 58 个标记了 disable-model-invocation: true，只有 /setup-pstack 允许自然语言自动唤醒，防止普通对话被规则污染。',
+      '60 个技能中有 59 个标记了 disable-model-invocation: true，只有 /setup-pstack 允许自然语言自动唤醒，防止普通对话被规则污染。',
     whyItMatters:
       '避免用户手写一长串“先用 A 再用 B 最后用 C”的脆弱指令；人类只需定义“做什么”和“怎么算做完”，路由权交给中枢。',
     commonPitfall: '很多人把几十条技能全部开启自动匹配，结果模型每次问个小问题都把上万 token 的规则读进上下文。',
@@ -80,7 +80,7 @@ const ARCH_LAYERS: ArchLayer[] = [
     bg: '#F3F0FF',
     nodes: ['verify-<app> 实机取证', 'statechart TLA+/Lean 4', 'watch-pr (3,810行)', 'babysit & shipping'],
     sourceFact:
-      'v0.15.50 内置 18,185 行 statechart 形式化验证管线 + 3,810 行 watch-pr 看护引擎 + TSV 审计日志，将脆弱流程完全代码化。',
+      '内置 18,185 行 statechart 形式化验证管线 + 3,810 行 watch-pr 看护引擎 + TSV 审计日志，将脆弱流程完全代码化。',
     whyItMatters:
       '“能编译”不算完工，真跑通或数学证明过才算完工；让通宵自治产出的 PR 具备可回溯的信任链。',
     commonPitfall: '只看 tsc / 单测绿灯就合入，忽略真实运行态回归与高危并发竞态。',
@@ -106,7 +106,7 @@ export function FiveLayerArchitecture() {
             pstack 五层认知调度引擎全景图
           </h3>
           <p className="text-[13.5px] text-[#5A6A85] mt-0.5">
-            点击左侧任意架构层级，检视其在 v0.15.50 源码中的真实实现机制与工程权衡
+            点击左侧任意架构层级，检视其在上游源码中的真实实现机制与工程权衡
           </p>
         </div>
       </div>
@@ -278,7 +278,7 @@ export function FiveLayerArchitecture() {
             <div>
               <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#5D87FF] uppercase tracking-wide">
                 <CheckCircle2 className="w-4 h-4" />
-                v0.15.50 源码事实
+                上游源码事实
               </div>
               <p className="text-[13.5px] text-[#2A3547] mt-1.5 leading-relaxed">
                 {active.sourceFact}
