@@ -47,21 +47,16 @@ flowchart TD
 
 ## 交互模块地图
 
-页面分为 11 个路由视图（位于 `src/components/views/`）与 6 张自定义 SVG 图表（位于 `src/components/diagrams/`）。
+左侧导航按 Diátaxis 与 Learn/Reference 二分组织为 3 组 6 项（`开始使用`、`理解机制`、`工具与词典`），所有既有细分锚点均自动映射到对应页内分段标签，确保零断链。
 
-| 路由锚点 | 视图文件 | 解决的问题 |
+| 一级入口 | 覆盖锚点 | 解决的问题 |
 | :--- | :--- | :--- |
-| `#overview` | `OverviewDashboard.tsx` | 首页降噪总览：顶部新手引导条、Google Antigravity 与 Codex CLI 等权重实操入口、4 张手绘涂鸦速懂图与人话版核心数据图表 |
-| `#quickstart` | `QuickstartView.tsx` | 双 Harness（Google Antigravity 与 Codex CLI）等权重 5 步真机实操：安装接入、真实 150% 完成率 Bug 复现、5 要素人话指令、普通 AI vs pstack 对比与实拍修前修后对照 |
-| `#philosophy` | `PhilosophyView.tsx` | 拆解 6 条核心机制、`v0.15.25` 与 `v0.15.50` 版本差异表、`SKILL.md` 文件结构解剖 |
-| `#architecture` | `ArchitectureView.tsx` | 提供可点击的五层架构图、上下文经济学对比图与 5 阶段 PR 门禁流水线 |
-| `#multi-agent` | `MultiAgentView.tsx` | 动态切换 `architect`、`arena`、`swarm`、`interrogate` 拓扑图，说明 `worker.md` 注入协议与 6 种协同模式 |
-| `#verification` | `VerificationView.tsx` | 展示双轨验证闭环图、`/correct` 五级防御阶梯图与 22,236 行脚本资产分布 |
-| `#skills` | `SkillsExplorerView.tsx` | 按 7 大分类、关键词与 `v0.15.50` 新增标签检索全部 59 个技能（35 个功能技能与 24 条原则），支持复制示例提示词 |
-| `#playbooks` | `PlaybooksView.tsx` | 输入研发场景推演命中的 Playbook，查阅全部 22 套流程的执行步骤、联动技能与验收证据 |
-| `#principles` | `PrinciplesView.tsx` | 按 5 大象限筛选 24 条工程原则，列出每条原则的触发时机、反例与正确做法 |
-| `#models` | `ModelsBudgetView.tsx` | 切换 `large`、`medium`、`small` 三档推理预算，按 `setup-pstack` 降档规则实时生成可复制的 `pstack-models.mdc` |
-| `#practice` | `PracticeGuideView.tsx` | 提供 Bad 与 Good 提示词对照、10 步落地路线图、成本与边界评估、以及 Cursor / Antigravity / Claude Code 迁移表 |
+| 首页总览 | `#overview` | 双 Harness 等权重实操入口、4 张 Codex CLI 中文标注涂鸦速懂图与核心数据面板 |
+| 5 分钟真机实操 | `#quickstart` | Google Antigravity 与 Codex CLI 等权重 5 步真机实操（安装、真实 150% Bug 复现、5 要素拼装、修前修后对比与救场口令） |
+| 工作原理与演进 | `#mechanism` (`#architecture` / `#multi-agent` / `#verification` / `#philosophy`) | 页内 4 分段承接五层架构图、多代理协同拓扑、双轨验证与五级防御阶梯、核心哲学与演进 |
+| 场景路由模拟器 | `#playbooks` | 输入真实需求实时推演 22 套 Playbook 流程与验收证据 |
+| 技能与原则词典 | `#reference` (`#skills` / `#principles`) | 页内 2 分段检索全部 59 个技能与 24 条工程原则 |
+| 预算与提示词工具 | `#toolkit` (`#models` / `#practice`) | 页内 2 分段提供三模型预算配置器（一键导出 `pstack-models.mdc`）与 Bad/Good 提示词和 10 步落地清单 |
 
 ## 数据溯源与边界
 

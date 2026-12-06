@@ -1,34 +1,29 @@
 import { useState } from 'react'
 import { Check, Copy, Github, Menu, MessageCircle, Search } from 'lucide-react'
-import type { SectionId } from '../../types'
+import type { PrimaryNavId } from '../../types'
 import { AUTHOR_GITHUB_HANDLE, AUTHOR_GITHUB_URL } from '../../data/pstackData'
 
-const SECTION_TITLES: Record<SectionId, string> = {
+const NAV_TITLES: Record<PrimaryNavId, string> = {
   overview: '首页总览',
-  quickstart: '新手 5 分钟实操',
-  philosophy: '核心哲学与演进',
-  architecture: '五层架构与上下文',
-  'multi-agent': '多代理协同拓扑',
-  verification: '双轨验证与门禁',
-  skills: '59 技能词典',
-  playbooks: '22 套 Playbook 路由',
-  principles: '24 条工程原则',
-  models: '三模型与预算配置',
-  practice: '提示词与落地清单',
+  quickstart: '5 分钟真机实操',
+  mechanism: '工作原理与演进',
+  playbooks: '场景路由模拟器',
+  reference: '技能与原则词典',
+  toolkit: '预算与提示词工具',
 }
 
 interface TopHeaderProps {
-  activeSection: SectionId
+  activeNav: PrimaryNavId
   onOpenMobileMenu: () => void
   onOpenSearch: () => void
   onOpenWeChat: () => void
 }
 
 /**
- * 极简 64px 吸顶顶栏（砍掉截断副标，保留核心标题与快捷动作）
+ * 极简 64px 吸顶顶栏
  */
 export function TopHeader({
-  activeSection,
+  activeNav,
   onOpenMobileMenu,
   onOpenSearch,
   onOpenWeChat,
@@ -54,7 +49,7 @@ export function TopHeader({
         </button>
 
         <h1 className="text-[16px] sm:text-[18px] font-bold text-[#2A3547] truncate">
-          {SECTION_TITLES[activeSection]}
+          {NAV_TITLES[activeNav]}
         </h1>
       </div>
 

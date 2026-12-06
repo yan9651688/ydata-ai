@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { SectionId } from './types'
+import type { PrimaryNavId, SectionId } from './types'
 import type { HarnessId } from './data/quickstartData'
 import { Sidebar } from './components/layout/Sidebar'
 import { TopHeader } from './components/layout/TopHeader'
@@ -7,15 +7,10 @@ import { GlobalSearchModal } from './components/layout/GlobalSearchModal'
 import { WeChatModal } from './components/layout/WeChatModal'
 import { OverviewDashboard } from './components/views/OverviewDashboard'
 import { QuickstartView } from './components/views/QuickstartView'
-import { PhilosophyView } from './components/views/PhilosophyView'
-import { ArchitectureView } from './components/views/ArchitectureView'
-import { MultiAgentView } from './components/views/MultiAgentView'
-import { VerificationView } from './components/views/VerificationView'
-import { SkillsExplorerView } from './components/views/SkillsExplorerView'
+import { MechanismHubView, type MechanismTab } from './components/views/MechanismHubView'
 import { PlaybooksView } from './components/views/PlaybooksView'
-import { PrinciplesView } from './components/views/PrinciplesView'
-import { ModelsBudgetView } from './components/views/ModelsBudgetView'
-import { PracticeGuideView } from './components/views/PracticeGuideView'
+import { ReferenceHubView, type ReferenceTab } from './components/views/ReferenceHubView'
+import { ToolkitHubView, type ToolkitTab } from './components/views/ToolkitHubView'
 import {
   AUTHOR_GITHUB_HANDLE,
   AUTHOR_GITHUB_URL,
@@ -25,21 +20,50 @@ import {
   PSTACK_VERSION,
 } from './data/pstackData'
 
-const VALID_SECTIONS: SectionId[] = [
-  'overview',
-  'quickstart',
-  'philosophy',
-  'architecture',
-  'multi-agent',
-  'verification',
-  'skills',
-  'playbooks',
-  'principles',
-  'models',
-  'practice',
-]
-
 const STORAGE_STEPS_KEY = 'deep-dive-pstack:quickstart-steps'
+
+interface ResolvedRoute {
+  nav: PrimaryNavId
+  mechanismTab?: MechanismTab
+  referenceTab?: ReferenceTab
+  toolkitTab?: ToolkitTab
+  canonicalHash: string
+}
+
+/**
+ * 统一路由解析与旧 Hash 锚点自动兼容映射
+ * 确保历史外链（#architecture / #multi-agent / #verification / #philosophy / #skills / #principles / #models / #practice）零失效
+ */
+function resolveRoute(raw: string): ResolvedRoute {
+  const key = raw.replace(/^#/, '') as SectionId
+  switch (key) {
+    case 'quickstart':
+      return { nav: 'quickstart', canonicalHash: 'quickstart' }
+    case 'mechanism':
+    case 'architecture':
+      return { nav: 'mechanism', mechanismTab: 'architecture', canonicalHash: 'mechanism' }
+    case 'multi-agent':
+      return { nav: 'mechanism', mechanismTab: 'multi-agent', canonicalHash: 'multi-agent' }
+    case 'verification':
+      return { nav: 'mechanism', mechanismTab: 'verification', canonicalHash: 'verification' }
+    case 'philosophy':
+      return { nav: 'mechanism', mechanismTab: 'philosophy', canonicalHash: 'philosophy' }
+    case 'playbooks':
+      return { nav: 'playbooks', canonicalHash: 'playbooks' }
+    case 'reference':
+    case 'skills':
+      return { nav: 'reference', referenceTab: 'skills', canonicalHash: 'skills' }
+    case 'principles':
+      return { nav: 'reference', referenceTab: 'principles', canonicalHash: 'principles' }
+    case 'toolkit':
+    case 'models':
+      return { nav: 'toolkit', toolkitTab: 'models', canonicalHash: 'models' }
+    case 'practice':
+      return { nav: 'toolkit', toolkitTab: 'practice', canonicalHash: 'practice' }
+    default:
+      return { nav: 'overview', canonicalHash: 'overview' }
+  }
+}
 
 function readCompletedSteps(): number[] {
   try {
@@ -53,23 +77,39 @@ function readCompletedSteps(): number[] {
   }
 }
 
-function getInitialSection(): SectionId {
-  const hash = window.location.hash.replace('#', '') as SectionId
-  return VALID_SECTIONS.includes(hash) ? hash : 'overview'
-}
-
 /**
  * 深入浅出 pstack — 主应用容器
- * 遵循 Modernize React Dashboard 空间秩序：固定 270px 侧栏 + 70px 吸顶顶栏 + 1220px 居中内容画布
+ * 左侧 260px 3 组 6 项极简侧栏 + 64px 吸顶顶栏 + 分段聚合视图 + 完整旧锚点兼容
  */
 export default function App() {
-  const [activeSection, setActiveSection] = useState<SectionId>(getInitialSection)
+  const initial = resolveRoute(window.location.hash)
+  const [activeNav, setActiveNav] = useState<PrimaryNavId>(initial.nav)
+  const [mechanismTab, setMechanismTab] = useState<MechanismTab>(
+    initial.mechanismTab ?? 'architecture',
+  )
+  const [referenceTab, setReferenceTab] = useState<ReferenceTab>(initial.referenceTab ?? 'skills')
+  const [toolkitTab, setToolkitTab] = useState<ToolkitTab>(initial.toolkitTab ?? 'models')
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [weChatOpen, setWeChatOpen] = useState(false)
   const [highlightedItem, setHighlightedItem] = useState<string | undefined>(undefined)
   const [completedSteps, setCompletedSteps] = useState<number[]>(readCompletedSteps)
   const [selectedHarness, setSelectedHarness] = useState<HarnessId>('antigravity')
+
+  const applyResolved = (resolved: ResolvedRoute, highlightId?: string) => {
+    setActiveNav(resolved.nav)
+    if (resolved.mechanismTab) setMechanismTab(resolved.mechanismTab)
+    if (resolved.referenceTab) setReferenceTab(resolved.referenceTab)
+    if (resolved.toolkitTab) setToolkitTab(resolved.toolkitTab)
+    setHighlightedItem(highlightId)
+    window.history.replaceState(null, '', `#${resolved.canonicalHash}`)
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+  }
+
+  const handleNavigate = (section: SectionId, highlightId?: string) => {
+    applyResolved(resolveRoute(section), highlightId)
+  }
 
   const handleStartHarnessLab = (harness: HarnessId) => {
     setSelectedHarness(harness)
@@ -104,10 +144,14 @@ export default function App() {
     }
   }
 
-  // 同步 Hash 路由与浏览器前进后退
+  // 监听浏览器 Hash 变化（含直接粘贴旧锚点链接）
   useEffect(() => {
     const onHashChange = () => {
-      setActiveSection(getInitialSection())
+      const r = resolveRoute(window.location.hash)
+      setActiveNav(r.nav)
+      if (r.mechanismTab) setMechanismTab(r.mechanismTab)
+      if (r.referenceTab) setReferenceTab(r.referenceTab)
+      if (r.toolkitTab) setToolkitTab(r.toolkitTab)
     }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
@@ -125,42 +169,35 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
-  const handleNavigate = (section: SectionId, highlightId?: string) => {
-    setActiveSection(section)
-    setHighlightedItem(highlightId)
-    window.history.replaceState(null, '', `#${section}`)
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
-  }
-
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#2A3547]">
       <Sidebar
-        activeSection={activeSection}
-        onSelect={(sec) => handleNavigate(sec)}
+        activeNav={activeNav}
+        onSelect={(nav) => handleNavigate(nav)}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
         onOpenWeChat={() => setWeChatOpen(true)}
         quickstartCompletedCount={completedSteps.length}
       />
 
-      {/* 右侧主区域（桌面端留出 270px 左侧栏宽度） */}
-      <div className="lg:pl-[270px] min-h-screen flex flex-col">
+      {/* 右侧主区域（桌面端留出 260px 左侧栏宽度） */}
+      <div className="lg:pl-[260px] min-h-screen flex flex-col">
         <TopHeader
-          activeSection={activeSection}
+          activeNav={activeNav}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onOpenSearch={() => setSearchOpen(true)}
           onOpenWeChat={() => setWeChatOpen(true)}
         />
 
         <main className="flex-1 w-full max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          {activeSection === 'overview' && (
+          {activeNav === 'overview' && (
             <OverviewDashboard
               onNavigate={handleNavigate}
               onStartHarnessLab={handleStartHarnessLab}
               onOpenWeChat={() => setWeChatOpen(true)}
             />
           )}
-          {activeSection === 'quickstart' && (
+          {activeNav === 'quickstart' && (
             <QuickstartView
               completedSteps={completedSteps}
               initialHarness={selectedHarness}
@@ -169,31 +206,44 @@ export default function App() {
               onNavigate={handleNavigate}
             />
           )}
-          {activeSection === 'philosophy' && <PhilosophyView />}
-          {activeSection === 'architecture' && (
-            <ArchitectureView onGoQuickstart={() => handleNavigate('quickstart')} />
+          {activeNav === 'mechanism' && (
+            <MechanismHubView
+              activeTab={mechanismTab}
+              onChangeTab={(tab) => {
+                setMechanismTab(tab)
+                window.history.replaceState(null, '', `#${tab}`)
+              }}
+              onGoQuickstart={() => handleNavigate('quickstart')}
+            />
           )}
-          {activeSection === 'multi-agent' && (
-            <MultiAgentView onGoQuickstart={() => handleNavigate('quickstart')} />
-          )}
-          {activeSection === 'verification' && (
-            <VerificationView onGoQuickstart={() => handleNavigate('quickstart')} />
-          )}
-          {activeSection === 'skills' && <SkillsExplorerView initialSkillId={highlightedItem} />}
-          {activeSection === 'playbooks' && (
+          {activeNav === 'playbooks' && (
             <PlaybooksView
               initialPlaybookId={highlightedItem}
               onGoQuickstart={() => handleNavigate('quickstart')}
             />
           )}
-          {activeSection === 'principles' && <PrinciplesView />}
-          {activeSection === 'models' && (
-            <ModelsBudgetView onGoQuickstart={() => handleNavigate('quickstart')} />
+          {activeNav === 'reference' && (
+            <ReferenceHubView
+              activeTab={referenceTab}
+              onChangeTab={(tab) => {
+                setReferenceTab(tab)
+                window.history.replaceState(null, '', `#${tab}`)
+              }}
+              initialSkillId={highlightedItem}
+            />
           )}
-          {activeSection === 'practice' && <PracticeGuideView />}
+          {activeNav === 'toolkit' && (
+            <ToolkitHubView
+              activeTab={toolkitTab}
+              onChangeTab={(tab) => {
+                setToolkitTab(tab)
+                window.history.replaceState(null, '', `#${tab}`)
+              }}
+              onGoQuickstart={() => handleNavigate('quickstart')}
+            />
+          )}
         </main>
 
-        {/* 简洁页脚 */}
         <footer className="mt-auto border-t border-[#EAEFF4] bg-white/70 py-5 px-6 text-center text-[12.5px] text-[#7C8FAC]">
           <div className="max-w-[1260px] mx-auto flex flex-wrap items-center justify-between gap-2">
             <span>

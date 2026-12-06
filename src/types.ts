@@ -2,15 +2,21 @@
  * 深入浅出 pstack — 核心前端领域模型类型定义
  */
 
-export type SectionId =
+export type PrimaryNavId =
   | 'overview'
   | 'quickstart'
+  | 'mechanism'
+  | 'playbooks'
+  | 'reference'
+  | 'toolkit'
+
+export type SectionId =
+  | PrimaryNavId
   | 'philosophy'
   | 'architecture'
   | 'multi-agent'
   | 'verification'
   | 'skills'
-  | 'playbooks'
   | 'principles'
   | 'models'
   | 'practice'
