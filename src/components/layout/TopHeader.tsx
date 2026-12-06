@@ -86,7 +86,7 @@ export function TopHeader({
     <header className="sticky top-0 z-20 h-[64px] bg-white/95 backdrop-blur-md border-b border-[#EAEFF4] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
       {/* 左侧：总站品牌 / 专题切换器 + 当前页面标题 */}
       <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        {scope === 'track' && (
+        {scope === 'track' && activeTrackId === 'pstack' && (
           <button
             type="button"
             onClick={onOpenMobileMenu}
@@ -193,7 +193,7 @@ export function TopHeader({
 
             <span className="hidden sm:inline text-[#CBD5E1]">/</span>
             <h1 className="hidden sm:block text-[16px] font-bold text-[#2A3547] truncate">
-              {NAV_TITLES[activeNav]}
+              {activeTrackId === 'reading' ? '2022~2026 精选' : NAV_TITLES[activeNav]}
             </h1>
           </div>
         )}

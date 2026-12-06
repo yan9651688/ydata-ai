@@ -145,6 +145,16 @@ export function resolvePlatformRoute(rawHash: string): ResolvedPlatformRoute {
     }
   }
 
+  // 高赞长文研读板块：#/reading
+  if (cleaned === '/reading' || cleaned === 'reading' || cleaned.startsWith('/reading/')) {
+    return {
+      scope: 'track',
+      trackId: 'reading',
+      nav: 'overview',
+      canonicalHash: '/reading',
+    }
+  }
+
   // 新版专题前缀路由：#/pstack 或 #/pstack/<section>
   if (cleaned === '/pstack' || cleaned === 'pstack' || cleaned.startsWith('/pstack/')) {
     const sub = cleaned.replace(/^\/?pstack\/?/, '')

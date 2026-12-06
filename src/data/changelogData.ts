@@ -7,6 +7,18 @@ import type { ChangelogEntry } from '../types'
  */
 export const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   {
+    id: '2026-12-06-reading-track',
+    date: '2026-12-06',
+    tag: '全新板块',
+    tagColor: '#1677FF',
+    tagBg: '#E6F4FF',
+    title: '上线「高赞长文研读」板块并升级正式地址 ydata-ai',
+    summary:
+      '全新收录 133 篇按 2022~2026 年份与经典库划分的高赞纯人类深度长文（财商 / 情商 / 智商），采用 Ant Design 极简两栏阅读与按需抽屉拆解，后续每周一定时严滤同步；站点地址同步升级为 ydata-ai。',
+    ctaLabel: '进入高赞研读',
+    targetHash: '#/reading',
+  },
+  {
     id: '2026-12-06-ydata-hub',
     date: '2026-12-06',
     tag: '站内升级',

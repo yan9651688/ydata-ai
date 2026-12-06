@@ -2,10 +2,10 @@
 
 面向新手与工程师的原创多板块 AI 编程与 Skill 综合实战教程站。首个已完整上线的核心板块为 [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) 源码剖析与真机实操手册，所有统计数字与机制解析均直接核验自上游最新主干一手源码。
 
-- 在线访问：[https://yan9651688.github.io/deep-dive-pstack/](https://yan9651688.github.io/deep-dive-pstack/)
-- 源码仓库：[https://github.com/yan9651688/deep-dive-pstack](https://github.com/yan9651688/deep-dive-pstack)
+- 在线访问：[https://yan9651688.github.io/ydata-ai/](https://yan9651688.github.io/ydata-ai/)
+- 源码仓库：[https://github.com/yan9651688/ydata-ai](https://github.com/yan9651688/ydata-ai)
 
-[![YDATA AI · 深入浅出 AI 编程总站首页](docs/assets/ydata-platform-hub.png)](https://yan9651688.github.io/deep-dive-pstack/)
+[![YDATA AI · 深入浅出 AI 编程总站首页](docs/assets/ydata-platform-hub.png)](https://yan9651688.github.io/ydata-ai/)
 
 ## 平台板块与更新机制
 
@@ -88,8 +88,8 @@ flowchart TD
 需要 Node.js 20 及以上版本与 npm。仓库使用 React 19、TypeScript 5.8、Vite 6 与 Tailwind CSS 4，采用相对路径构建配置（`vite.config.ts` 中 `base: './'`）。
 
 ```bash
-git clone https://github.com/yan9651688/deep-dive-pstack.git
-cd deep-dive-pstack
+git clone https://github.com/yan9651688/ydata-ai.git
+cd ydata-ai
 npm ci
 npm run dev
 ```
@@ -115,7 +115,7 @@ npm run preview
 ## 项目结构
 
 ```text
-deep-dive-pstack/
+ydata-ai/
 ├── .github/workflows/deploy.yml   # GitHub Pages 自动构建与发布流程
 ├── docs/assets/                   # README 使用的 1440x900 实拍截图
 ├── public/wechat-qr.jpg           # 作者微信交流二维码

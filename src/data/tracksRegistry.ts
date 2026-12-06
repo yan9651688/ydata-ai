@@ -25,6 +25,21 @@ export const TRACKS_REGISTRY: TrackManifest[] = [
     stats: ['5 分钟真机实操', '60 个技能清单', '22 套匹配流程', '24 条开发规矩'],
   },
   {
+    id: 'reading',
+    title: '高赞长文研读',
+    shortTitle: '高赞研读',
+    badge: '已上线 · 每周一更新',
+    tagline: '2022~2026 严滤高赞长文，极简精读与去 AI 味拆解',
+    description:
+      '聚焦提升财商、情商、智商的深度中文长文，按 2022~2026 年份与经典库划分，严滤 AI 套话与低质水文；采用极简两栏阅读界面，拆解骨架与感悟笔记收进按需抽屉，沉浸精读零打扰。',
+    status: 'live',
+    accentColor: '#1677FF',
+    accentBg: '#E6F4FF',
+    routeHash: '#/reading',
+    iconKey: 'book',
+    stats: ['133 篇精选长文', '2022~2026 分年', '财商 · 情商 · 智商', '按需拆解与笔记'],
+  },
+  {
     id: 'skill-workshop',
     title: 'Skill 编写与精选库',
     shortTitle: 'Skill 精选库',

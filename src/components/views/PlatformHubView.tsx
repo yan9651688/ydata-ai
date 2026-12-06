@@ -30,6 +30,10 @@ import {
 interface PlatformHubViewProps {
   quickstartCompletedCount: number
   onEnterPstack: (section?: SectionId) => void
+  onEnterReading: (opts?: {
+    year?: '全部' | '2026' | '2025' | '2024' | '2023' | '2022' | '经典'
+    category?: '全部' | '财商' | '情商' | '智商' | '收藏'
+  }) => void
   onSelectChangelogEntry: (entry: ChangelogEntry) => void
   onOpenWhatsNew: () => void
   onOpenWeChat: () => void
@@ -62,6 +66,7 @@ function TrackIcon({
 export function PlatformHubView({
   quickstartCompletedCount,
   onEnterPstack,
+  onEnterReading,
   onSelectChangelogEntry,
   onOpenWhatsNew,
   onOpenWeChat,
@@ -93,7 +98,8 @@ export function PlatformHubView({
             </h1>
 
             <p className="text-[14.5px] sm:text-[15.5px] text-[#5A6A85] leading-relaxed max-w-2xl">
-              {PLATFORM_TAGLINE}。先从已上线的 <strong className="text-[#2A3547]">pstack 施工手册</strong> 起步，更多 Skill 精选与双工具实战板块正在持续扩充。
+              {PLATFORM_TAGLINE}。目前已上线 <strong className="text-[#2A3547]">pstack 施工手册</strong> 与{' '}
+              <strong className="text-[#2A3547]">高赞长文研读</strong> 两大板块，持续每周迭代。
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -105,6 +111,16 @@ export function PlatformHubView({
                 <Layers className="w-4 h-4" />
                 进入 pstack 施工手册
                 <ArrowRight className="w-4 h-4" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onEnterReading()}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-white hover:bg-[#E6F4FF] text-[#1677FF] border border-[#91CAFF] text-[14px] font-semibold transition-all cursor-pointer"
+              >
+                <BookOpen className="w-4 h-4" />
+                高赞长文研读
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
 
               <button
@@ -178,117 +194,197 @@ export function PlatformHubView({
         </div>
 
         <div className="grid grid-cols-1 gap-5">
-          {liveTracks.map((track) => (
-            <div
-              key={track.id}
-              className="modernize-card p-6 sm:p-7 border border-[#5D87FF]/20 hover:border-[#5D87FF]/45 transition-all"
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div className="lg:col-span-7 space-y-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className="inline-flex items-center gap-1.5 text-[11.5px] font-bold px-2.5 py-1 rounded-full"
-                      style={{ backgroundColor: track.accentBg, color: track.accentColor }}
-                    >
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      {track.badge}
-                    </span>
-                    <span className="text-[12px] text-[#7C8FAC]">
-                      适配 Google Antigravity 与 Codex CLI
-                    </span>
-                  </div>
+          {liveTracks.map((track) => {
+            const isReading = track.id === 'reading'
+            return (
+              <div
+                key={track.id}
+                className="modernize-card p-6 sm:p-7 border border-[#5D87FF]/20 hover:border-[#5D87FF]/45 transition-all"
+              >
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                  <div className="lg:col-span-7 space-y-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className="inline-flex items-center gap-1.5 text-[11.5px] font-bold px-2.5 py-1 rounded-full"
+                        style={{ backgroundColor: track.accentBg, color: track.accentColor }}
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        {track.badge}
+                      </span>
+                      <span className="text-[12px] text-[#7C8FAC]">
+                        {isReading
+                          ? '宁缺毋滥严滤 · 按需极简拆解抽屉'
+                          : '适配 Google Antigravity 与 Codex CLI'}
+                      </span>
+                    </div>
 
-                  <div>
-                    <h3 className="text-[22px] font-extrabold text-[#2A3547]">{track.title}</h3>
-                    <p className="text-[14px] font-semibold text-[#5D87FF] mt-1">
-                      {track.tagline}
-                    </p>
-                    <p className="text-[13.5px] text-[#5A6A85] mt-2 leading-relaxed">
-                      {track.description}
-                    </p>
-                  </div>
+                    <div>
+                      <h3 className="text-[22px] font-extrabold text-[#2A3547]">{track.title}</h3>
+                      <p
+                        className="text-[14px] font-semibold mt-1"
+                        style={{ color: track.accentColor }}
+                      >
+                        {track.tagline}
+                      </p>
+                      <p className="text-[13.5px] text-[#5A6A85] mt-2 leading-relaxed">
+                        {track.description}
+                      </p>
+                    </div>
 
-                  {track.stats && (
-                    <div className="flex flex-wrap gap-2">
-                      {track.stats.map((s) => (
-                        <span
-                          key={s}
-                          className="text-[12px] font-semibold px-3 py-1 rounded-lg bg-[#F6F9FC] border border-[#EAEFF4] text-[#2A3547]"
+                    {track.stats && (
+                      <div className="flex flex-wrap gap-2">
+                        {track.stats.map((s) => (
+                          <span
+                            key={s}
+                            className="text-[12px] font-semibold px-3 py-1 rounded-lg bg-[#F6F9FC] border border-[#EAEFF4] text-[#2A3547]"
+                          >
+                            {s}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* 板块内直达快捷入口 */}
+                    {isReading ? (
+                      <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => onEnterReading()}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[9px] bg-[#1677FF] hover:bg-[#4096FF] text-white text-[13px] font-semibold transition-colors cursor-pointer"
                         >
-                          {s}
-                        </span>
-                      ))}
+                          开始极简研读
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onEnterReading({ year: '2026' })}
+                          className="px-3.5 py-2 rounded-[9px] bg-[#F2F6FA] hover:bg-[#E6F4FF] hover:text-[#1677FF] text-[#2A3547] text-[13px] font-semibold transition-colors cursor-pointer"
+                        >
+                          2026 最新精选
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onEnterReading({ category: '财商' })}
+                          className="px-3.5 py-2 rounded-[9px] bg-[#F2F6FA] hover:bg-[#E6F4FF] hover:text-[#1677FF] text-[#2A3547] text-[13px] font-semibold transition-colors cursor-pointer"
+                        >
+                          财商
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onEnterReading({ category: '情商' })}
+                          className="px-3.5 py-2 rounded-[9px] bg-[#F2F6FA] hover:bg-[#E6F4FF] hover:text-[#1677FF] text-[#2A3547] text-[13px] font-semibold transition-colors cursor-pointer"
+                        >
+                          情商
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onEnterReading({ category: '智商' })}
+                          className="px-3.5 py-2 rounded-[9px] bg-[#F2F6FA] hover:bg-[#E6F4FF] hover:text-[#1677FF] text-[#2A3547] text-[13px] font-semibold transition-colors cursor-pointer"
+                        >
+                          智商
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => onEnterPstack('overview')}
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[9px] bg-[#5D87FF] hover:bg-[#4570EA] text-white text-[13px] font-semibold transition-colors cursor-pointer"
+                        >
+                          打开专题首页
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onEnterPstack('quickstart')}
+                          className="px-3.5 py-2 rounded-[9px] bg-[#F2F6FA] hover:bg-[#ECF2FF] hover:text-[#5D87FF] text-[#2A3547] text-[13px] font-semibold transition-colors cursor-pointer"
+                        >
+                          5 分钟跟着做
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onEnterPstack('playbooks')}
+                          className="px-3.5 py-2 rounded-[9px] bg-[#F2F6FA] hover:bg-[#ECF2FF] hover:text-[#5D87FF] text-[#2A3547] text-[13px] font-semibold transition-colors cursor-pointer"
+                        >
+                          需求匹配流程
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onEnterPstack('skills')}
+                          className="px-3.5 py-2 rounded-[9px] bg-[#F2F6FA] hover:bg-[#ECF2FF] hover:text-[#5D87FF] text-[#2A3547] text-[13px] font-semibold transition-colors cursor-pointer"
+                        >
+                          60 个技能速查
+                        </button>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 右侧：板块视觉预览 */}
+                  {isReading ? (
+                    <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+                      <button
+                        type="button"
+                        onClick={() => onEnterReading({ year: '2026' })}
+                        className="rounded-xl border border-[#EAEFF4] bg-[#F8FAFC] p-4 hover:border-[#1677FF]/45 hover:bg-white transition-all text-left cursor-pointer group"
+                      >
+                        <div className="text-[11px] font-semibold text-[#1677FF] mb-1">按年份分桶</div>
+                        <div className="text-[18px] font-extrabold text-[#2A3547] group-hover:text-[#1677FF]">
+                          2022 ~ 2026
+                        </div>
+                        <div className="text-[12px] text-[#5A6A85] mt-1.5 leading-relaxed">
+                          含 81 篇 ChatGPT 诞生前经典纯人类高赞长文
+                        </div>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onEnterReading()}
+                        className="rounded-xl border border-[#EAEFF4] bg-[#F8FAFC] p-4 hover:border-[#1677FF]/45 hover:bg-white transition-all text-left cursor-pointer group"
+                      >
+                        <div className="text-[11px] font-semibold text-[#027A74] mb-1">极简阅读哲学</div>
+                        <div className="text-[18px] font-extrabold text-[#2A3547] group-hover:text-[#1677FF]">
+                          拆解按需展开
+                        </div>
+                        <div className="text-[12px] text-[#5A6A85] mt-1.5 leading-relaxed">
+                          默认专注正文，点击抽屉查看骨架、技法与笔记
+                        </div>
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+                      <button
+                        type="button"
+                        onClick={() => onEnterPstack('overview')}
+                        className="rounded-xl border border-[#EAEFF4] bg-white p-2.5 hover:border-[#5D87FF]/45 transition-all text-left cursor-pointer group"
+                      >
+                        <img
+                          src="./images/doodle-toolbox.jpg"
+                          alt="平时盖着工具箱，按需拿取"
+                          className="w-full h-[112px] object-contain rounded-lg"
+                        />
+                        <div className="text-[12px] font-bold text-[#2A3547] group-hover:text-[#5D87FF] mt-2 truncate">
+                          59/60 技能默认静默
+                        </div>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onEnterPstack('quickstart')}
+                        className="rounded-xl border border-[#EAEFF4] bg-white p-2.5 hover:border-[#5D87FF]/45 transition-all text-left cursor-pointer group"
+                      >
+                        <img
+                          src="./images/doodle-proof.jpg"
+                          alt="拍照验真，拿实测证据交差"
+                          className="w-full h-[112px] object-contain rounded-lg"
+                        />
+                        <div className="text-[12px] font-bold text-[#2A3547] group-hover:text-[#5D87FF] mt-2 truncate">
+                          修完拿真实证据交差
+                        </div>
+                      </button>
                     </div>
                   )}
-
-                  {/* 板块内直达快捷入口 */}
-                  <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => onEnterPstack('overview')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[9px] bg-[#5D87FF] hover:bg-[#4570EA] text-white text-[13px] font-semibold transition-colors cursor-pointer"
-                    >
-                      打开专题首页
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onEnterPstack('quickstart')}
-                      className="px-3.5 py-2 rounded-[9px] bg-[#F2F6FA] hover:bg-[#ECF2FF] hover:text-[#5D87FF] text-[#2A3547] text-[13px] font-semibold transition-colors cursor-pointer"
-                    >
-                      5 分钟跟着做
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onEnterPstack('playbooks')}
-                      className="px-3.5 py-2 rounded-[9px] bg-[#F2F6FA] hover:bg-[#ECF2FF] hover:text-[#5D87FF] text-[#2A3547] text-[13px] font-semibold transition-colors cursor-pointer"
-                    >
-                      需求匹配流程
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onEnterPstack('skills')}
-                      className="px-3.5 py-2 rounded-[9px] bg-[#F2F6FA] hover:bg-[#ECF2FF] hover:text-[#5D87FF] text-[#2A3547] text-[13px] font-semibold transition-colors cursor-pointer"
-                    >
-                      60 个技能速查
-                    </button>
-                  </div>
-                </div>
-
-                {/* 右侧：手绘涂鸦亮点预览 */}
-                <div className="lg:col-span-5 grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => onEnterPstack('overview')}
-                    className="rounded-xl border border-[#EAEFF4] bg-white p-2.5 hover:border-[#5D87FF]/45 transition-all text-left cursor-pointer group"
-                  >
-                    <img
-                      src="./images/doodle-toolbox.jpg"
-                      alt="平时盖着工具箱，按需拿取"
-                      className="w-full h-[112px] object-contain rounded-lg"
-                    />
-                    <div className="text-[12px] font-bold text-[#2A3547] group-hover:text-[#5D87FF] mt-2 truncate">
-                      59/60 技能默认静默
-                    </div>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onEnterPstack('quickstart')}
-                    className="rounded-xl border border-[#EAEFF4] bg-white p-2.5 hover:border-[#5D87FF]/45 transition-all text-left cursor-pointer group"
-                  >
-                    <img
-                      src="./images/doodle-proof.jpg"
-                      alt="拍照验真，拿实测证据交差"
-                      className="w-full h-[112px] object-contain rounded-lg"
-                    />
-                    <div className="text-[12px] font-bold text-[#2A3547] group-hover:text-[#5D87FF] mt-2 truncate">
-                      修完拿真实证据交差
-                    </div>
-                  </button>
                 </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </section>
 

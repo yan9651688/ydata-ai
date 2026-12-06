@@ -4,7 +4,7 @@
 
 export type PlatformScope = 'hub' | 'track'
 
-export type TrackId = 'pstack' | 'skill-workshop' | 'harness-lab' | 'prompt-patterns'
+export type TrackId = 'pstack' | 'reading' | 'skill-workshop' | 'harness-lab' | 'prompt-patterns'
 
 export type TrackStatus = 'live' | 'planned'
 

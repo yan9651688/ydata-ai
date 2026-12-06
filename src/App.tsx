@@ -13,6 +13,7 @@ import { MechanismHubView, type MechanismTab } from './components/views/Mechanis
 import { PlaybooksView } from './components/views/PlaybooksView'
 import { ReferenceHubView, type ReferenceTab } from './components/views/ReferenceHubView'
 import { ToolkitHubView, type ToolkitTab } from './components/views/ToolkitHubView'
+import { ReadingView } from './components/views/ReadingView'
 import {
   evaluateWhatsNewOnLoad,
   markLatestReleaseSeen,
@@ -71,6 +72,10 @@ export default function App() {
   const [highlightedItem, setHighlightedItem] = useState<string | undefined>(undefined)
   const [completedSteps, setCompletedSteps] = useState<number[]>(readCompletedSteps)
   const [selectedHarness, setSelectedHarness] = useState<HarnessId>('antigravity')
+  const [readingInit, setReadingInit] = useState<{
+    year?: '全部' | '2026' | '2025' | '2024' | '2023' | '2022' | '经典'
+    category?: '全部' | '财商' | '情商' | '智商' | '收藏'
+  }>({})
 
   const applyResolved = (resolved: ResolvedPlatformRoute, highlightId?: string) => {
     setScope(resolved.scope)
@@ -92,9 +97,19 @@ export default function App() {
     applyResolved(resolvePlatformRoute(`#/pstack/${section}`), highlightId)
   }
 
+  const handleEnterReading = (opts?: {
+    year?: '全部' | '2026' | '2025' | '2024' | '2023' | '2022' | '经典'
+    category?: '全部' | '财商' | '情商' | '智商' | '收藏'
+  }) => {
+    setReadingInit(opts ?? {})
+    applyResolved(resolvePlatformRoute('#/reading'))
+  }
+
   const handleEnterTrack = (trackId: TrackId) => {
     if (trackId === 'pstack') {
       handleNavigatePstack('overview')
+    } else if (trackId === 'reading') {
+      handleEnterReading()
     } else {
       handleGoHub()
     }
@@ -153,11 +168,13 @@ export default function App() {
   // 动态同步浏览器标签页标题
   useEffect(() => {
     if (scope === 'hub') {
-      document.title = `${PLATFORM_BRAND} · ${PLATFORM_SUBTITLE}｜AI 编程与 Skill 综合教程站`
+      document.title = `${PLATFORM_BRAND} · ${PLATFORM_SUBTITLE}｜AI 编程与长文研读平台`
+    } else if (activeTrackId === 'reading') {
+      document.title = `高赞长文研读｜${PLATFORM_BRAND}`
     } else {
       document.title = `pstack 施工手册｜${PLATFORM_BRAND} · ${PLATFORM_SUBTITLE}`
     }
-  }, [scope])
+  }, [scope, activeTrackId])
 
   // 监听浏览器 Hash 变化（含直接粘贴历史单专题书签）
   useEffect(() => {
@@ -186,9 +203,12 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
+  const isPstackTrack = scope === 'track' && activeTrackId === 'pstack'
+  const isReadingTrack = scope === 'track' && activeTrackId === 'reading'
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#2A3547]">
-      {scope === 'track' && (
+      {isPstackTrack && (
         <Sidebar
           activeNav={activeNav}
           onSelect={(nav) => handleNavigatePstack(nav)}
@@ -200,8 +220,8 @@ export default function App() {
         />
       )}
 
-      {/* 主区域：总站为居中宽幅画布，进入专题后留出 260px 左侧专属侧栏 */}
-      <div className={`${scope === 'track' ? 'lg:pl-[260px]' : ''} min-h-screen flex flex-col`}>
+      {/* 主区域：总站为居中宽幅画布，pstack 留出 260px 左侧栏，研读板块全宽沉浸 */}
+      <div className={`${isPstackTrack ? 'lg:pl-[260px]' : ''} min-h-screen flex flex-col`}>
         <TopHeader
           scope={scope}
           activeTrackId={activeTrackId}
@@ -215,139 +235,151 @@ export default function App() {
           onOpenWeChat={() => setWeChatOpen(true)}
         />
 
-        <main
-          className={`flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 ${
-            scope === 'hub' ? 'max-w-[1200px]' : 'max-w-[1260px]'
-          }`}
-        >
-          {scope === 'hub' ? (
-            <PlatformHubView
-              quickstartCompletedCount={completedSteps.length}
-              onEnterPstack={(section) => handleNavigatePstack(section ?? 'overview')}
-              onSelectChangelogEntry={handleSelectChangelogEntry}
-              onOpenWhatsNew={handleOpenWhatsNew}
-              onOpenWeChat={() => setWeChatOpen(true)}
+        {isReadingTrack ? (
+          <main className="flex-1 w-full">
+            <ReadingView
+              initialYear={readingInit.year}
+              initialCategory={readingInit.category}
             />
-          ) : (
-            <>
-              {activeNav === 'overview' && (
-                <OverviewDashboard
-                  onNavigate={handleNavigatePstack}
-                  onStartHarnessLab={handleStartHarnessLab}
+          </main>
+        ) : (
+          <>
+            <main
+              className={`flex-1 w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 ${
+                scope === 'hub' ? 'max-w-[1200px]' : 'max-w-[1260px]'
+              }`}
+            >
+              {scope === 'hub' ? (
+                <PlatformHubView
+                  quickstartCompletedCount={completedSteps.length}
+                  onEnterPstack={(section) => handleNavigatePstack(section ?? 'overview')}
+                  onEnterReading={handleEnterReading}
+                  onSelectChangelogEntry={handleSelectChangelogEntry}
+                  onOpenWhatsNew={handleOpenWhatsNew}
                   onOpenWeChat={() => setWeChatOpen(true)}
                 />
-              )}
-              {activeNav === 'quickstart' && (
-                <QuickstartView
-                  completedSteps={completedSteps}
-                  initialHarness={selectedHarness}
-                  onToggleStepComplete={handleToggleStepComplete}
-                  onResetProgress={handleResetQuickstart}
-                  onNavigate={handleNavigatePstack}
-                />
-              )}
-              {activeNav === 'mechanism' && (
-                <MechanismHubView
-                  activeTab={mechanismTab}
-                  onChangeTab={(tab) => {
-                    setMechanismTab(tab)
-                    window.history.replaceState(null, '', `#/pstack/${tab}`)
-                  }}
-                  onGoQuickstart={() => handleNavigatePstack('quickstart')}
-                />
-              )}
-              {activeNav === 'playbooks' && (
-                <PlaybooksView
-                  initialPlaybookId={highlightedItem}
-                  onGoQuickstart={() => handleNavigatePstack('quickstart')}
-                />
-              )}
-              {activeNav === 'reference' && (
-                <ReferenceHubView
-                  activeTab={referenceTab}
-                  onChangeTab={(tab) => {
-                    setReferenceTab(tab)
-                    window.history.replaceState(null, '', `#/pstack/${tab}`)
-                  }}
-                  initialSkillId={highlightedItem}
-                />
-              )}
-              {activeNav === 'toolkit' && (
-                <ToolkitHubView
-                  activeTab={toolkitTab}
-                  onChangeTab={(tab) => {
-                    setToolkitTab(tab)
-                    window.history.replaceState(null, '', `#/pstack/${tab}`)
-                  }}
-                  onGoQuickstart={() => handleNavigatePstack('quickstart')}
-                />
-              )}
-            </>
-          )}
-        </main>
-
-        <footer className="mt-auto border-t border-[#EAEFF4] bg-white/70 py-5 px-6 text-center text-[12.5px] text-[#7C8FAC]">
-          <div
-            className={`${
-              scope === 'hub' ? 'max-w-[1200px]' : 'max-w-[1260px]'
-            } mx-auto flex flex-wrap items-center justify-between gap-2`}
-          >
-            <span>
-              <strong className="text-[#2A3547]">
-                {PLATFORM_BRAND} · {PLATFORM_SUBTITLE}
-              </strong>{' '}
-              · 作者{' '}
-              <a
-                href={AUTHOR_GITHUB_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="text-[#5D87FF] hover:underline font-semibold"
-              >
-                {AUTHOR_NAME} (@{AUTHOR_GITHUB_HANDLE})
-              </a>
-              {scope === 'track' && (
+              ) : (
                 <>
-                  {' '}
-                  · 专题源码{' '}
-                  <a
-                    href={PSTACK_REPO_URL}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[#5D87FF] hover:underline font-mono"
-                  >
-                    cursor/plugins/pstack
-                  </a>
+                  {activeNav === 'overview' && (
+                    <OverviewDashboard
+                      onNavigate={handleNavigatePstack}
+                      onStartHarnessLab={handleStartHarnessLab}
+                      onOpenWeChat={() => setWeChatOpen(true)}
+                    />
+                  )}
+                  {activeNav === 'quickstart' && (
+                    <QuickstartView
+                      completedSteps={completedSteps}
+                      initialHarness={selectedHarness}
+                      onToggleStepComplete={handleToggleStepComplete}
+                      onResetProgress={handleResetQuickstart}
+                      onNavigate={handleNavigatePstack}
+                    />
+                  )}
+                  {activeNav === 'mechanism' && (
+                    <MechanismHubView
+                      activeTab={mechanismTab}
+                      onChangeTab={(tab) => {
+                        setMechanismTab(tab)
+                        window.history.replaceState(null, '', `#/pstack/${tab}`)
+                      }}
+                      onGoQuickstart={() => handleNavigatePstack('quickstart')}
+                    />
+                  )}
+                  {activeNav === 'playbooks' && (
+                    <PlaybooksView
+                      initialPlaybookId={highlightedItem}
+                      onGoQuickstart={() => handleNavigatePstack('quickstart')}
+                    />
+                  )}
+                  {activeNav === 'reference' && (
+                    <ReferenceHubView
+                      activeTab={referenceTab}
+                      onChangeTab={(tab) => {
+                        setReferenceTab(tab)
+                        window.history.replaceState(null, '', `#/pstack/${tab}`)
+                      }}
+                      initialSkillId={highlightedItem}
+                    />
+                  )}
+                  {activeNav === 'toolkit' && (
+                    <ToolkitHubView
+                      activeTab={toolkitTab}
+                      onChangeTab={(tab) => {
+                        setToolkitTab(tab)
+                        window.history.replaceState(null, '', `#/pstack/${tab}`)
+                      }}
+                      onGoQuickstart={() => handleNavigatePstack('quickstart')}
+                    />
+                  )}
                 </>
               )}
-            </span>
-            <span className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={handleOpenWhatsNew}
-                className="text-[#5D87FF] hover:underline font-semibold cursor-pointer"
+            </main>
+
+            <footer className="mt-auto border-t border-[#EAEFF4] bg-white/70 py-5 px-6 text-center text-[12.5px] text-[#7C8FAC]">
+              <div
+                className={`${
+                  scope === 'hub' ? 'max-w-[1200px]' : 'max-w-[1260px]'
+                } mx-auto flex flex-wrap items-center justify-between gap-2`}
               >
-                更新动态
-              </button>
-              <span>·</span>
-              <button
-                type="button"
-                onClick={() => setWeChatOpen(true)}
-                className="text-[#02B3A9] hover:underline font-semibold cursor-pointer"
-              >
-                微信扫码交流
-              </button>
-              <span>·</span>
-              <a
-                href={PROJECT_REPO_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-[#5D87FF] transition-colors"
-              >
-                开源仓库
-              </a>
-            </span>
-          </div>
-        </footer>
+                <span>
+                  <strong className="text-[#2A3547]">
+                    {PLATFORM_BRAND} · {PLATFORM_SUBTITLE}
+                  </strong>{' '}
+                  · 作者{' '}
+                  <a
+                    href={AUTHOR_GITHUB_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-[#5D87FF] hover:underline font-semibold"
+                  >
+                    {AUTHOR_NAME} (@{AUTHOR_GITHUB_HANDLE})
+                  </a>
+                  {isPstackTrack && (
+                    <>
+                      {' '}
+                      · 专题源码{' '}
+                      <a
+                        href={PSTACK_REPO_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[#5D87FF] hover:underline font-mono"
+                      >
+                        cursor/plugins/pstack
+                      </a>
+                    </>
+                  )}
+                </span>
+                <span className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={handleOpenWhatsNew}
+                    className="text-[#5D87FF] hover:underline font-semibold cursor-pointer"
+                  >
+                    更新动态
+                  </button>
+                  <span>·</span>
+                  <button
+                    type="button"
+                    onClick={() => setWeChatOpen(true)}
+                    className="text-[#02B3A9] hover:underline font-semibold cursor-pointer"
+                  >
+                    微信扫码交流
+                  </button>
+                  <span>·</span>
+                  <a
+                    href={PROJECT_REPO_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="hover:text-[#5D87FF] transition-colors"
+                  >
+                    开源仓库
+                  </a>
+                </span>
+              </div>
+            </footer>
+          </>
+        )}
       </div>
 
       <GlobalSearchModal
