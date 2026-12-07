@@ -49,10 +49,10 @@ export function PracticeGuideView() {
       <div className="modernize-card p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <span className="inline-block text-[11.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#ECF2FF] text-[#5D87FF]">
+            <span className="inline-block text-[11.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#e9efff] text-[#3354f4]">
               提示词实验室（她怎样驱动 pstack）
             </span>
-            <h2 className="text-[20px] font-bold text-[#2A3547] mt-1.5">
+            <h2 className="text-[20px] font-bold text-[#151633] mt-1.5">
               高杠杆 Prompt 的 5 个要素：目标 + 验收标准 + 所需证据 + 已知上下文 + 硬约束
             </h2>
           </div>
@@ -65,8 +65,8 @@ export function PracticeGuideView() {
                 onClick={() => setPromptIdx(idx)}
                 className={`px-3 py-1.5 rounded-lg text-[12.5px] font-semibold cursor-pointer transition-colors ${
                   promptIdx === idx
-                    ? 'bg-[#5D87FF] text-white'
-                    : 'bg-[#F2F6FA] text-[#5A6A85] hover:bg-[#ECF2FF] hover:text-[#5D87FF]'
+                    ? 'bg-[#3354f4] text-white'
+                    : 'bg-[#eceef9] text-[#4c506b] hover:bg-[#e9efff] hover:text-[#3354f4]'
                 }`}
               >
                 {c.title}
@@ -110,7 +110,7 @@ export function PracticeGuideView() {
                   {copiedGood ? '已复制' : '复制模板'}
                 </button>
               </div>
-              <div className="rounded-lg bg-[#2A3547] text-[#E6FFFA] p-3.5 text-[13px] leading-relaxed font-mono">
+              <div className="rounded-lg bg-[#151633] text-[#E6FFFA] p-3.5 text-[13px] leading-relaxed font-mono">
                 {activeCase.good}
               </div>
             </div>
@@ -125,10 +125,10 @@ export function PracticeGuideView() {
       {/* 2. 10 步渐进落地路线图 */}
       <div className="modernize-card p-6">
         <div className="mb-5">
-          <h3 className="text-[19px] font-bold text-[#2A3547]">
+          <h3 className="text-[19px] font-bold text-[#151633]">
             别一口气照抄 60 个技能：推荐 10 步渐进式落地路线
           </h3>
-          <p className="text-[13px] text-[#5A6A85] mt-1">
+          <p className="text-[13px] text-[#4c506b] mt-1">
             从投资回报比最高的“真实应用验证脚本”起步，逐步长出贴合自己团队的工程护城河。
           </p>
         </div>
@@ -137,16 +137,16 @@ export function PracticeGuideView() {
           {ADOPTION_ROADMAP.map((item) => (
             <div
               key={item.step}
-              className="rounded-xl border border-[#EAEFF4] bg-white p-4 hover:border-[#5D87FF]/40 transition-colors flex items-start gap-3.5"
+              className="rounded-xl border border-[#e4e7f6] bg-white p-4 hover:border-[#3354f4]/40 transition-colors flex items-start gap-3.5"
             >
-              <span className="w-9 h-9 rounded-xl bg-[#ECF2FF] text-[#5D87FF] font-mono text-[13px] font-extrabold flex items-center justify-center shrink-0">
+              <span className="w-9 h-9 rounded-xl bg-[#e9efff] text-[#3354f4] font-mono text-[13px] font-extrabold flex items-center justify-center shrink-0">
                 {item.step}
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="text-[14.5px] font-bold text-[#2A3547]">{item.title}</h4>
+                  <h4 className="text-[14.5px] font-bold text-[#151633]">{item.title}</h4>
                   <div className="flex items-center gap-1.5 text-[11px]">
-                    <span className="px-2 py-0.5 rounded-full bg-[#F2F6FA] text-[#5A6A85]">
+                    <span className="px-2 py-0.5 rounded-full bg-[#eceef9] text-[#4c506b]">
                       耗时 {item.effort}
                     </span>
                     <span className="px-2 py-0.5 rounded-full bg-[#E6FFFA] text-[#027A74] font-semibold">
@@ -154,7 +154,7 @@ export function PracticeGuideView() {
                     </span>
                   </div>
                 </div>
-                <p className="text-[12.5px] text-[#5A6A85] mt-1.5 leading-relaxed">{item.detail}</p>
+                <p className="text-[12.5px] text-[#4c506b] mt-1.5 leading-relaxed">{item.detail}</p>
               </div>
             </div>
           ))}
@@ -168,7 +168,7 @@ export function PracticeGuideView() {
             <ThumbsUp className="w-4 h-4" />
             最值得借鉴的硬核优势
           </div>
-          <ul className="space-y-3 text-[13.5px] text-[#2A3547]">
+          <ul className="space-y-3 text-[13.5px] text-[#151633]">
             {VERDICT_COMPARISON.strengths.map((s) => (
               <li key={s} className="flex items-start gap-2.5 leading-relaxed">
                 <span className="w-2 h-2 rounded-full bg-[#13DEB9] mt-2 shrink-0" />
@@ -183,7 +183,7 @@ export function PracticeGuideView() {
             <ThumbsDown className="w-4 h-4" />
             清醒认识代价与适用边界
           </div>
-          <ul className="space-y-3 text-[13.5px] text-[#2A3547]">
+          <ul className="space-y-3 text-[13.5px] text-[#151633]">
             {VERDICT_COMPARISON.tradeoffs.map((t) => (
               <li key={t} className="flex items-start gap-2.5 leading-relaxed">
                 <span className="w-2 h-2 rounded-full bg-[#FA896B] mt-2 shrink-0" />
@@ -197,29 +197,29 @@ export function PracticeGuideView() {
       {/* 4. 跨工具迁移对照表 */}
       <div className="modernize-card p-6">
         <div className="flex items-center gap-2 mb-4">
-          <Scale className="w-5 h-5 text-[#5D87FF]" />
-          <h3 className="text-[18px] font-bold text-[#2A3547]">
+          <Scale className="w-5 h-5 text-[#3354f4]" />
+          <h3 className="text-[18px] font-bold text-[#151633]">
             跨工具迁移对照：Cursor ↔ Antigravity ↔ Claude Code
           </h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#EAEFF4] text-[12px] font-semibold text-[#5A6A85]">
+              <tr className="border-b border-[#e4e7f6] text-[12px] font-semibold text-[#4c506b]">
                 <th className="py-3 pr-4">核心机制</th>
                 <th className="py-3 px-3">Cursor 原生</th>
                 <th className="py-3 px-3">Google Antigravity</th>
                 <th className="py-3 pl-3">Claude Code</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EAEFF4] text-[12.5px]">
+            <tbody className="divide-y divide-[#e4e7f6] text-[12.5px]">
               {MIGRATION_TABLE.map((row) => (
-                <tr key={row.capability} className="hover:bg-[#F6F9FC]">
-                  <td className="py-3.5 pr-4 font-bold text-[#2A3547] whitespace-nowrap">
+                <tr key={row.capability} className="hover:bg-[#f5f6fe]">
+                  <td className="py-3.5 pr-4 font-bold text-[#151633] whitespace-nowrap">
                     {row.capability}
                   </td>
-                  <td className="py-3.5 px-3 font-mono text-[#5A6A85]">{row.cursor}</td>
-                  <td className="py-3.5 px-3 font-mono text-[#5D87FF] font-medium">
+                  <td className="py-3.5 px-3 font-mono text-[#4c506b]">{row.cursor}</td>
+                  <td className="py-3.5 px-3 font-mono text-[#3354f4] font-medium">
                     {row.antigravity}
                   </td>
                   <td className="py-3.5 pl-3 font-mono text-[#475569]">{row.claudeCode}</td>

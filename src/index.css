@@ -2,58 +2,68 @@
 
 @layer base {
   :root {
-    /* Modernize React Dashboard 精准色板体系 */
-    --m-primary: #5D87FF;
-    --m-primary-light: #ECF2FF;
-    --m-primary-dark: #4570EA;
-    --m-secondary: #49BEFF;
-    --m-secondary-light: #E8F7FF;
-    --m-success: #13DEB9;
-    --m-success-light: #E6FFFA;
-    --m-success-dark: #02B3A9;
-    --m-warning: #FFAE1F;
-    --m-warning-light: #FEF5E5;
-    --m-error: #FA896B;
-    --m-error-light: #FDEDE8;
-    --m-purple: #7C5CFC;
-    --m-purple-light: #F3F0FF;
-    --m-text-primary: #2A3547;
-    --m-text-secondary: #5A6A85;
-    --m-border: #EAEFF4;
-    --m-surface: #FFFFFF;
-    --m-bg: #F8FAFC;
+    /* 对齐 YDATA AI 全局冰白 + 薰衣草 + 钴蓝 + 午夜蓝视觉令牌 */
+    --m-primary: #3354f4;
+    --m-primary-light: #e9efff;
+    --m-primary-dark: #2443d9;
+    --m-secondary: #6c88ff;
+    --m-secondary-light: #eef2ff;
+    --m-success: #0f7b4b;
+    --m-success-light: #e3f8ee;
+    --m-success-dark: #0b633c;
+    --m-warning: #d97706;
+    --m-warning-light: #fff1c7;
+    --m-error: #b42318;
+    --m-error-light: #fde8e8;
+    --m-purple: #4b39c6;
+    --m-purple-light: #ece8ff;
+    --m-text-primary: #151633;
+    --m-text-secondary: #4c506b;
+    --m-border: #e4e7f6;
+    --m-surface: #ffffff;
+    --m-bg: #f7f8ff;
   }
 
   html {
-    font-family: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     scroll-behavior: smooth;
     color: var(--m-text-primary);
     background-color: var(--m-bg);
   }
 
+  body {
+    background:
+      radial-gradient(740px 500px at 88% 6%, rgba(193, 181, 255, 0.30), transparent 68%),
+      radial-gradient(620px 460px at 6% 14%, rgba(191, 212, 255, 0.26), transparent 68%),
+      radial-gradient(560px 400px at 78% 48%, rgba(210, 200, 255, 0.16), transparent 72%),
+      #f7f8ff;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
   code, pre, .font-mono {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
 }
 
-/* Modernize 标志性柔和弥散卡片阴影（无生硬粗框） */
+/* YDATA AI 冰白浮卡质感 */
 .modernize-card {
-  background-color: #FFFFFF;
-  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.94);
+  border-radius: 18px;
   box-shadow:
-    rgba(145, 158, 171, 0.22) 0px 0px 2px 0px,
-    rgba(145, 158, 171, 0.1) 0px 12px 24px -4px;
-  transition: box-shadow 0.22s ease, transform 0.22s ease;
+    0 1px 2px rgba(21, 22, 51, 0.04),
+    0 14px 32px -18px rgba(37, 52, 138, 0.22);
+  transition: box-shadow 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
 }
 
 .modernize-card-hover:hover {
   box-shadow:
-    rgba(93, 135, 255, 0.24) 0px 0px 2px 0px,
-    rgba(93, 135, 255, 0.14) 0px 16px 32px -6px;
+    0 2px 6px rgba(51, 84, 244, 0.10),
+    0 22px 44px -20px rgba(34, 48, 128, 0.28);
   transform: translateY(-2px);
 }
 
-/* 侧边栏柔和精细滚动条 */
+/* 侧边栏精细滚动条 */
 .sidebar-scroll::-webkit-scrollbar {
   width: 5px;
 }
@@ -61,14 +71,13 @@
   background: transparent;
 }
 .sidebar-scroll::-webkit-scrollbar-thumb {
-  background: #DFE5EF;
+  background: #cfd5ee;
   border-radius: 999px;
 }
 .sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: #CBD5E1;
+  background: #b7c8ff;
 }
 
-/* SVG 流动虚线动画（用于架构图信号流） */
 @keyframes dash-flow {
   to {
     stroke-dashoffset: -24;
@@ -79,7 +88,6 @@
   animation: dash-flow 1.4s linear infinite;
 }
 
-/* 优雅渐入 */
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -92,7 +100,7 @@
 }
 
 .animate-fade-up {
-  animation: fade-up 0.3s ease-out both;
+  animation: fade-up 0.28s ease-out both;
 }
 
 .tabular-nums {

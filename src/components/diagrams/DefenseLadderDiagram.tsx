@@ -18,8 +18,8 @@ const DEFENSE_LEVELS: DefenseLevel[] = [
     title: '第一优先 · 架构与边界重构',
     enTitle: 'Architecture',
     reliability: '从物理上彻底消除错误发生可能（100%）',
-    color: '#5D87FF',
-    bg: '#ECF2FF',
+    color: '#3354f4',
+    bg: '#e9efff',
     widthPct: 100,
     summary: '把容易误用的多步接口或共享状态改造成“只有一个合法用法”的架构形态。',
     example: '多代理共享同一工作目录易写脏 → 改为独立 git worktree（Separate Before Serializing）。',
@@ -83,10 +83,10 @@ export function DefenseLadderDiagram() {
         <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-[#FFAE1F] bg-[#FEF5E5] px-2.5 py-1 rounded-full">
           核心理解图 04
         </span>
-        <h3 className="text-[20px] font-bold text-[#2A3547] mt-2">
+        <h3 className="text-[20px] font-bold text-[#151633] mt-2">
           五级“结构消灭错误”防御阶梯（/correct）
         </h3>
-        <p className="text-[13.5px] text-[#5A6A85] mt-0.5">
+        <p className="text-[13.5px] text-[#4c506b] mt-0.5">
           当同一失误第二次出现时，pstack 禁止继续往提示词堆文字，而是沿此阶梯从上至下将其永久封死
         </p>
       </div>
@@ -123,8 +123,8 @@ export function DefenseLadderDiagram() {
                       L{item.level}
                     </span>
                     <div className="truncate">
-                      <div className="text-[13.5px] font-bold text-[#2A3547] truncate">{item.title}</div>
-                      <div className="text-[11px] font-mono text-[#5A6A85]">{item.enTitle}</div>
+                      <div className="text-[13.5px] font-bold text-[#151633] truncate">{item.title}</div>
+                      <div className="text-[11px] font-mono text-[#4c506b]">{item.enTitle}</div>
                     </div>
                   </div>
                   <span
@@ -140,7 +140,7 @@ export function DefenseLadderDiagram() {
         </div>
 
         {/* 右侧细节卡 */}
-        <div className="xl:col-span-5 rounded-xl border border-[#EAEFF4] bg-[#FAFBFD] p-5 space-y-4">
+        <div className="xl:col-span-5 rounded-xl border border-[#e4e7f6] bg-[#FAFBFD] p-5 space-y-4">
           <div className="flex items-center gap-2.5">
             <span
               className="px-2.5 py-1 rounded-lg text-white text-[12px] font-bold"
@@ -148,7 +148,7 @@ export function DefenseLadderDiagram() {
             >
               Level {active.level}
             </span>
-            <h4 className="text-[16px] font-bold text-[#2A3547]">{active.title}</h4>
+            <h4 className="text-[16px] font-bold text-[#151633]">{active.title}</h4>
           </div>
 
           <div
@@ -158,17 +158,17 @@ export function DefenseLadderDiagram() {
             防御强度：{active.reliability}
           </div>
 
-          <p className="text-[13.5px] text-[#2A3547] leading-relaxed">{active.summary}</p>
+          <p className="text-[13.5px] text-[#151633] leading-relaxed">{active.summary}</p>
 
-          <div className="bg-white rounded-lg border border-[#EAEFF4] p-3.5">
-            <div className="text-[11.5px] font-bold uppercase tracking-wider text-[#5A6A85]">
+          <div className="bg-white rounded-lg border border-[#e4e7f6] p-3.5">
+            <div className="text-[11.5px] font-bold uppercase tracking-wider text-[#4c506b]">
               工程落地示例
             </div>
-            <p className="text-[13px] text-[#2A3547] mt-1 leading-relaxed">{active.example}</p>
+            <p className="text-[13px] text-[#151633] mt-1 leading-relaxed">{active.example}</p>
           </div>
 
-          <div className="text-[12px] text-[#5A6A85] pt-2 border-t border-[#EAEFF4]">
-            <strong className="text-[#2A3547]">/correct 验收硬规：</strong>
+          <div className="text-[12px] text-[#4c506b] pt-2 border-t border-[#e4e7f6]">
+            <strong className="text-[#151633]">/correct 验收硬规：</strong>
             任何新建检查都必须在至少一个真实历史失误上先跑出失败，证明它不是“永远绿灯的心理安慰测试”。
           </div>
         </div>

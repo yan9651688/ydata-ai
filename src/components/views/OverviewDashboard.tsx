@@ -38,10 +38,10 @@ export function OverviewDashboard({
   return (
     <div className="space-y-6 animate-fade-up">
       {/* 1. 极简首屏 Hero：1 句定位 + 双 Harness 等权重入口 + 修前/修后视觉对比 */}
-      <div className="modernize-card p-6 bg-gradient-to-r from-[#ECF2FF]/85 via-white to-[#E6FFFA]/75 border border-[#5D87FF]/15">
+      <div className="modernize-card p-6 bg-gradient-to-r from-[#e9efff]/85 via-white to-[#E6FFFA]/75 border border-[#3354f4]/15">
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
           <div className="xl:col-span-7 space-y-3">
-            <h2 className="text-[24px] sm:text-[30px] font-extrabold text-[#2A3547] tracking-tight leading-snug">
+            <h2 className="text-[24px] sm:text-[30px] font-extrabold text-[#151633] tracking-tight leading-snug">
               给 AI 一套施工手册，少写垃圾代码
             </h2>
             <p className="text-[14.5px] text-[#475569]">
@@ -52,7 +52,7 @@ export function OverviewDashboard({
               <button
                 type="button"
                 onClick={() => onStartHarnessLab('antigravity')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[9px] bg-[#5D87FF] hover:bg-[#4570EA] text-white text-[13.5px] font-semibold shadow-[0_6px_16px_rgba(93,135,255,0.3)] transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[9px] bg-[#3354f4] hover:bg-[#2443d9] text-white text-[13.5px] font-semibold shadow-[0_6px_16px_rgba(93,135,255,0.3)] transition-all cursor-pointer"
               >
                 <Rocket className="w-4 h-4" />
                 Google Antigravity 实操
@@ -106,7 +106,7 @@ export function OverviewDashboard({
             onClick={() => onNavigate(card.targetSection)}
             className="modernize-card modernize-card-hover overflow-hidden text-left flex flex-col cursor-pointer group"
           >
-            <div className="bg-white border-b border-[#EAEFF4] p-2.5">
+            <div className="bg-white border-b border-[#e4e7f6] p-2.5">
               <img
                 src={card.image}
                 alt={card.title}
@@ -115,12 +115,12 @@ export function OverviewDashboard({
             </div>
             <div className="px-5 py-4 flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <h3 className="text-[15.5px] font-bold text-[#2A3547] group-hover:text-[#5D87FF] transition-colors">
+                <h3 className="text-[15.5px] font-bold text-[#151633] group-hover:text-[#3354f4] transition-colors">
                   {card.title}
                 </h3>
-                <p className="text-[12.5px] text-[#5A6A85] mt-0.5 truncate">{card.plainDesc}</p>
+                <p className="text-[12.5px] text-[#4c506b] mt-0.5 truncate">{card.plainDesc}</p>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#5D87FF] shrink-0 group-hover:translate-x-0.5 transition-transform" />
+              <ArrowRight className="w-4 h-4 text-[#3354f4] shrink-0 group-hover:translate-x-0.5 transition-transform" />
             </div>
           </button>
         ))}
@@ -138,12 +138,12 @@ export function OverviewDashboard({
       </div>
 
       {/* 4. 紧凑作者名片 */}
-      <div className="modernize-card px-6 py-5 bg-gradient-to-r from-white to-[#ECF2FF]/45 border border-[#EAEFF4] flex flex-col sm:flex-row items-center justify-between gap-5">
+      <div className="modernize-card px-6 py-5 bg-gradient-to-r from-white to-[#e9efff]/45 border border-[#e4e7f6] flex flex-col sm:flex-row items-center justify-between gap-5">
         <div className="space-y-2 text-center sm:text-left">
-          <h3 className="text-[18px] font-bold text-[#2A3547]">
+          <h3 className="text-[18px] font-bold text-[#151633]">
             作者：{AUTHOR_NAME}（@{AUTHOR_GITHUB_HANDLE}）
           </h3>
-          <p className="text-[13px] text-[#5A6A85]">
+          <p className="text-[13px] text-[#4c506b]">
             交流 Google Antigravity、Codex 与 AI 工程实战，欢迎点 Star 或扫码加微信。
           </p>
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-1">
@@ -151,7 +151,7 @@ export function OverviewDashboard({
               href={AUTHOR_GITHUB_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[8px] bg-[#2A3547] hover:bg-[#1E293B] text-white text-[12.5px] font-semibold"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[8px] bg-[#151633] hover:bg-[#1E293B] text-white text-[12.5px] font-semibold"
             >
               <Github className="w-3.5 h-3.5" />
               github.com/{AUTHOR_GITHUB_HANDLE}
@@ -160,7 +160,7 @@ export function OverviewDashboard({
               href={PROJECT_REPO_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-[8px] bg-[#ECF2FF] hover:bg-[#dce7ff] text-[#5D87FF] text-[12.5px] font-semibold"
+              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-[8px] bg-[#e9efff] hover:bg-[#dce7ff] text-[#3354f4] text-[12.5px] font-semibold"
             >
               仓库源码
               <ExternalLink className="w-3.5 h-3.5" />
@@ -171,14 +171,14 @@ export function OverviewDashboard({
         <button
           type="button"
           onClick={onOpenWeChat}
-          className="group shrink-0 bg-white rounded-xl p-2 border border-[#DFE5EF] shadow-xs hover:border-[#5D87FF]/50 transition-all cursor-pointer flex flex-col items-center"
+          className="group shrink-0 bg-white rounded-xl p-2 border border-[#cfd5ee] shadow-xs hover:border-[#3354f4]/50 transition-all cursor-pointer flex flex-col items-center"
         >
           <img
             src={AUTHOR_WECHAT_QR}
             alt={`${AUTHOR_NAME} 微信二维码`}
             className="w-[116px] h-auto rounded-lg block"
           />
-          <span className="mt-1.5 text-[11px] font-semibold text-[#5A6A85] group-hover:text-[#5D87FF]">
+          <span className="mt-1.5 text-[11px] font-semibold text-[#4c506b] group-hover:text-[#3354f4]">
             扫码加微信
           </span>
         </button>

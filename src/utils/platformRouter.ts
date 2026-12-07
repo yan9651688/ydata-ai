@@ -10,6 +10,7 @@ export interface ResolvedPlatformRoute {
   mechanismTab?: MechanismTab
   referenceTab?: ReferenceTab
   toolkitTab?: ToolkitTab
+  skillId?: string
   canonicalHash: string
 }
 
@@ -129,15 +130,24 @@ const LEGACY_PSTACK_HASHES = new Set<string>([
 ])
 
 /**
- * 平台级双层 Hash 路由解析器：
- * - 空 Hash / #/ / #/hub → 综合学习站首页（专题广场）
- * - #/pstack/... → pstack 专题板块内页面
- * - 全部历史单专题旧 Hash（#overview / #quickstart / #skills / #multi-agent 等）→ 自动无损映射至 #/pstack/...
+ * 技能工坊双层 Hash 路由解析器：
+ * - 空 Hash / #/ / #/hub → 技能工坊总览
+ * - #/github-skills 或 #/github-skills/<source>/<slug> → GitHub 热门技能库
+ * - #/pstack/... 或历史单专题旧 Hash → pstack 施工手册
+ * - 旧 #/reading 已下线，自动平滑回到 #/
  */
 export function resolvePlatformRoute(rawHash: string): ResolvedPlatformRoute {
   const cleaned = rawHash.replace(/^#/, '').trim()
 
-  if (!cleaned || cleaned === '/' || cleaned === '/hub' || cleaned === 'hub') {
+  if (
+    !cleaned ||
+    cleaned === '/' ||
+    cleaned === '/hub' ||
+    cleaned === 'hub' ||
+    cleaned === '/reading' ||
+    cleaned === 'reading' ||
+    cleaned.startsWith('/reading/')
+  ) {
     return {
       scope: 'hub',
       nav: 'overview',
@@ -145,29 +155,46 @@ export function resolvePlatformRoute(rawHash: string): ResolvedPlatformRoute {
     }
   }
 
-  // 高赞长文研读板块：#/reading
-  if (cleaned === '/reading' || cleaned === 'reading' || cleaned.startsWith('/reading/')) {
+  if (
+    cleaned === '/compare' ||
+    cleaned === 'compare' ||
+    cleaned.startsWith('/compare/')
+  ) {
+    const rest = cleaned.replace(/^\/?compare\/?/, '').trim()
     return {
       scope: 'track',
-      trackId: 'reading',
+      trackId: 'compare',
       nav: 'overview',
-      canonicalHash: '/reading',
+      skillId: rest || undefined,
+      canonicalHash: rest ? `/compare/${rest}` : '/compare',
     }
   }
 
-  // 新版专题前缀路由：#/pstack 或 #/pstack/<section>
+  if (
+    cleaned === '/github-skills' ||
+    cleaned === 'github-skills' ||
+    cleaned.startsWith('/github-skills/')
+  ) {
+    const rest = cleaned.replace(/^\/?github-skills\/?/, '').trim()
+    return {
+      scope: 'track',
+      trackId: 'github-skills',
+      nav: 'overview',
+      skillId: rest || undefined,
+      canonicalHash: rest ? `/github-skills/${rest}` : '/github-skills',
+    }
+  }
+
   if (cleaned === '/pstack' || cleaned === 'pstack' || cleaned.startsWith('/pstack/')) {
     const sub = cleaned.replace(/^\/?pstack\/?/, '')
     return resolvePstackSection(sub || 'overview')
   }
 
-  // 历史旧书签无损兼容（#quickstart / #skills / #multi-agent 等）
-  const bare = cleaned.replace(/^\/+/, '')
-  if (LEGACY_PSTACK_HASHES.has(bare)) {
-    return resolvePstackSection(bare)
+  const normalizedLegacy = cleaned.replace(/^\/+|\/+$/g, '')
+  if (LEGACY_PSTACK_HASHES.has(normalizedLegacy)) {
+    return resolvePstackSection(normalizedLegacy)
   }
 
-  // 兜底回总站首页
   return {
     scope: 'hub',
     nav: 'overview',

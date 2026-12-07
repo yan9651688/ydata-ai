@@ -24,17 +24,17 @@ export function PrinciplesView() {
   return (
     <div className="space-y-6 animate-fade-up">
       {/* 顶部硬规说明卡 */}
-      <div className="modernize-card p-6 bg-gradient-to-r from-[#FEF5E5]/70 via-white to-[#ECF2FF]/70 border border-[#FFAE1F]/25">
+      <div className="modernize-card p-6 bg-gradient-to-r from-[#FEF5E5]/70 via-white to-[#e9efff]/70 border border-[#FFAE1F]/25">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-3xl">
             <span className="inline-block text-[11.5px] font-bold px-2.5 py-0.5 rounded-full bg-[#FEF5E5] text-[#B87300]">
               反表演式原则机制（Anti-Theater）
             </span>
-            <h2 className="text-[21px] font-bold text-[#2A3547] mt-2">
+            <h2 className="text-[21px] font-bold text-[#151633] mt-2">
               24 条工程原则，每条都是独立的叶节点 SKILL.md
             </h2>
             <p className="text-[13.5px] text-[#475569] mt-1 leading-relaxed">
-              <code className="font-mono text-[#5D87FF]">/poteto-mode</code> 规定了一条极度反直觉但高效的铁律：
+              <code className="font-mono text-[#3354f4]">/poteto-mode</code> 规定了一条极度反直觉但高效的铁律：
               <strong>“只允许引用你在本次会话里真正读完叶节点 SKILL.md 的原则，并点明它具体改变了哪一项决策。”</strong>
               这把原则从空洞的“口头禅”变成了可追踪的因果决策审计链。
             </p>
@@ -53,7 +53,7 @@ export function PrinciplesView() {
                     <div className="text-[18px] font-extrabold tabular-nums" style={{ color: meta.color }}>
                       {n}
                     </div>
-                    <div className="text-[11px] font-semibold text-[#2A3547] whitespace-nowrap">
+                    <div className="text-[11px] font-semibold text-[#151633] whitespace-nowrap">
                       {meta.label}
                     </div>
                   </div>
@@ -79,8 +79,8 @@ export function PrinciplesView() {
               onClick={() => setPillar(key)}
               className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-[#5D87FF] text-white shadow-[0_4px_12px_rgba(93,135,255,0.28)]'
-                  : 'bg-white text-[#5A6A85] border border-[#EAEFF4] hover:border-[#5D87FF]'
+                  ? 'bg-[#3354f4] text-white shadow-[0_4px_12px_rgba(93,135,255,0.28)]'
+                  : 'bg-white text-[#4c506b] border border-[#e4e7f6] hover:border-[#3354f4]'
               }`}
             >
               {label}
@@ -103,23 +103,23 @@ export function PrinciplesView() {
                   >
                     {meta.label} · {meta.enLabel}
                   </span>
-                  <span className="font-mono text-[11px] text-[#7C8FAC]">/{p.skillId}</span>
+                  <span className="font-mono text-[11px] text-[#686d8a]">/{p.skillId}</span>
                 </div>
 
-                <h3 className="text-[16.5px] font-bold text-[#2A3547]">{p.zhTitle}</h3>
-                <div className="text-[12px] font-mono text-[#5D87FF] mt-0.5">{p.enTitle}</div>
+                <h3 className="text-[16.5px] font-bold text-[#151633]">{p.zhTitle}</h3>
+                <div className="text-[12px] font-mono text-[#3354f4] mt-0.5">{p.enTitle}</div>
 
-                <div className="mt-3 text-[12.5px] text-[#5A6A85] bg-[#F8FAFC] px-3 py-2 rounded-lg border border-[#EAEFF4]">
-                  <strong className="text-[#2A3547]">触发时机：</strong>
+                <div className="mt-3 text-[12.5px] text-[#4c506b] bg-[#f7f8ff] px-3 py-2 rounded-lg border border-[#e4e7f6]">
+                  <strong className="text-[#151633]">触发时机：</strong>
                   {p.whenToApply}
                 </div>
 
-                <p className="text-[13.5px] text-[#2A3547] mt-3 leading-relaxed font-medium">
+                <p className="text-[13.5px] text-[#151633] mt-3 leading-relaxed font-medium">
                   {p.coreRule}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-[#EAEFF4] text-[12px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-3 border-t border-[#e4e7f6] text-[12px]">
                 <div className="rounded-lg bg-[#FDEDE8]/65 p-2.5">
                   <div className="flex items-center gap-1 font-bold text-[#D95334] mb-1">
                     <XCircle className="w-3.5 h-3.5" /> 常见反例

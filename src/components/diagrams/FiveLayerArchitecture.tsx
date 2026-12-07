@@ -20,8 +20,8 @@ const ARCH_LAYERS: ArchLayer[] = [
     step: 'L1 分派层',
     title: '单入口意图标定（/poteto-mode）',
     subtitle: '用户简短提示词 + 明确验收条件 → 目标复述与最小改动边界',
-    color: '#5D87FF',
-    bg: '#ECF2FF',
+    color: '#3354f4',
+    bg: '#e9efff',
     nodes: ['用户目标 + 验收标准', '/poteto-mode 唯一中枢', 'setup-pstack 预算规则'],
     sourceFact:
       '60 个技能中有 59 个标记了 disable-model-invocation: true，只有 /setup-pstack 允许自然语言自动唤醒，防止普通对话被规则污染。',
@@ -76,8 +76,8 @@ const ARCH_LAYERS: ArchLayer[] = [
     step: 'L5 证明与交付层',
     title: '双轨验证 + 22,236 行代码门禁 + 有序合入',
     subtitle: '实机运行取证 + TLA+/Lean 4 形式化证明 → 绿灯 PR 栈自底向上合入',
-    color: '#7C5CFC',
-    bg: '#F3F0FF',
+    color: '#4b39c6',
+    bg: '#ece8ff',
     nodes: ['verify-<app> 实机取证', 'statechart TLA+/Lean 4', 'watch-pr (3,810行)', 'babysit & shipping'],
     sourceFact:
       '内置 18,185 行 statechart 形式化验证管线 + 3,810 行 watch-pr 看护引擎 + TSV 审计日志，将脆弱流程完全代码化。',
@@ -99,13 +99,13 @@ export function FiveLayerArchitecture() {
     <div className="modernize-card p-6">
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <div>
-          <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-[#5D87FF] bg-[#ECF2FF] px-2.5 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-[#3354f4] bg-[#e9efff] px-2.5 py-1 rounded-full">
             交互架构图 01
           </span>
-          <h3 className="text-[20px] font-bold text-[#2A3547] mt-2">
+          <h3 className="text-[20px] font-bold text-[#151633] mt-2">
             pstack 五层认知调度引擎全景图
           </h3>
-          <p className="text-[13.5px] text-[#5A6A85] mt-0.5">
+          <p className="text-[13.5px] text-[#4c506b] mt-0.5">
             点击左侧任意架构层级，检视其在上游源码中的真实实现机制与工程权衡
           </p>
         </div>
@@ -113,7 +113,7 @@ export function FiveLayerArchitecture() {
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         {/* 左侧可点击 5 层交互 SVG 流程图 */}
-        <div className="xl:col-span-7 bg-[#FAFBFD] rounded-xl border border-[#EAEFF4] p-4">
+        <div className="xl:col-span-7 bg-[#FAFBFD] rounded-xl border border-[#e4e7f6] p-4">
           <svg viewBox="0 0 676 545" className="w-full h-auto select-none">
             <defs>
               <marker
@@ -133,19 +133,19 @@ export function FiveLayerArchitecture() {
             <path
               d="M 52 492 L 18 492 L 18 58 L 52 58"
               fill="none"
-              stroke="#7C5CFC"
+              stroke="#4b39c6"
               strokeWidth="1.8"
               strokeDasharray="5 5"
               className="animate-dash-flow"
               markerEnd="url(#arrowBlue)"
             />
-            <rect x="6" y="168" width="24" height="218" rx="6" fill="#F3F0FF" stroke="#7C5CFC" strokeOpacity="0.28" />
+            <rect x="6" y="168" width="24" height="218" rx="6" fill="#ece8ff" stroke="#4b39c6" strokeOpacity="0.28" />
             <text
               x="18"
               y="277"
               transform="rotate(-90 18 277)"
               textAnchor="middle"
-              className="fill-[#7C5CFC] text-[10.5px] font-semibold tracking-wider"
+              className="fill-[#4b39c6] text-[10.5px] font-semibold tracking-wider"
             >
               /correct &amp; /reflect 经验回写闭环
             </text>
@@ -215,7 +215,7 @@ export function FiveLayerArchitecture() {
                   </text>
 
                   {/* 标题 */}
-                  <text x="168" y={y + 27} className="fill-[#2A3547] text-[13.5px] font-bold">
+                  <text x="168" y={y + 27} className="fill-[#151633] text-[13.5px] font-bold">
                     {layer.title}
                   </text>
 
@@ -233,8 +233,8 @@ export function FiveLayerArchitecture() {
                           width={pillW}
                           height="26"
                           rx="6"
-                          fill={isSelected ? layer.bg : '#F6F9FC'}
-                          stroke={isSelected ? layer.color : '#EAEFF4'}
+                          fill={isSelected ? layer.bg : '#f5f6fe'}
+                          stroke={isSelected ? layer.color : '#e4e7f6'}
                           strokeOpacity={isSelected ? 0.35 : 1}
                           strokeWidth="1"
                         />
@@ -242,7 +242,7 @@ export function FiveLayerArchitecture() {
                           x={px + pillW / 2}
                           y={y + 63}
                           textAnchor="middle"
-                          className="fill-[#2A3547] text-[10.5px] font-medium"
+                          className="fill-[#151633] text-[10.5px] font-medium"
                         >
                           {node}
                         </text>
@@ -268,24 +268,24 @@ export function FiveLayerArchitecture() {
               >
                 {active.step}
               </span>
-              <span className="text-[12px] text-[#5A6A85] font-mono">点击左侧切换层级</span>
+              <span className="text-[12px] text-[#4c506b] font-mono">点击左侧切换层级</span>
             </div>
-            <h4 className="text-[18px] font-bold text-[#2A3547] mt-3">{active.title}</h4>
+            <h4 className="text-[18px] font-bold text-[#151633] mt-3">{active.title}</h4>
             <p className="text-[13px] text-[#475569] mt-1 leading-relaxed">{active.subtitle}</p>
           </div>
 
-          <div className="rounded-xl border border-[#EAEFF4] bg-white p-5 space-y-4">
+          <div className="rounded-xl border border-[#e4e7f6] bg-white p-5 space-y-4">
             <div>
-              <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#5D87FF] uppercase tracking-wide">
+              <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#3354f4] uppercase tracking-wide">
                 <CheckCircle2 className="w-4 h-4" />
                 上游源码事实
               </div>
-              <p className="text-[13.5px] text-[#2A3547] mt-1.5 leading-relaxed">
+              <p className="text-[13.5px] text-[#151633] mt-1.5 leading-relaxed">
                 {active.sourceFact}
               </p>
             </div>
 
-            <div className="pt-3 border-t border-[#EAEFF4]">
+            <div className="pt-3 border-t border-[#e4e7f6]">
               <div className="flex items-center gap-1.5 text-[12.5px] font-bold text-[#02B3A9] uppercase tracking-wide">
                 <Info className="w-4 h-4" />
                 为什么这样设计
@@ -295,11 +295,11 @@ export function FiveLayerArchitecture() {
               </p>
             </div>
 
-            <div className="pt-3 border-t border-[#EAEFF4]">
+            <div className="pt-3 border-t border-[#e4e7f6]">
               <div className="text-[12.5px] font-bold text-[#FA896B] uppercase tracking-wide">
                 常见反模式 / 误区
               </div>
-              <p className="text-[13px] text-[#5A6A85] mt-1.5 leading-relaxed bg-[#FDEDE8]/55 rounded-lg p-3">
+              <p className="text-[13px] text-[#4c506b] mt-1.5 leading-relaxed bg-[#FDEDE8]/55 rounded-lg p-3">
                 {active.commonPitfall}
               </p>
             </div>

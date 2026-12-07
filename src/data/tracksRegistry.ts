@@ -1,110 +1,60 @@
 import type { TrackId, TrackManifest } from '../types'
 
 /**
- * YDATA AI · 深入浅出 AI 编程 — 平台品牌与可插拔专题注册表
- * 后续扩充新教程或 Skill 专题，只需在此数组追加一项 TrackManifest，外壳、总站与切换器自动挂载。
+ * YDATA AI 技能工坊（SKILL STUDIO）板块注册表
+ * 聚焦纯开发者与 AI 编程生态：GitHub 热门技能自动同步 + pstack 工程施工手册
  */
 export const PLATFORM_BRAND = 'YDATA AI'
-export const PLATFORM_SUBTITLE = '深入浅出 AI 编程'
-export const PLATFORM_TAGLINE = '少废话，直接上手的 AI 工程手册与高赞长文研读'
+export const PLATFORM_SUBTITLE = '技能工坊'
+export const PLATFORM_TAGLINE = '自动同步 GitHub 顶流 Agent Skills 与 AI 编程工程施工手册，国内直连一键装进本地工具'
 
 export const TRACKS_REGISTRY: TrackManifest[] = [
   {
+    id: 'github-skills',
+    title: 'GitHub 热门技能库',
+    shortTitle: 'GitHub 热门技能',
+    badge: '自动同步',
+    tagline: '精选 Superpowers、Anthropic、Vercel、OpenAI 四大官方/高星原仓，附安全审计与国内直连安装',
+    description: '定时拉取原始 SKILL.md 并提供站内镜像，无需翻墙即可一条命令装进 Codex、Claude Code 与 Antigravity。',
+    status: 'live',
+    accentColor: '#3354f4',
+    accentBg: '#e9efff',
+    routeHash: '#/github-skills',
+    iconKey: 'sparkles',
+    stats: ['4 大高星源', '静态安全审计', '国内一键安装'],
+  },
+  {
+    id: 'compare',
+    title: '模型试驾台',
+    shortTitle: '模型试驾台',
+    badge: '登录自付实测',
+    tagline: '同一道真实研发题并排实测主力模型，支持直接载入热门 Skill 指令同屏对比',
+    description: '使用你本人 YDATA AI 账号令牌并发对比响应流畅度与回答质量，密钥仅存内存，试完一键配到本地工具。',
+    status: 'live',
+    accentColor: '#0f7b4b',
+    accentBg: '#e3f8ee',
+    routeHash: '#/compare',
+    iconKey: 'terminal',
+    stats: ['2–3 路流式并发', '载入 Skill 实测', '本人令牌直连'],
+  },
+  {
     id: 'pstack',
     title: 'pstack 施工手册',
-    shortTitle: 'pstack',
-    badge: '已上线',
-    tagline: '给 AI 一套施工手册，少写垃圾代码',
-    description: '60 个技能、22 套流程与 5 分钟双工具实操。',
+    shortTitle: 'pstack 手册',
+    badge: '工程实战',
+    tagline: '给 AI 编程代理一套可落地的工程施工纪律，少写返工代码',
+    description: '60 个核心技能、22 套场景流程、24 条工程规矩与 5 分钟真机实操指南。',
     status: 'live',
-    accentColor: '#5D87FF',
-    accentBg: '#ECF2FF',
+    accentColor: '#4b39c6',
+    accentBg: '#ece8ff',
     routeHash: '#/pstack/overview',
     iconKey: 'layers',
     stats: ['5 分钟实操', '60 技能', '22 流程'],
-  },
-  {
-    id: 'reading',
-    title: '高赞长文研读',
-    shortTitle: '高赞研读',
-    badge: '每周一更新',
-    tagline: '2022–2026 严滤财商、情商、智商长文',
-    description: '133 篇高赞精选，极简两栏阅读与按需拆解。',
-    status: 'live',
-    accentColor: '#1677FF',
-    accentBg: '#E6F4FF',
-    routeHash: '#/reading',
-    iconKey: 'book',
-    stats: ['133 篇', '2022–2026', '极简拆解'],
-  },
-  {
-    id: 'skill-workshop',
-    title: 'Skill 编写与精选库',
-    shortTitle: 'Skill 精选库',
-    badge: '规划中',
-    tagline: '手把手教你写出让 AI 乖乖听话的 SKILL.md',
-    description:
-      '告别又长又没用的大段提示词。从零拆解高质量 Skill 的结构设计、渐进披露写法、静默开关与实测消融方法，并持续收录精选实战 Skill。',
-    status: 'planned',
-    accentColor: '#02B3A9',
-    accentBg: '#E6FFFA',
-    routeHash: '#/',
-    iconKey: 'sparkles',
-    plannedTopics: [
-      '从零写一个高命中率 SKILL.md 的 5 步脚手架',
-      '为什么规则文件越写越长反而不听话（含 /no-prose 瘦身模板）',
-      '前端、后端、排查、文档 4 类精选高频 Skill 源码拆解',
-    ],
-    estimatedNote: '优先上线方向',
-  },
-  {
-    id: 'harness-lab',
-    title: 'Google Antigravity × Codex 实战指南',
-    shortTitle: '双工具实战',
-    badge: '规划中',
-    tagline: '一套真实工程任务，如何在双工具里并行跑通与自动验收',
-    description:
-      '聚焦多代理并行协作、MCP 工具接入、浏览器自动化取证与真机排障案例，把“AI 写完就不管”升级成“复现 → 修复 → 截屏验收”闭环。',
-    status: 'planned',
-    accentColor: '#7C5CFC',
-    accentBg: '#F3F0FF',
-    routeHash: '#/',
-    iconKey: 'terminal',
-    plannedTopics: [
-      'Google Antigravity 子代理分工与浏览器自动验收实战',
-      'Codex CLI 终端自动化批处理、生图与安全沙箱技巧',
-      'MCP 服务器配置与真实项目端到端调试实录',
-    ],
-    estimatedNote: '内容整理中',
-  },
-  {
-    id: 'prompt-patterns',
-    title: 'AI 编程避坑与提问模板',
-    shortTitle: '提问与避坑',
-    badge: '规划中',
-    tagline: '小白直接抄作业的提问句式，告别反复返工和 AI 幻觉',
-    description:
-      '提炼日常开发最高频的 20 个场景（修 Bug、加需求、重构、代码审查、接手老项目），每类配齐“翻车提问 vs 高分提问”对照与可直接复制的模板。',
-    status: 'planned',
-    accentColor: '#D97706',
-    accentBg: '#FEF5E5',
-    routeHash: '#/',
-    iconKey: 'book',
-    plannedTopics: [
-      '让 AI 不再瞎改代码的 5 要素提问公式',
-      '遇到 AI 死循环、嘴硬“已修好”时的 8 句救场口令',
-      '从需求草图到 PR 验收的通用检查清单',
-    ],
-    estimatedNote: '持续征集案例',
   },
 ]
 
 export function getLiveTracks(): TrackManifest[] {
   return TRACKS_REGISTRY.filter((t) => t.status === 'live')
-}
-
-export function getPlannedTracks(): TrackManifest[] {
-  return TRACKS_REGISTRY.filter((t) => t.status === 'planned')
 }
 
 export function getTrackById(id: TrackId): TrackManifest | undefined {

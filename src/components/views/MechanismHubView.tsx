@@ -40,8 +40,8 @@ export function MechanismHubView({
               onClick={() => onChangeTab(t.id)}
               className={`flex-1 min-w-[120px] inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-[9px] text-[13px] font-semibold transition-all cursor-pointer ${
                 isSel
-                  ? 'bg-[#5D87FF] text-white shadow-[0_4px_12px_rgba(93,135,255,0.28)]'
-                  : 'text-[#5A6A85] hover:bg-[#ECF2FF]/70 hover:text-[#5D87FF]'
+                  ? 'bg-[#3354f4] text-white shadow-[0_4px_12px_rgba(93,135,255,0.28)]'
+                  : 'text-[#4c506b] hover:bg-[#e9efff]/70 hover:text-[#3354f4]'
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" />

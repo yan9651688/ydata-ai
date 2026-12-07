@@ -66,16 +66,16 @@ export function MultiAgentView({ onGoQuickstart }: MultiAgentViewProps) {
       {/* worker.md 跨代理指令透传协议深解 */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 modernize-card p-6">
-          <div className="flex items-center gap-2 text-[#5D87FF] font-bold text-[14px]">
+          <div className="flex items-center gap-2 text-[#3354f4] font-bold text-[14px]">
             <Terminal className="w-4 h-4" />
             为什么子代理总是“忘掉主代理的规范”？— worker.md 注入协议
           </div>
           <p className="text-[13.5px] text-[#475569] mt-2 leading-relaxed">
-            在所有现代 Coding Agent 中，通过斜杠命令（如 <code className="text-[#5D87FF]">/poteto-mode</code>）激活的规则只存在于<strong>当前主对话上下文</strong>。一旦派生新子代理或后台 Worker，新上下文如同一张白纸——这也是很多多代理团队“主代理很严谨，子代理狂写 Slop”的根因。
+            在所有现代 Coding Agent 中，通过斜杠命令（如 <code className="text-[#3354f4]">/poteto-mode</code>）激活的规则只存在于<strong>当前主对话上下文</strong>。一旦派生新子代理或后台 Worker，新上下文如同一张白纸——这也是很多多代理团队“主代理很严谨，子代理狂写 Slop”的根因。
           </p>
 
-          <div className="mt-4 rounded-xl bg-[#2A3547] text-[#E8F7FF] p-4 font-mono text-[12px] leading-relaxed overflow-x-auto">
-            <div className="text-[#7C8FAC] mb-1"># poteto-mode 强制硬规：任何 Task / Project Worker 启程首行</div>
+          <div className="mt-4 rounded-xl bg-[#151633] text-[#E8F7FF] p-4 font-mono text-[12px] leading-relaxed overflow-x-auto">
+            <div className="text-[#686d8a] mb-1"># poteto-mode 强制硬规：任何 Task / Project Worker 启程首行</div>
             <div className="text-[#13DEB9]">
               Read /Users/.../pstack/skills/poteto-mode/worker.md before anything else.
             </div>
@@ -95,8 +95,8 @@ export function MultiAgentView({ onGoQuickstart }: MultiAgentViewProps) {
                 默认使用 <code className="font-mono">poteto-agent</code>、后台异步并发执行，避免主线程空等。
               </p>
             </div>
-            <div className="rounded-lg bg-[#ECF2FF]/75 border border-[#5D87FF]/30 p-3.5">
-              <div className="text-[12.5px] font-bold text-[#5D87FF]">先分离、后串行</div>
+            <div className="rounded-lg bg-[#e9efff]/75 border border-[#3354f4]/30 p-3.5">
+              <div className="text-[12.5px] font-bold text-[#3354f4]">先分离、后串行</div>
               <p className="text-[12px] text-[#475569] mt-1 leading-relaxed">
                 并发写代码优先为每个 PR 分配独立 <code className="font-mono">git worktree</code>，从根源消除写冲突。
               </p>
@@ -116,19 +116,19 @@ export function MultiAgentView({ onGoQuickstart }: MultiAgentViewProps) {
             <ul className="mt-3 space-y-2.5 text-[13px]">
               <li className="flex items-start gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#13DEB9] mt-1.5 shrink-0" />
-                <span className="text-[#2A3547]">
+                <span className="text-[#151633]">
                   <strong>可逆操作大胆推进：</strong>读码、改本地分支、跑测试、发内部评估均不阻塞询问人类。
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#FA896B] mt-1.5 shrink-0" />
-                <span className="text-[#2A3547]">
+                <span className="text-[#151633]">
                   <strong>不可逆写操作必须暂停：</strong>强推共享分支、线上发布、删生产数据、对外发客户消息一律先确认。
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#5D87FF] mt-1.5 shrink-0" />
-                <span className="text-[#2A3547]">
+                <span className="w-2 h-2 rounded-full bg-[#3354f4] mt-1.5 shrink-0" />
+                <span className="text-[#151633]">
                   <strong>No 是完全合法的回答：</strong>被问及是否加功能或评估方案时，坦诚直说“这不值得做”，拒绝无脑迎合。
                 </span>
               </li>
@@ -147,13 +147,13 @@ export function MultiAgentView({ onGoQuickstart }: MultiAgentViewProps) {
       {/* 6 种多代理协同模式对比表 */}
       <div className="modernize-card p-6">
         <div className="flex items-center gap-2 mb-4">
-          <Cpu className="w-5 h-5 text-[#5D87FF]" />
-          <h3 className="text-[18px] font-bold text-[#2A3547]">六种多代理协作模式速查表</h3>
+          <Cpu className="w-5 h-5 text-[#3354f4]" />
+          <h3 className="text-[18px] font-bold text-[#151633]">六种多代理协作模式速查表</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#EAEFF4] text-[12px] font-semibold text-[#5A6A85]">
+              <tr className="border-b border-[#e4e7f6] text-[12px] font-semibold text-[#4c506b]">
                 <th className="py-3 pr-4">协作模式</th>
                 <th className="py-3 px-3">核心技能</th>
                 <th className="py-3 px-3">隔离策略</th>
@@ -161,13 +161,13 @@ export function MultiAgentView({ onGoQuickstart }: MultiAgentViewProps) {
                 <th className="py-3 pl-3">硬性红线</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EAEFF4] text-[13px]">
+            <tbody className="divide-y divide-[#e4e7f6] text-[13px]">
               {COORDINATION_PATTERNS.map((row) => (
-                <tr key={row.pattern} className="hover:bg-[#F6F9FC]">
-                  <td className="py-3.5 pr-4 font-bold text-[#2A3547] whitespace-nowrap">{row.pattern}</td>
-                  <td className="py-3.5 px-3 font-mono text-[12px] text-[#5D87FF]">{row.skills}</td>
+                <tr key={row.pattern} className="hover:bg-[#f5f6fe]">
+                  <td className="py-3.5 pr-4 font-bold text-[#151633] whitespace-nowrap">{row.pattern}</td>
+                  <td className="py-3.5 px-3 font-mono text-[12px] text-[#3354f4]">{row.skills}</td>
                   <td className="py-3.5 px-3 text-[#475569]">{row.isolation}</td>
-                  <td className="py-3.5 px-3 text-[#2A3547]">{row.output}</td>
+                  <td className="py-3.5 px-3 text-[#151633]">{row.output}</td>
                   <td className="py-3.5 pl-3 text-[#D95334] text-[12.5px]">{row.antiRule}</td>
                 </tr>
               ))}

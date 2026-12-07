@@ -73,15 +73,15 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
         onGoQuickstart={onGoQuickstart}
       />
       {/* 交互式 Playbook 路由模拟器 */}
-      <div className="modernize-card p-6 bg-gradient-to-r from-[#ECF2FF]/75 via-white to-[#E6FFFA]/60 border border-[#5D87FF]/20">
-        <div className="flex items-center gap-2 text-[#5D87FF] text-[12px] font-bold tracking-wider">
+      <div className="modernize-card p-6 bg-gradient-to-r from-[#e9efff]/75 via-white to-[#E6FFFA]/60 border border-[#3354f4]/20">
+        <div className="flex items-center gap-2 text-[#3354f4] text-[12px] font-bold tracking-wider">
           <Wand2 className="w-4 h-4" />
           互动小实验 · 看看总管会给你的需求配哪套流程
         </div>
-        <h2 className="text-[20px] font-bold text-[#2A3547] mt-1.5">
+        <h2 className="text-[20px] font-bold text-[#151633] mt-1.5">
           输入你的需求，看总管怎么选流程
         </h2>
-        <p className="text-[13px] text-[#5A6A85] mt-0.5">
+        <p className="text-[13px] text-[#4c506b] mt-0.5">
           打一句你想让 AI 做的事，或直接点下面的例子，看看它会从 22 套标准流程里挑哪一套：
         </p>
 
@@ -90,7 +90,7 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
             value={simInput}
             onChange={(e) => setSimInput(e.target.value)}
             placeholder="例如：帮我通宵把这几个 PR 修绿并合并 / 排查空闲 CPU 飙高 / 先做个原型对比两种交互..."
-            className="flex-1 px-4 py-2.5 rounded-[9px] bg-white border border-[#DFE5EF] text-[13.5px] text-[#2A3547] focus:outline-none focus:border-[#5D87FF]"
+            className="flex-1 px-4 py-2.5 rounded-[9px] bg-white border border-[#cfd5ee] text-[13.5px] text-[#151633] focus:outline-none focus:border-[#3354f4]"
           />
           {simulatedMatch && (
             <button
@@ -99,7 +99,7 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
                 setGroupFilter('all')
                 setSelectedId(simulatedMatch.id)
               }}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[9px] bg-[#5D87FF] hover:bg-[#4570EA] text-white text-[13px] font-semibold cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-[9px] bg-[#3354f4] hover:bg-[#2443d9] text-white text-[13px] font-semibold cursor-pointer shrink-0"
             >
               <Play className="w-3.5 h-3.5" />
               锁定命中：{simulatedMatch.id}
@@ -133,7 +133,7 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
                   setSelectedId(best.id)
                 }
               }}
-              className="text-[11.5px] px-3 py-1 rounded-full bg-white border border-[#DFE5EF] text-[#5A6A85] hover:border-[#5D87FF] hover:text-[#5D87FF] transition-colors cursor-pointer"
+              className="text-[11.5px] px-3 py-1 rounded-full bg-white border border-[#cfd5ee] text-[#4c506b] hover:border-[#3354f4] hover:text-[#3354f4] transition-colors cursor-pointer"
             >
               {preset}
             </button>
@@ -142,17 +142,17 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
 
         {/* 推演命中结果条 */}
         {simulatedMatch && (
-          <div className="mt-4 p-4 rounded-xl bg-white border border-[#5D87FF]/30 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-4 p-4 rounded-xl bg-white border border-[#3354f4]/30 flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-start gap-3">
-              <span className="w-8 h-8 rounded-lg bg-[#ECF2FF] text-[#5D87FF] flex items-center justify-center shrink-0">
+              <span className="w-8 h-8 rounded-lg bg-[#e9efff] text-[#3354f4] flex items-center justify-center shrink-0">
                 <Sparkles className="w-4 h-4" />
               </span>
               <div>
-                <div className="text-[13.5px] font-bold text-[#2A3547]">
-                  路由命中：<span className="font-mono text-[#5D87FF]">{simulatedMatch.id}</span> ·{' '}
+                <div className="text-[13.5px] font-bold text-[#151633]">
+                  路由命中：<span className="font-mono text-[#3354f4]">{simulatedMatch.id}</span> ·{' '}
                   {simulatedMatch.zhTitle}
                 </div>
-                <div className="text-[12.5px] text-[#5A6A85] mt-0.5">
+                <div className="text-[12.5px] text-[#4c506b] mt-0.5">
                   将自动联动技能：
                   <span className="font-mono text-[#02B3A9] font-semibold ml-1">
                     {simulatedMatch.skillsInvoked.map((s) => `/${s}`).join('  ')}
@@ -160,7 +160,7 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
                 </div>
               </div>
             </div>
-            <div className="text-[12px] text-[#5A6A85] bg-[#F8FAFC] px-3 py-1.5 rounded-lg border border-[#EAEFF4]">
+            <div className="text-[12px] text-[#4c506b] bg-[#f7f8ff] px-3 py-1.5 rounded-lg border border-[#e4e7f6]">
               强制证据：{simulatedMatch.evidenceRequired}
             </div>
           </div>
@@ -174,8 +174,8 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
           onClick={() => setGroupFilter('all')}
           className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold cursor-pointer transition-colors ${
             groupFilter === 'all'
-              ? 'bg-[#5D87FF] text-white'
-              : 'bg-white text-[#5A6A85] border border-[#EAEFF4] hover:border-[#5D87FF]'
+              ? 'bg-[#3354f4] text-white'
+              : 'bg-white text-[#4c506b] border border-[#e4e7f6] hover:border-[#3354f4]'
           }`}
         >
           全部 22 套 Playbooks
@@ -192,7 +192,7 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
               className={`px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold cursor-pointer transition-colors ${
                 isActive
                   ? 'text-white'
-                  : 'bg-white text-[#5A6A85] border border-[#EAEFF4] hover:bg-[#F6F9FC]'
+                  : 'bg-white text-[#4c506b] border border-[#e4e7f6] hover:bg-[#f5f6fe]'
               }`}
               style={isActive ? { backgroundColor: meta.color } : undefined}
             >
@@ -215,24 +215,24 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
                 onClick={() => setSelectedId(pb.id)}
                 className={`w-full text-left px-3.5 py-3 rounded-xl transition-all cursor-pointer border ${
                   isSel
-                    ? 'bg-[#ECF2FF]/80 border-[#5D87FF]/40'
-                    : 'bg-white border-transparent hover:bg-[#F6F9FC]'
+                    ? 'bg-[#e9efff]/80 border-[#3354f4]/40'
+                    : 'bg-white border-transparent hover:bg-[#f5f6fe]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={`font-mono text-[13px] font-bold ${
-                      isSel ? 'text-[#5D87FF]' : 'text-[#2A3547]'
+                      isSel ? 'text-[#3354f4]' : 'text-[#151633]'
                     }`}
                   >
                     {pb.id}
                   </span>
-                  <span className="text-[11px] font-mono text-[#7C8FAC] tabular-nums">
+                  <span className="text-[11px] font-mono text-[#686d8a] tabular-nums">
                     {pb.words} 词
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2 mt-1">
-                  <span className="text-[12.5px] text-[#5A6A85] truncate">{pb.zhTitle}</span>
+                  <span className="text-[12.5px] text-[#4c506b] truncate">{pb.zhTitle}</span>
                   <span
                     className="text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0"
                     style={{ backgroundColor: gMeta.bg, color: gMeta.color }}
@@ -246,7 +246,7 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
         </div>
 
         <div className="lg:col-span-7 modernize-card p-6 space-y-5 lg:sticky lg:top-[90px]">
-          <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#EAEFF4]">
+          <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#e4e7f6]">
             <div>
               <div className="flex items-center gap-2">
                 <span
@@ -255,13 +255,13 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
                 >
                   {activeGroupMeta.label}
                 </span>
-                <span className="text-[12px] font-mono text-[#7C8FAC]">{activePb.words} 英文词</span>
+                <span className="text-[12px] font-mono text-[#686d8a]">{activePb.words} 英文词</span>
               </div>
-              <h3 className="text-[22px] font-extrabold text-[#2A3547] mt-2 flex items-center gap-2">
-                <GitBranch className="w-5 h-5 text-[#5D87FF]" />
+              <h3 className="text-[22px] font-extrabold text-[#151633] mt-2 flex items-center gap-2">
+                <GitBranch className="w-5 h-5 text-[#3354f4]" />
                 {activePb.zhTitle}
               </h3>
-              <div className="font-mono text-[13px] text-[#5D87FF] mt-0.5">
+              <div className="font-mono text-[13px] text-[#3354f4] mt-0.5">
                 playbooks/{activePb.id}.md
               </div>
             </div>
@@ -270,49 +270,49 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
               href={activePb.githubPath}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#5D87FF] bg-[#ECF2FF] hover:bg-[#dce7ff] px-3 py-1.5 rounded-[7px]"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#3354f4] bg-[#e9efff] hover:bg-[#dce7ff] px-3 py-1.5 rounded-[7px]"
             >
               阅读原流程文件
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          <div className="rounded-xl bg-[#FAFBFD] border border-[#EAEFF4] p-4">
-            <div className="text-[11.5px] font-bold uppercase tracking-wider text-[#7C8FAC]">
+          <div className="rounded-xl bg-[#FAFBFD] border border-[#e4e7f6] p-4">
+            <div className="text-[11.5px] font-bold uppercase tracking-wider text-[#686d8a]">
               典型触发场景
             </div>
-            <p className="text-[13.5px] text-[#2A3547] mt-1 font-medium leading-relaxed">
+            <p className="text-[13.5px] text-[#151633] mt-1 font-medium leading-relaxed">
               {activePb.triggerScenario}
             </p>
           </div>
 
           <div>
-            <div className="text-[12px] font-bold uppercase tracking-wider text-[#5D87FF] mb-2.5">
+            <div className="text-[12px] font-bold uppercase tracking-wider text-[#3354f4] mb-2.5">
               标准执行步骤（原样写入 Todo 清单）
             </div>
             <ol className="space-y-2.5">
               {activePb.steps.map((st, idx) => (
                 <li
                   key={st}
-                  className="flex items-start gap-3 p-3 rounded-xl bg-white border border-[#EAEFF4]"
+                  className="flex items-start gap-3 p-3 rounded-xl bg-white border border-[#e4e7f6]"
                 >
-                  <span className="w-6 h-6 rounded-full bg-[#ECF2FF] text-[#5D87FF] text-[12px] font-bold flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[#e9efff] text-[#3354f4] text-[12px] font-bold flex items-center justify-center shrink-0">
                     {idx + 1}
                   </span>
-                  <span className="text-[13.5px] text-[#2A3547] leading-relaxed">{st}</span>
+                  <span className="text-[13.5px] text-[#151633] leading-relaxed">{st}</span>
                 </li>
               ))}
             </ol>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div className="rounded-xl border border-[#EAEFF4] p-4">
-              <div className="text-[11.5px] font-bold text-[#7C8FAC] mb-2">联动调用的子技能</div>
+            <div className="rounded-xl border border-[#e4e7f6] p-4">
+              <div className="text-[11.5px] font-bold text-[#686d8a] mb-2">联动调用的子技能</div>
               <div className="flex flex-wrap gap-1.5">
                 {activePb.skillsInvoked.map((s) => (
                   <span
                     key={s}
-                    className="font-mono text-[12px] font-semibold px-2.5 py-1 rounded-md bg-[#ECF2FF] text-[#5D87FF]"
+                    className="font-mono text-[12px] font-semibold px-2.5 py-1 rounded-md bg-[#e9efff] text-[#3354f4]"
                   >
                     /{s}
                   </span>
@@ -324,7 +324,7 @@ export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksVi
               <div className="text-[11.5px] font-bold text-[#027A74] mb-1">
                 完工必备验证证据
               </div>
-              <p className="text-[12.5px] text-[#2A3547] leading-relaxed">
+              <p className="text-[12.5px] text-[#151633] leading-relaxed">
                 {activePb.evidenceRequired}
               </p>
             </div>

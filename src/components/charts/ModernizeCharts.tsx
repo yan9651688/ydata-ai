@@ -42,10 +42,10 @@ export function DomainOverviewBarChart() {
       {/* 卡片头部 */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
-          <h3 className="text-[18px] font-semibold text-[#2A3547] tracking-tight">
+          <h3 className="text-[18px] font-semibold text-[#151633] tracking-tight">
             pstack 的 60 个工具都用来干嘛？
           </h3>
-          <p className="text-[13px] text-[#5A6A85] mt-0.5">
+          <p className="text-[13px] text-[#4c506b] mt-0.5">
             {mode === 'domains'
               ? '按 7 大日常研发环节分布，鼠标放柱子上看人话说明'
               : '最常用的 7 套复杂施工流程，对比步骤数与联动工具'}
@@ -53,9 +53,9 @@ export function DomainOverviewBarChart() {
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-3 text-[12px] text-[#5A6A85]">
+          <div className="hidden sm:flex items-center gap-3 text-[12px] text-[#4c506b]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#5D87FF]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#3354f4]" />
               {mode === 'domains' ? '技能规模' : '流程词数'}
             </span>
             <span className="inline-flex items-center gap-1.5">
@@ -71,7 +71,7 @@ export function DomainOverviewBarChart() {
               setMode(e.target.value as 'domains' | 'playbooks')
               setHoveredIdx(null)
             }}
-            className="text-[12.5px] font-medium text-[#2A3547] bg-white border border-[#DFE5EF] rounded-lg pl-3 pr-7 py-1.5 focus:outline-none focus:border-[#5D87FF] cursor-pointer min-w-[148px]"
+            className="text-[12.5px] font-medium text-[#151633] bg-white border border-[#cfd5ee] rounded-lg pl-3 pr-7 py-1.5 focus:outline-none focus:border-[#3354f4] cursor-pointer min-w-[148px]"
           >
             <option value="domains">按 7 大能力域</option>
             <option value="playbooks">Top 7 复杂 Playbook</option>
@@ -92,7 +92,7 @@ export function DomainOverviewBarChart() {
                   y1={y}
                   x2="664"
                   y2={y}
-                  stroke="#EAEFF4"
+                  stroke="#e4e7f6"
                   strokeDasharray={tick === 0 ? undefined : '4 4'}
                   strokeWidth="1"
                 />
@@ -100,7 +100,7 @@ export function DomainOverviewBarChart() {
                   x="26"
                   y={y + 4}
                   textAnchor="end"
-                  className="fill-[#7C8FAC] text-[11px] tabular-nums"
+                  className="fill-[#686d8a] text-[11px] tabular-nums"
                 >
                   {tick}
                 </text>
@@ -130,16 +130,16 @@ export function DomainOverviewBarChart() {
                   width={slotWidth * 0.8}
                   height={196}
                   rx="8"
-                  fill={isHovered ? '#F6F9FC' : 'transparent'}
+                  fill={isHovered ? '#f5f6fe' : 'transparent'}
                 />
-                {/* 主系列柱（钴蓝 #5D87FF） */}
+                {/* 主系列柱（钴蓝 #3354f4） */}
                 <rect
                   x={cx - 14}
                   y={220 - h1}
                   width="11"
                   height={h1}
                   rx="5.5"
-                  fill="#5D87FF"
+                  fill="#3354f4"
                   opacity={hoveredIdx === null || isHovered ? 0.92 : 0.45}
                   className="transition-all duration-300"
                 />
@@ -160,7 +160,7 @@ export function DomainOverviewBarChart() {
                   y={242}
                   textAnchor="middle"
                   className={`text-[11.5px] transition-colors ${
-                    isHovered ? 'fill-[#5D87FF] font-semibold' : 'fill-[#5A6A85]'
+                    isHovered ? 'fill-[#3354f4] font-semibold' : 'fill-[#4c506b]'
                   }`}
                 >
                   {item.label}
@@ -171,24 +171,24 @@ export function DomainOverviewBarChart() {
         </svg>
 
         {/* 底部实时信息提示栏（替代抖动浮窗，阅读更稳） */}
-        <div className="mt-3 px-4 py-2.5 rounded-lg bg-[#F6F9FC] border border-[#EAEFF4] flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+        <div className="mt-3 px-4 py-2.5 rounded-lg bg-[#f5f6fe] border border-[#e4e7f6] flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
           {activeItem ? (
             <>
-              <div className="flex items-center gap-2 font-semibold text-[#2A3547]">
-                <span className="w-2 h-2 rounded-full bg-[#5D87FF]" />
+              <div className="flex items-center gap-2 font-semibold text-[#151633]">
+                <span className="w-2 h-2 rounded-full bg-[#3354f4]" />
                 {activeItem.fullLabel}
               </div>
-              <div className="flex items-center gap-3 text-[#5A6A85]">
-                <span className="text-[#5D87FF] font-medium">{activeItem.primaryText}</span>
+              <div className="flex items-center gap-3 text-[#4c506b]">
+                <span className="text-[#3354f4] font-medium">{activeItem.primaryText}</span>
                 <span>·</span>
                 <span className="text-[#23AFDB] font-medium">{activeItem.secondaryText}</span>
-                <span className="hidden md:inline text-[#7C8FAC]">— {activeItem.note}</span>
+                <span className="hidden md:inline text-[#686d8a]">— {activeItem.note}</span>
               </div>
             </>
           ) : (
-            <div className="text-[#5A6A85] flex items-center justify-between w-full">
+            <div className="text-[#4c506b] flex items-center justify-between w-full">
               <span>将鼠标移到任意柱体上，查看该模块的源码体量与核心职责</span>
-              <span className="font-mono text-[12px] text-[#5D87FF] font-medium">
+              <span className="font-mono text-[12px] text-[#3354f4] font-medium">
                 总计 60 Skills · 30,174 词
               </span>
             </div>
@@ -211,26 +211,26 @@ export function ContextPurityDonutCard() {
   return (
     <div className="modernize-card p-5 flex items-center justify-between gap-3">
       <div className="space-y-2 min-w-0">
-        <h3 className="text-[15.5px] font-semibold text-[#2A3547] whitespace-nowrap">
+        <h3 className="text-[15.5px] font-semibold text-[#151633] whitespace-nowrap">
           平时盖着工具箱（不占脑容量）
         </h3>
-        <div className="text-[28px] font-bold text-[#2A3547] tracking-tight tabular-nums leading-none">
-          59 <span className="text-[15px] font-medium text-[#7C8FAC]">/ 60</span>
+        <div className="text-[28px] font-bold text-[#151633] tracking-tight tabular-nums leading-none">
+          59 <span className="text-[15px] font-medium text-[#686d8a]">/ 60</span>
         </div>
         <div className="flex items-center gap-1.5 whitespace-nowrap">
           <span className="w-5 h-5 rounded-full bg-[#E6FFFA] text-[#02B3A9] inline-flex items-center justify-center shrink-0">
             <ArrowUpRight className="w-3.5 h-3.5" />
           </span>
-          <span className="text-[12.5px] font-semibold text-[#2A3547] tabular-nums">98.3%</span>
-          <span className="text-[12px] text-[#5A6A85]">按需掏出，平时静默</span>
+          <span className="text-[12.5px] font-semibold text-[#151633] tabular-nums">98.3%</span>
+          <span className="text-[12px] text-[#4c506b]">按需掏出，平时静默</span>
         </div>
-        <div className="flex items-center gap-3 pt-0.5 text-[11.5px] text-[#5A6A85] whitespace-nowrap">
+        <div className="flex items-center gap-3 pt-0.5 text-[11.5px] text-[#4c506b] whitespace-nowrap">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#5D87FF] shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#3354f4] shrink-0" />
             显式路由 (59)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#ECF2FF] border border-[#5D87FF]/40 shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#e9efff] border border-[#3354f4]/40 shrink-0" />
             自动 (1)
           </span>
         </div>
@@ -244,7 +244,7 @@ export function ContextPurityDonutCard() {
             cy="50"
             r={radius}
             fill="none"
-            stroke="#ECF2FF"
+            stroke="#e9efff"
             strokeWidth="12"
           />
           <circle
@@ -252,14 +252,14 @@ export function ContextPurityDonutCard() {
             cy="50"
             r={radius}
             fill="none"
-            stroke="#5D87FF"
+            stroke="#3354f4"
             strokeWidth="12"
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={dashOffset}
           />
         </svg>
-        <ShieldCheck className="w-5 h-5 text-[#5D87FF] absolute" />
+        <ShieldCheck className="w-5 h-5 text-[#3354f4] absolute" />
       </div>
     </div>
   )
@@ -273,18 +273,18 @@ export function CodeGrowthSparklineCard() {
     <div className="modernize-card overflow-hidden flex flex-col justify-between">
       <div className="p-5 pb-3 flex items-start justify-between gap-2">
         <div className="space-y-2 min-w-0">
-          <h3 className="text-[15.5px] font-semibold text-[#2A3547] whitespace-nowrap">
+          <h3 className="text-[15.5px] font-semibold text-[#151633] whitespace-nowrap">
             把规矩写成硬代码（不靠自觉）
           </h3>
-          <div className="text-[26px] font-bold text-[#2A3547] tracking-tight tabular-nums leading-none whitespace-nowrap">
-            22,236 <span className="text-[12.5px] font-medium text-[#7C8FAC]">行脚本</span>
+          <div className="text-[26px] font-bold text-[#151633] tracking-tight tabular-nums leading-none whitespace-nowrap">
+            22,236 <span className="text-[12.5px] font-medium text-[#686d8a]">行脚本</span>
           </div>
           <div className="flex items-center gap-1.5 pt-0.5 whitespace-nowrap">
             <span className="w-5 h-5 rounded-full bg-[#E6FFFA] text-[#02B3A9] inline-flex items-center justify-center shrink-0">
               <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
-            <span className="text-[12.5px] font-semibold text-[#2A3547] tabular-nums">+217%</span>
-            <span className="text-[12px] text-[#5A6A85]">靠程序验真，不靠猜</span>
+            <span className="text-[12.5px] font-semibold text-[#151633] tabular-nums">+217%</span>
+            <span className="text-[12px] text-[#4c506b]">靠程序验真，不靠猜</span>
           </div>
         </div>
 
@@ -316,8 +316,8 @@ export function CodeGrowthSparklineCard() {
           />
           {/* 关键演进节点圆点 */}
           <circle cx="118" cy="48" r="3" fill="#FFFFFF" stroke="#49BEFF" strokeWidth="2" />
-          <circle cx="238" cy="30" r="3.5" fill="#FFFFFF" stroke="#5D87FF" strokeWidth="2" />
-          <circle cx="354" cy="7" r="4" fill="#5D87FF" stroke="#FFFFFF" strokeWidth="2" />
+          <circle cx="238" cy="30" r="3.5" fill="#FFFFFF" stroke="#3354f4" strokeWidth="2" />
+          <circle cx="354" cy="7" r="4" fill="#3354f4" stroke="#FFFFFF" strokeWidth="2" />
         </svg>
       </div>
     </div>
@@ -325,12 +325,12 @@ export function CodeGrowthSparklineCard() {
 }
 
 const TIMELINE_DOT_COLORS = {
-  primary: 'border-[#5D87FF]',
+  primary: 'border-[#3354f4]',
   secondary: 'border-[#49BEFF]',
   success: 'border-[#13DEB9]',
   warning: 'border-[#FFAE1F]',
   error: 'border-[#FA896B]',
-  purple: 'border-[#7C5CFC]',
+  purple: 'border-[#4b39c6]',
 }
 
 /**
@@ -340,8 +340,8 @@ export function EvolutionTimelineCard() {
   return (
     <div className="modernize-card p-6 h-full">
       <div className="mb-5">
-        <h3 className="text-[18px] font-semibold text-[#2A3547]">pstack 演进轨迹</h3>
-        <p className="text-[13px] text-[#5A6A85] mt-0.5">从个人实验到形式化验证工程体系</p>
+        <h3 className="text-[18px] font-semibold text-[#151633]">pstack 演进轨迹</h3>
+        <p className="text-[13px] text-[#4c506b] mt-0.5">从个人实验到形式化验证工程体系</p>
       </div>
 
       <div className="space-y-0">
@@ -350,7 +350,7 @@ export function EvolutionTimelineCard() {
           return (
             <div key={ev.date} className="flex gap-3.5">
               {/* 时间列 */}
-              <div className="w-[54px] shrink-0 text-[12px] font-mono font-medium text-[#5A6A85] pt-0.5 text-right tabular-nums">
+              <div className="w-[54px] shrink-0 text-[12px] font-mono font-medium text-[#4c506b] pt-0.5 text-right tabular-nums">
                 {ev.date}
               </div>
 
@@ -359,22 +359,22 @@ export function EvolutionTimelineCard() {
                 <span
                   className={`w-3 h-3 rounded-full border-2 bg-white shrink-0 mt-1 ${TIMELINE_DOT_COLORS[ev.color]}`}
                 />
-                {!isLast && <span className="w-[1.5px] flex-1 bg-[#EAEFF4] my-1 min-h-[34px]" />}
+                {!isLast && <span className="w-[1.5px] flex-1 bg-[#e4e7f6] my-1 min-h-[34px]" />}
               </div>
 
               {/* 描述内容 */}
               <div className={`pb-5 ${isLast ? 'pb-1' : ''}`}>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="text-[13.5px] font-semibold text-[#2A3547] leading-snug">
+                  <span className="text-[13.5px] font-semibold text-[#151633] leading-snug">
                     {ev.title}
                   </span>
                   {ev.tag && (
-                    <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-[#ECF2FF] text-[#5D87FF]">
+                    <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-[#e9efff] text-[#3354f4]">
                       {ev.tag}
                     </span>
                   )}
                 </div>
-                <p className="text-[12.5px] text-[#5A6A85] mt-1 leading-relaxed">{ev.detail}</p>
+                <p className="text-[12.5px] text-[#4c506b] mt-1 leading-relaxed">{ev.detail}</p>
               </div>
             </div>
           )

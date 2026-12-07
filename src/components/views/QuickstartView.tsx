@@ -105,7 +105,7 @@ export function QuickstartView({
                   type="button"
                   onClick={() => setHarness(id)}
                   className={`text-left px-4 py-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
-                    isSel ? 'bg-white shadow-sm' : 'bg-[#FAFBFD] border-[#EAEFF4] hover:bg-white'
+                    isSel ? 'bg-white shadow-sm' : 'bg-[#FAFBFD] border-[#e4e7f6] hover:bg-white'
                   }`}
                   style={{
                     borderColor: isSel ? spec.color : undefined,
@@ -114,7 +114,7 @@ export function QuickstartView({
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-[14.5px] font-bold text-[#2A3547]">{spec.name}</span>
+                      <span className="text-[14.5px] font-bold text-[#151633]">{spec.name}</span>
                       <span
                         className="text-[10.5px] font-semibold px-2 py-0.5 rounded-full"
                         style={{ backgroundColor: spec.bg, color: spec.color }}
@@ -122,7 +122,7 @@ export function QuickstartView({
                         {spec.badge}
                       </span>
                     </div>
-                    <div className="text-[12px] text-[#5A6A85] mt-0.5 truncate">{spec.tagline}</div>
+                    <div className="text-[12px] text-[#4c506b] mt-0.5 truncate">{spec.tagline}</div>
                   </div>
                   <span
                     className={`w-5 h-5 rounded-full flex items-center justify-center shrink-0 border ${
@@ -138,7 +138,7 @@ export function QuickstartView({
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className="text-[15px] font-extrabold text-[#5D87FF] font-mono tabular-nums px-2">
+            <span className="text-[15px] font-extrabold text-[#3354f4] font-mono tabular-nums px-2">
               {completedSteps.length}/5
             </span>
             {completedSteps.length > 0 && (
@@ -149,7 +149,7 @@ export function QuickstartView({
                   setCurrentStep(1)
                 }}
                 title="重置进度"
-                className="p-2 rounded-lg border border-[#DFE5EF] bg-white text-[#5A6A85] hover:text-[#2A3547] cursor-pointer"
+                className="p-2 rounded-lg border border-[#cfd5ee] bg-white text-[#4c506b] hover:text-[#151633] cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>
@@ -168,10 +168,10 @@ export function QuickstartView({
                 onClick={() => setCurrentStep(st.id)}
                 className={`px-2.5 py-2 rounded-xl border text-center sm:text-left transition-all cursor-pointer ${
                   active
-                    ? 'bg-[#5D87FF] text-white border-[#5D87FF]'
+                    ? 'bg-[#3354f4] text-white border-[#3354f4]'
                     : done
                       ? 'bg-[#E6FFFA] text-[#027A74] border-[#13DEB9]/45'
-                      : 'bg-white text-[#5A6A85] border-[#EAEFF4] hover:border-[#5D87FF]/40'
+                      : 'bg-white text-[#4c506b] border-[#e4e7f6] hover:border-[#3354f4]/40'
                 }`}
               >
                 <div className="flex items-center justify-center sm:justify-between gap-1 text-[11px] font-mono font-bold">
@@ -188,7 +188,7 @@ export function QuickstartView({
       {/* Step 1: 装进工具 */}
       {currentStep === 1 && (
         <div className="modernize-card p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-5 rounded-xl border border-[#EAEFF4] bg-white p-2">
+          <div className="lg:col-span-5 rounded-xl border border-[#e4e7f6] bg-white p-2">
             <img
               src="./images/doodle-toolbox.jpg"
               alt="平时盖着工具箱，按需拿取"
@@ -197,11 +197,11 @@ export function QuickstartView({
           </div>
 
           <div className="lg:col-span-7 space-y-3.5">
-            <h3 className="text-[19px] font-bold text-[#2A3547]">
+            <h3 className="text-[19px] font-bold text-[#151633]">
               1. 安装到 {activeHarness.name}
             </h3>
 
-            <div className="rounded-xl bg-[#2A3547] p-4 text-[#E8F7FF]">
+            <div className="rounded-xl bg-[#151633] p-4 text-[#E8F7FF]">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[11.5px] font-mono text-[#49BEFF]">安装命令</span>
                 <button
@@ -218,7 +218,7 @@ export function QuickstartView({
               </pre>
             </div>
 
-            <pre className="rounded-xl bg-[#FAFBFD] border border-[#EAEFF4] p-3 font-mono text-[12px] text-[#027A74] whitespace-pre-wrap">
+            <pre className="rounded-xl bg-[#FAFBFD] border border-[#e4e7f6] p-3 font-mono text-[12px] text-[#027A74] whitespace-pre-wrap">
               {activeHarness.verifyInstallCmd}
             </pre>
           </div>
@@ -237,13 +237,13 @@ export function QuickstartView({
           </div>
 
           <div className="lg:col-span-6 space-y-3.5">
-            <h3 className="text-[19px] font-bold text-[#2A3547]">
+            <h3 className="text-[19px] font-bold text-[#151633]">
               2. 先复现真故障：删任务后完成率飙到 150%
             </h3>
-            <p className="text-[13px] text-[#5A6A85]">
+            <p className="text-[13px] text-[#4c506b]">
               旧代码用多余变量 `doneCount` 计数，删除时漏减 1。先跑红灯取证：
             </p>
-            <div className="rounded-xl bg-[#2A3547] p-4 font-mono text-[12px] text-[#FED7CC] leading-relaxed whitespace-pre-wrap">
+            <div className="rounded-xl bg-[#151633] p-4 font-mono text-[12px] text-[#FED7CC] leading-relaxed whitespace-pre-wrap">
               <div className="flex items-center gap-1.5 text-[#FA896B] mb-2">
                 <Terminal className="w-3.5 h-3.5" /> 真实终端报错
               </div>
@@ -258,7 +258,7 @@ export function QuickstartView({
         <div className="space-y-5">
           <div className="modernize-card p-6 space-y-4">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              <div className="lg:col-span-5 rounded-xl border border-[#EAEFF4] bg-white p-2">
+              <div className="lg:col-span-5 rounded-xl border border-[#e4e7f6] bg-white p-2">
                 <img
                   src="./images/doodle-dispatcher.jpg"
                   alt="只对总管说话，自动选路线"
@@ -267,7 +267,7 @@ export function QuickstartView({
               </div>
 
               <div className="lg:col-span-7 space-y-3">
-                <h3 className="text-[19px] font-bold text-[#2A3547]">
+                <h3 className="text-[19px] font-bold text-[#151633]">
                   3. 勾一勾 5 要素，拼出好指令
                 </h3>
                 <div className="flex flex-wrap gap-2">
@@ -282,8 +282,8 @@ export function QuickstartView({
                         }
                         className={`px-3 py-1.5 rounded-full text-[12.5px] font-semibold border transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                           on
-                            ? 'bg-[#5D87FF] text-white border-[#5D87FF]'
-                            : 'bg-white text-[#5A6A85] border-[#DFE5EF]'
+                            ? 'bg-[#3354f4] text-white border-[#3354f4]'
+                            : 'bg-white text-[#4c506b] border-[#cfd5ee]'
                         }`}
                       >
                         {on && <Check className="w-3.5 h-3.5" />}
@@ -293,7 +293,7 @@ export function QuickstartView({
                   })}
                 </div>
 
-                <div className="rounded-xl bg-[#2A3547] p-4 text-[#E6FFFA]">
+                <div className="rounded-xl bg-[#151633] p-4 text-[#E6FFFA]">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="text-[11.5px] font-mono text-[#49BEFF]">
                       {activeHarness.name} 指令（{activeParts.length}/5）
@@ -348,7 +348,7 @@ export function QuickstartView({
       {currentStep === 4 && (
         <div className="modernize-card p-6 space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-5 rounded-xl border border-[#EAEFF4] bg-white p-2">
+            <div className="lg:col-span-5 rounded-xl border border-[#e4e7f6] bg-white p-2">
               <img
                 src="./images/doodle-proof.jpg"
                 alt="不听嘴上修好，拍照交差"
@@ -356,10 +356,10 @@ export function QuickstartView({
               />
             </div>
             <div className="lg:col-span-7 space-y-3">
-              <h3 className="text-[19px] font-bold text-[#2A3547]">
+              <h3 className="text-[19px] font-bold text-[#151633]">
                 4. 验收：150% 红灯 → 50% 绿灯
               </h3>
-              <pre className="rounded-xl bg-[#2A3547] p-3.5 text-[#E6FFFA] font-mono text-[12px] leading-relaxed">
+              <pre className="rounded-xl bg-[#151633] p-3.5 text-[#E6FFFA] font-mono text-[12px] leading-relaxed">
                 {REAL_AFTER_TERMINAL}
               </pre>
             </div>
@@ -374,7 +374,7 @@ export function QuickstartView({
             </div>
           </div>
 
-          <pre className="rounded-xl bg-[#2A3547] p-4 text-[#E8F7FF] font-mono text-[12px] leading-relaxed overflow-x-auto">
+          <pre className="rounded-xl bg-[#151633] p-4 text-[#E8F7FF] font-mono text-[12px] leading-relaxed overflow-x-auto">
             {REAL_GIT_DIFF}
           </pre>
         </div>
@@ -384,7 +384,7 @@ export function QuickstartView({
       {currentStep === 5 && (
         <div className="modernize-card p-6 space-y-5">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div className="lg:col-span-5 rounded-xl border border-[#EAEFF4] bg-white p-2">
+            <div className="lg:col-span-5 rounded-xl border border-[#e4e7f6] bg-white p-2">
               <img
                 src="./images/doodle-reviewers.jpg"
                 alt="三个不同大师互相挑刺"
@@ -393,7 +393,7 @@ export function QuickstartView({
             </div>
 
             <div className="lg:col-span-7 space-y-3">
-              <h3 className="text-[19px] font-bold text-[#2A3547]">5. 卡壳时的 4 句救场口令</h3>
+              <h3 className="text-[19px] font-bold text-[#151633]">5. 卡壳时的 4 句救场口令</h3>
               <div className="grid grid-cols-2 gap-2">
                 {PLAIN_RESCUE_LIST.map((item) => {
                   const isSel = item.id === rescueId
@@ -404,18 +404,18 @@ export function QuickstartView({
                       onClick={() => setRescueId(item.id)}
                       className={`text-left px-3 py-2.5 rounded-xl border text-[12.5px] font-semibold flex items-center gap-2 cursor-pointer ${
                         isSel
-                          ? 'bg-[#ECF2FF] border-[#5D87FF] text-[#2A3547]'
-                          : 'bg-white border-[#EAEFF4] text-[#5A6A85]'
+                          ? 'bg-[#e9efff] border-[#3354f4] text-[#151633]'
+                          : 'bg-white border-[#e4e7f6] text-[#4c506b]'
                       }`}
                     >
-                      <LifeBuoy className="w-3.5 h-3.5 text-[#5D87FF] shrink-0" />
+                      <LifeBuoy className="w-3.5 h-3.5 text-[#3354f4] shrink-0" />
                       <span className="truncate">{item.situation}</span>
                     </button>
                   )
                 })}
               </div>
 
-              <div className="rounded-xl bg-[#2A3547] p-4 text-[#E6FFFA]">
+              <div className="rounded-xl bg-[#151633] p-4 text-[#E6FFFA]">
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-[11.5px] text-[#49BEFF]">{activeRescue.result}</span>
                   <button
@@ -432,11 +432,11 @@ export function QuickstartView({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-[#EAEFF4]">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-[#e4e7f6]">
             {[
               { id: 'playbooks' as SectionId, title: '需求匹配流程', icon: GitBranch, color: '#02B3A9' },
-              { id: 'models' as SectionId, title: '怎么选 AI 模型', icon: Cpu, color: '#7C5CFC' },
-              { id: 'architecture' as SectionId, title: '干活原理图解', icon: Layers, color: '#5D87FF' },
+              { id: 'models' as SectionId, title: '怎么选 AI 模型', icon: Cpu, color: '#4b39c6' },
+              { id: 'architecture' as SectionId, title: '干活原理图解', icon: Layers, color: '#3354f4' },
               { id: 'skills' as SectionId, title: '技能与规矩速查', icon: BookOpen, color: '#FFAE1F' },
             ].map((nav) => {
               const Icon = nav.icon
@@ -445,10 +445,10 @@ export function QuickstartView({
                   key={nav.id}
                   type="button"
                   onClick={() => onNavigate(nav.id)}
-                  className="p-3.5 rounded-xl border border-[#EAEFF4] bg-white hover:border-[#5D87FF]/50 flex items-center gap-2.5 cursor-pointer"
+                  className="p-3.5 rounded-xl border border-[#e4e7f6] bg-white hover:border-[#3354f4]/50 flex items-center gap-2.5 cursor-pointer"
                 >
                   <Icon className="w-4 h-4 shrink-0" style={{ color: nav.color }} />
-                  <span className="text-[13px] font-bold text-[#2A3547]">{nav.title}</span>
+                  <span className="text-[13px] font-bold text-[#151633]">{nav.title}</span>
                 </button>
               )
             })}
@@ -464,8 +464,8 @@ export function QuickstartView({
           onClick={() => setCurrentStep((s) => Math.max(1, s - 1))}
           className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] text-[13px] font-semibold border ${
             currentStep === 1
-              ? 'border-[#EAEFF4] text-[#CBD5E1] cursor-not-allowed'
-              : 'border-[#DFE5EF] text-[#2A3547] hover:bg-[#F2F6FA] cursor-pointer'
+              ? 'border-[#e4e7f6] text-[#CBD5E1] cursor-not-allowed'
+              : 'border-[#cfd5ee] text-[#151633] hover:bg-[#eceef9] cursor-pointer'
           }`}
         >
           <ArrowLeft className="w-4 h-4" />
@@ -475,7 +475,7 @@ export function QuickstartView({
         <button
           type="button"
           onClick={handleCompleteAndNext}
-          className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[8px] bg-[#5D87FF] hover:bg-[#4570EA] text-white text-[13px] font-semibold shadow-[0_4px_12px_rgba(93,135,255,0.28)] cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-5 py-2 rounded-[8px] bg-[#3354f4] hover:bg-[#2443d9] text-white text-[13px] font-semibold shadow-[0_4px_12px_rgba(93,135,255,0.28)] cursor-pointer"
         >
           {currentStep < 5 ? (
             <>

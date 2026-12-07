@@ -8,8 +8,8 @@ export function LifecyclePipeline() {
       title: '短提示 + 验收条件',
       skill: '/poteto-mode',
       desc: '首条消息复述目标与最小变更范围',
-      color: '#5D87FF',
-      bg: '#ECF2FF',
+      color: '#3354f4',
+      bg: '#e9efff',
     },
     {
       num: '02',
@@ -40,21 +40,21 @@ export function LifecyclePipeline() {
       title: '双轨验证 + 有序合入',
       skill: 'verify-* · statechart · watch-pr',
       desc: '真机/形式化证明后，自底向上安全合入',
-      color: '#7C5CFC',
-      bg: '#F3F0FF',
+      color: '#4b39c6',
+      bg: '#ece8ff',
     },
   ]
 
   return (
     <div className="modernize-card p-6">
       <div className="mb-5">
-        <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-[#5D87FF] bg-[#ECF2FF] px-2.5 py-1 rounded-full">
+        <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-[#3354f4] bg-[#e9efff] px-2.5 py-1 rounded-full">
           端到端流程 · 理解图 06
         </span>
-        <h3 className="text-[20px] font-bold text-[#2A3547] mt-2">
+        <h3 className="text-[20px] font-bold text-[#151633] mt-2">
           从一条 Prompt 到绿灯合并 PR 的质量门禁流水线
         </h3>
-        <p className="text-[13.5px] text-[#5A6A85] mt-0.5">
+        <p className="text-[13.5px] text-[#4c506b] mt-0.5">
           五道硬门禁层层拦截 AI Slop，确保最终落盘的每一行代码都更少、更稳、更易读
         </p>
       </div>
@@ -78,11 +78,11 @@ export function LifecyclePipeline() {
                     <span className="hidden md:inline text-[14px] text-[#CBD5E1] font-bold">→</span>
                   )}
                 </div>
-                <h4 className="text-[14.5px] font-bold text-[#2A3547] leading-snug">{st.title}</h4>
-                <p className="text-[12.5px] text-[#5A6A85] mt-1.5 leading-relaxed">{st.desc}</p>
+                <h4 className="text-[14.5px] font-bold text-[#151633] leading-snug">{st.title}</h4>
+                <p className="text-[12.5px] text-[#4c506b] mt-1.5 leading-relaxed">{st.desc}</p>
               </div>
               <div
-                className="mt-3 pt-2.5 border-t border-[#EAEFF4] text-[11px] font-mono font-semibold truncate"
+                className="mt-3 pt-2.5 border-t border-[#e4e7f6] text-[11px] font-mono font-semibold truncate"
                 style={{ color: st.color }}
                 title={st.skill}
               >

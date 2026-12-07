@@ -1,10 +1,10 @@
 /**
- * YDATA AI · 深入浅出 AI 编程 — 核心前端领域模型类型定义
+ * YDATA AI 技能工坊（SKILL STUDIO）核心前端领域模型类型定义
  */
 
 export type PlatformScope = 'hub' | 'track'
 
-export type TrackId = 'pstack' | 'reading' | 'skill-workshop' | 'harness-lab' | 'prompt-patterns'
+export type TrackId = 'github-skills' | 'compare' | 'pstack'
 
 export type TrackStatus = 'live' | 'planned'
 
@@ -21,8 +21,66 @@ export interface TrackManifest {
   routeHash: string
   iconKey: 'layers' | 'sparkles' | 'terminal' | 'book'
   stats?: string[]
-  plannedTopics?: string[]
-  estimatedNote?: string
+}
+
+export type GithubSkillCategory = 'all' | 'frontend' | 'automation' | 'quality' | 'workflow' | 'docs'
+
+export interface GithubSkillSafety {
+  level: 'verified' | 'scripted' | 'review'
+  label: string
+  notes: string[]
+}
+
+export interface GithubSkillItem {
+  id: string
+  slug: string
+  name: string
+  zhTitle: string
+  zhSummary: string
+  description: string
+  category: Exclude<GithubSkillCategory, 'all'>
+  sourceKey: string
+  sourceLabel: string
+  sourceOrg: string
+  sourceBadge: string
+  repo: string
+  repoPath: string
+  repoStars: number
+  commitSha: string
+  pushedAt: string
+  contentSha: string
+  words: number
+  hasScripts: boolean
+  hasReferences: boolean
+  safety: GithubSkillSafety
+  recommendedModel: string
+  recommendedReason: string
+  clients: string[]
+  githubUrl: string
+  mirrorUrl: string
+  installCommand: string
+  installPsCommand: string
+  upstreamCommand: string
+}
+
+export interface GithubSkillSource {
+  key: string
+  repo: string
+  label: string
+  org: string
+  badge: string
+  stars: number
+  commitSha: string
+  count: number
+  status: string
+}
+
+export interface GithubSkillsSnapshot {
+  schemaVersion: number
+  generatedAt: string
+  totalSkills: number
+  sources: GithubSkillSource[]
+  skills: GithubSkillItem[]
 }
 
 export interface ChangelogEntry {

@@ -19,8 +19,8 @@ const TIER_META: {
     effort: '主力 xhigh 推理',
     costHint: '高深度 / 高 Token',
     desc: '完全保持 pstack 默认深度（无角色超过 xhigh），适合核心架构攻坚、疑难根因排查与通宵质量兜底。',
-    color: '#5D87FF',
-    bg: '#ECF2FF',
+    color: '#3354f4',
+    bg: '#e9efff',
   },
   {
     tier: 'medium',
@@ -46,8 +46,8 @@ const FAMILY_PILLS = [
   {
     name: 'Opus 5.5 (-fast)',
     vendor: 'Anthropic · 主力执行与写作',
-    color: '#5D87FF',
-    bg: '#ECF2FF',
+    color: '#3354f4',
+    bg: '#e9efff',
     desc: '默认承担功能、重构、排障、性能、爬坡、写作与 Swarm Workers；始终使用 -fast 版本兼顾吞吐。',
   },
   {
@@ -101,7 +101,7 @@ export function ModelsBudgetView({ onGoQuickstart }: ModelsBudgetViewProps) {
             >
               {f.vendor}
             </span>
-            <h3 className="text-[18px] font-extrabold text-[#2A3547] font-mono">{f.name}</h3>
+            <h3 className="text-[18px] font-extrabold text-[#151633] font-mono">{f.name}</h3>
             <p className="text-[13px] text-[#475569] leading-relaxed">{f.desc}</p>
           </div>
         ))}
@@ -111,15 +111,15 @@ export function ModelsBudgetView({ onGoQuickstart }: ModelsBudgetViewProps) {
       <div className="modernize-card p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <div className="flex items-center gap-2 text-[#5D87FF] text-[12px] font-bold uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-[#3354f4] text-[12px] font-bold uppercase tracking-wider">
               <Cpu className="w-4 h-4" />
               交互式 /setup-pstack 推理预算演练
             </div>
-            <h2 className="text-[20px] font-bold text-[#2A3547] mt-1">
+            <h2 className="text-[20px] font-bold text-[#151633] mt-1">
               切换预算档位，实时观察 9 大角色的模型降档规则
             </h2>
           </div>
-          <span className="text-[12px] font-mono text-[#5A6A85] bg-[#F2F6FA] px-3 py-1 rounded-full">
+          <span className="text-[12px] font-mono text-[#4c506b] bg-[#eceef9] px-3 py-1 rounded-full">
             推理阶梯：xhigh &gt; high &gt; medium &gt; low
           </span>
         </div>
@@ -135,7 +135,7 @@ export function ModelsBudgetView({ onGoQuickstart }: ModelsBudgetViewProps) {
                 className={`text-left p-4 rounded-xl border transition-all cursor-pointer ${
                   isSel
                     ? 'bg-white shadow-[0_8px_22px_rgba(93,135,255,0.16)]'
-                    : 'bg-[#FAFBFD] border-[#EAEFF4] hover:bg-white'
+                    : 'bg-[#FAFBFD] border-[#e4e7f6] hover:bg-white'
                 }`}
                 style={{
                   borderColor: isSel ? item.color : undefined,
@@ -143,7 +143,7 @@ export function ModelsBudgetView({ onGoQuickstart }: ModelsBudgetViewProps) {
                 }}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[14px] font-bold text-[#2A3547] whitespace-nowrap">
+                  <span className="text-[14px] font-bold text-[#151633] whitespace-nowrap">
                     {item.title}
                   </span>
                   <span
@@ -153,7 +153,7 @@ export function ModelsBudgetView({ onGoQuickstart }: ModelsBudgetViewProps) {
                     {item.effort}
                   </span>
                 </div>
-                <p className="text-[12.5px] text-[#5A6A85] mt-2 leading-relaxed">{item.desc}</p>
+                <p className="text-[12.5px] text-[#4c506b] mt-2 leading-relaxed">{item.desc}</p>
                 <div className="text-[11.5px] font-mono font-semibold mt-2.5" style={{ color: item.color }}>
                   {item.costHint}
                 </div>
@@ -166,18 +166,18 @@ export function ModelsBudgetView({ onGoQuickstart }: ModelsBudgetViewProps) {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-[#EAEFF4] text-[12px] font-semibold text-[#5A6A85]">
+              <tr className="border-b border-[#e4e7f6] text-[12px] font-semibold text-[#4c506b]">
                 <th className="py-3 pr-3">角色名</th>
                 <th className="py-3 px-3">当前预算（{tier}）实际分配模型</th>
                 <th className="py-3 pl-3">选型底层逻辑</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#EAEFF4] text-[13px]">
+            <tbody className="divide-y divide-[#e4e7f6] text-[13px]">
               {MODEL_ROLES.map((role) => (
-                <tr key={role.id} className="hover:bg-[#F6F9FC] align-top">
+                <tr key={role.id} className="hover:bg-[#f5f6fe] align-top">
                   <td className="py-3.5 pr-3 whitespace-nowrap">
-                    <div className="font-bold text-[#2A3547]">{role.zhRole}</div>
-                    <div className="text-[11.5px] font-mono text-[#7C8FAC]">{role.role}</div>
+                    <div className="font-bold text-[#151633]">{role.zhRole}</div>
+                    <div className="text-[11.5px] font-mono text-[#686d8a]">{role.role}</div>
                   </td>
                   <td className="py-3.5 px-3">
                     <div className="flex flex-wrap gap-1.5">
@@ -190,7 +190,7 @@ export function ModelsBudgetView({ onGoQuickstart }: ModelsBudgetViewProps) {
                             className={`font-mono text-[11.5px] px-2.5 py-1 rounded-md border ${
                               changed
                                 ? 'bg-[#E6FFFA] text-[#027A74] border-[#13DEB9]/40 font-semibold'
-                                : 'bg-[#ECF2FF]/75 text-[#3B5BDB] border-[#5D87FF]/20 font-medium'
+                                : 'bg-[#e9efff]/75 text-[#3B5BDB] border-[#3354f4]/20 font-medium'
                             }`}
                           >
                             {resolved}
@@ -217,21 +217,21 @@ export function ModelsBudgetView({ onGoQuickstart }: ModelsBudgetViewProps) {
               <ShieldCheck className="w-4 h-4" />
               可直接落盘的幂等配置文件预览
             </div>
-            <h3 className="text-[17px] font-bold text-[#2A3547] mt-0.5 font-mono">
+            <h3 className="text-[17px] font-bold text-[#151633] mt-0.5 font-mono">
               ~/.cursor/rules/pstack-models.mdc
             </h3>
           </div>
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#5D87FF] hover:bg-[#4570EA] text-white text-[13px] font-semibold cursor-pointer shadow-[0_6px_14px_rgba(93,135,255,0.28)]"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#3354f4] hover:bg-[#2443d9] text-white text-[13px] font-semibold cursor-pointer shadow-[0_6px_14px_rgba(93,135,255,0.28)]"
           >
             {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
             {copied ? '已复制完整规则文件' : '复制当前档位配置'}
           </button>
         </div>
 
-        <pre className="rounded-xl bg-[#2A3547] text-[#E8F7FF] p-4 font-mono text-[12px] leading-relaxed overflow-x-auto">
+        <pre className="rounded-xl bg-[#151633] text-[#E8F7FF] p-4 font-mono text-[12px] leading-relaxed overflow-x-auto">
           {generatedMdc}
         </pre>
       </div>
